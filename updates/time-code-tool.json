@@ -1,6 +1,6 @@
 {
   "version": "1.4.2",
-  "url": "https://store.dylanmaudio.com",
+  "url": "https://dylanmaudio.com/update/time-code-tool/",
   "released": "2026-11-13",
   "notes": "Fixed: MTC made from incoming LTC slowly ran ahead of the LTC it was reading.",
   "app": "Time Code Tool",

@@ -361,7 +361,8 @@ def build():
     <p class="p-tagline">{p['tagline']} Free to try until {BETA_UNTIL}.</p>
     <div class="p-cta-row">{ctas()}</div>
     <p class="beta-note">The download is a free checkout on the store: the links come by email, and I&rsquo;ll email
-      you when a new beta is out. <b>The MIDI Bridge 1.5 beta comes with it, as a second download</b>: every cue reaches the console
+      you when a new beta is out. <b>Already a tester?</b> The newest beta is in <a href="/orders/">your order</a>:
+      sign in with the email you used, with no second checkout. <b>The MIDI Bridge 1.5 beta comes with it, as a second download</b>: every cue reaches the console
       through it, so install that too.
       Then see <a href="#new">what&rsquo;s new</a>, or start with <a href="#start">your first session</a>. The full
       <a href="{MANUAL}" target="_blank" rel="noopener">Reference Manual</a> and the

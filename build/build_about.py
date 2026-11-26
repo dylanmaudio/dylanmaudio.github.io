@@ -235,7 +235,7 @@ __SEO__
       <div class="do-card">
         <div class="num">03</div>
         <h4>Build</h4>
-        <p>macOS software for live-sound consoles &mdash; built on tour, tested at showtime, hardened until it&rsquo;s show-safe.</p>
+        <p>Mac and Windows software for live-sound consoles &mdash; built on tour, tested at showtime, hardened until it&rsquo;s show-safe.</p>
         <a href="index.html#software" class="lnk">See the software <span class="arw">&rarr;</span></a>
       </div>
     </div>

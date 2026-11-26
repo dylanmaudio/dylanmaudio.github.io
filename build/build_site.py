@@ -292,7 +292,7 @@ __SEO__
   <div class="hero-inner">
     <div class="kicker"><span class="tick">//</span>&nbsp; Front of House &middot; Toolmaker</div>
     <h1>World-class live sound &mdash; and the <em>tools</em> that run the show behind it.</h1>
-    <p class="lede">I&rsquo;m Dylan Mitrovich &mdash; a front-of-house engineer and audio educator with global touring experience. Between shows I build precise macOS software for live-sound consoles.<span class="cursor" aria-hidden="true"></span></p>
+    <p class="lede">I&rsquo;m Dylan Mitrovich &mdash; a front-of-house engineer and audio educator with global touring experience. Between shows I build precise Mac and Windows software for live-sound consoles.<span class="cursor" aria-hidden="true"></span></p>
     <div class="cta-row">
       <a href="#software" class="btn btn-primary">Explore the software <span class="arw">&rarr;</span></a>
       <a href="#book" class="btn btn-ghost">Book a session</a>
@@ -301,7 +301,7 @@ __SEO__
       <span><b>FOH</b> engineer</span><span class="sep">/</span>
       <span><b>Audio</b> educator</span><span class="sep">/</span>
       <span><b>5</b> apps</span><span class="sep">/</span>
-      <span><b>macOS</b> &middot; notarized</span>
+      <span><b>Mac</b> &amp; <b>Windows</b></span>
     </div>
   </div>
 </section>
@@ -319,7 +319,7 @@ __SEO__
       <div class="fl-main">
         <span class="fl-badge">Flagship</span>
         <h3>Console Control</h3>
-        <p><strong>Complete console automation, locked to timecode.</strong> Every fader, mute, Scene, Action and send, programmed against your show&rsquo;s own audio and fired exactly when the show gets there &mdash; drop in anywhere and the desk is right. The dLive is the first console; more are on the way.</p>
+        <p><strong>Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.</strong> Every fader, mute, Scene, Action and send, programmed against your show&rsquo;s own audio and fired exactly when the show gets there &mdash; drop in anywhere and the desk is right. The dLive is the first console; more are on the way.</p>
         <div class="specs"><span class="spec">timeline</span><span class="spec">timecode</span><span class="spec">show automation</span><span class="spec">dLive first</span></div>
       </div>
       <div class="fl-cta"><span class="soon">Coming soon</span><a href="products/console-control/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
@@ -333,7 +333,7 @@ __SEO__
           <img class="app-icon" src="assets/midi-bridge.png" alt="MIDI Bridge app icon" width="56" height="56" />
           <div><h3>MIDI Bridge<span class="abbr">FREE</span></h3><span class="tag free">Free</span></div>
         </div>
-        <p>Free MIDI between your Mac and the dLive, with real connection status, errors in words, and a live MIDI Monitor that reads every fader, mute, Scene, EQ and send in console language instead of hex. One connection the other apps share &mdash; and full Stream Deck control of the dLive, with the console&rsquo;s state on the keys.</p>
+        <p>Free MIDI between your Mac or PC and the dLive, with real connection status, errors in words, and a live MIDI Monitor that reads every fader, mute, Scene, EQ and send in console language instead of hex. One connection the other apps share &mdash; and full Stream Deck control of the dLive, with the console&rsquo;s state on the keys.</p>
         <div class="specs"><span class="spec">MIDI over TCP</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
         <div class="card-foot"><span class="price free">Free</span><a href="products/midi-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
@@ -389,7 +389,7 @@ __SEO__
       <span class="card-link">Learn more <span class="arw">&rarr;</span></span>
     </a>
 
-    <div class="note"><span class="d" aria-hidden="true"></span> All apps: macOS 11+ &middot; Apple Silicon, and the menubar apps run on Intel Macs too &middot; every menubar app also runs on Windows 10 and 11 &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
+    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
   </div>
 </section>
 
@@ -552,13 +552,13 @@ __SEO__
 </body>
 </html>"""
 
-TITLE = "Dylan [M] Audio — macOS Software for Allen & Heath dLive"
-DESC = ("macOS software for the Allen & Heath dLive — plus FOH engineering and 1-on-1 "
+TITLE = "Dylan [M] Audio — Mac & Windows Software for Allen & Heath dLive"
+DESC = ("Mac and Windows software for the Allen & Heath dLive — plus FOH engineering and 1-on-1 "
         "training, from a working front-of-house engineer.")
 HOME_LD = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": C.SITE_ROOT + "/#website", "url": C.SITE_ROOT + "/",
      "name": "Dylan [M] Audio",
-     "description": "macOS software for the Allen & Heath dLive, plus FOH engineering and training."},
+     "description": "Mac and Windows software for the Allen & Heath dLive, plus FOH engineering and training."},
     {"@type": "Person", "@id": C.SITE_ROOT + "/#dylan", "name": "Dylan Mitrovich",
      "alternateName": "Dylan [M] Audio", "url": C.SITE_ROOT + "/",
      "jobTitle": "Front-of-House Engineer & Audio Educator",

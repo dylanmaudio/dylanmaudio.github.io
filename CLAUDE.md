@@ -74,9 +74,11 @@ digest flags any page that disagrees.
 | Where the repos disagree, including this site | `~/Documents/GitHub/dylanmaudio-marketing/digest/LATEST.md` |
 | Bugs, ideas and requests (site ones labelled `area:website`) | GitHub Issues on `dylanmaudio/dLive-Utility-Apps` |
 
-Current DMGs are Apple-Silicon-only — `REQUIREMENTS` in `build/common.py`
-declares *"macOS 11 or later · Apple Silicon"* until the universal2 rebuild
-lands. Don't drop that line.
+Platforms (copy bank, "Reusable snippets"): the Mac line is *"macOS 11 or
+later · Apple Silicon and Intel"* (`REQUIREMENTS` in `build/common.py`). The
+four menubar apps also run on **Windows 10 and 11 (64-bit)** — claim Windows
+per app, for those four only. Console Control and Show Recorder are not on
+Windows publicly: say nothing about Windows for them.
 
 ## Sibling repos
 

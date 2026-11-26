@@ -25,6 +25,9 @@ OG_IMAGE = "assets/og-cover.png"
 # --- External services (all public, client-side values) -------------------
 DISCORD_URL = "https://discord.gg/zBkPrFhzPQ"
 STORE_URL   = "https://store.dylanmaudio.com"
+# Our licence service. Its GET /buy/<slug> 302s to that product's checkout, so
+# a Buy button that points here moves with the store (from Dec 2026).
+LICENCE_URL = "https://licence.dylanmaudio.com"
 CAL_EMBED   = ("https://calendar.google.com/calendar/appointments/schedules/"
                "AcZssZ0Prpa4yII9D6-eGZGCb-r9gg77xCxOY7JvN0Ds3sARHqH1IINad7mVj0CnI7B6Bieymq1_PFd-?gv=true")
 WEB3FORMS_KEY = "d869112c-0f00-4e71-99bb-8bcd1cfe9bf2"
@@ -91,9 +94,9 @@ PRODUCTS = {
         icon="console-control.png", affiliated=True, status="coming", store=None, youtube=None,
         video=False, gallery=True, manual=False, notify=CHECKOUT["console-control-notify"],
         seo_title="Console Control — timecode show automation for your console",
-        seo_desc=("Complete console automation, locked to timecode: faders, mutes, Scenes, Actions and sends "
-                  "programmed against your show's own audio. Coming soon — get notified."),
-        tagline="Complete console automation, locked to timecode.",
+        seo_desc=("Complete console automation programmed on a timeline, locked to timecode or fired from a "
+                  "cue list. Coming soon — get notified."),
+        tagline="Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.",
         lead=("Every fader, mute, Scene, Action and send, programmed on a timeline against your show&rsquo;s own "
               "audio and fired exactly when the show gets there. Drop in anywhere and the desk is right. "
               "The dLive is the first console; more manufacturers are on the way."),
@@ -370,8 +373,8 @@ PRODUCTS = {
                      "It connects to MIDI Bridge 1.1.9 or later, Talk Light Trigger 1.0.7 or later, Pilot Tone "
                      "Trigger 1.0.5 or later and Time Code Tool 1.1.5 or later &mdash; but the newest keys come with "
                      "the newest apps: Pilot Tone&rsquo;s Flip A/B and Signal Integrity need 1.2.0, for example. "
-                     "Update to the current version of each (MIDI Bridge 1.3.1, Talk Light Trigger 1.2.1, Pilot Tone "
-                     "Trigger 1.2.6, Time Code Tool 1.3.2) and everything is there. If an app and the module ever "
+                     "Update to the current version of each (MIDI Bridge 1.4.5, Talk Light Trigger 1.3.0, Pilot Tone "
+                     "Trigger 1.3.0, Time Code Tool 1.4.2) and everything is there. If an app and the module ever "
                      "disagree, the connection&rsquo;s status says so &mdash; update whichever is older."),
                     ("Does Companion have to run on the same Mac?",
                      "Yes. The module talks to MIDI Bridge and the other apps on the Mac they run on, so "
@@ -979,12 +982,16 @@ SALE_GUARD_JS = (
 # comes back later by typing the address counts as organic. The values come
 # back on the order_created webhook as meta.custom_data. Operator-approved
 # 2026-09-23 (dylanmaudio-marketing, briefs/paid-advertising.md §4.3).
+# Links to the licence service's /buy/<slug> get the tags as plain utm_* /
+# gclid instead: that route reads them and puts them on whichever checkout
+# it sends the buyer to (services/licence-worker/README.md, apps repo).
 UTM_PASS_JS = (
     "(function(){try{var q=new URLSearchParams(location.search),keys=['utm_source','utm_medium',"
     "'utm_campaign','utm_term','utm_content','gclid'],got=[];keys.forEach(function(k){var v=q.get(k);"
     "if(v){got.push([k,v.slice(0,100)]);}});if(!got.length)return;"
-    "document.querySelectorAll('a[href^=\"" + STORE_URL + "/checkout/\"]').forEach(function(a){"
-    "var u=new URL(a.href);got.forEach(function(kv){u.searchParams.set('checkout[custom]['+kv[0]+']',kv[1]);});"
+    "document.querySelectorAll('a[href^=\"" + STORE_URL + "/checkout/\"],a[href^=\"" + LICENCE_URL + "/buy/\"]')"
+    ".forEach(function(a){var u=new URL(a.href),ls=u.origin==='" + STORE_URL + "';"
+    "got.forEach(function(kv){u.searchParams.set(ls?'checkout[custom]['+kv[0]+']':kv[0],kv[1]);});"
     "a.href=u.toString();});}catch(e){}})();"
 )
 

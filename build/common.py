@@ -110,7 +110,7 @@ PRODUCTS = {
             "Works with MIDI Bridge, Time Code Tool and your Stream Deck",
         ],
         specs=["timeline", "timecode", "show automation", "chase", "dLive first"],
-        glance=[("Platform", "macOS 11+"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "dLive first"),
+        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "dLive first"),
                 ("Beta", "With engineers now")],
         longform=dict(
             story=dict(kicker="Why I built it", paras=[
@@ -204,7 +204,7 @@ PRODUCTS = {
                 ("Can I bring my Reaper sessions in?",
                  "Yes: import a Reaper project (RPP) or a MIDI show as a starting point."),
                 ("Windows? Intel Macs?",
-                 "Apple Silicon and Intel Macs, on macOS 11 or later. A Windows version is in testing."),
+                 "Mac first: Apple Silicon and Intel Macs, on macOS 11 or later. Windows is to follow."),
             ]),
         ),
     ),
@@ -239,6 +239,7 @@ PRODUCTS = {
               "One licence covers every future version: no paid upgrades."),
         features=[
             "Every channel to its own file, from any console, through any interface: Dante, MADI, USB",
+            "Sample rate conversion on the fly: record 48 kHz from a 96 kHz network, half the disk",
             "Your 2-track mastered as it records: EQ, compressor, tape, clipper and limiter, ready at Stop",
             "Built to be left running: pre-record, a second copy, crash recovery, every dropout marked",
             "Edit like a DAW: split, trim, slip, clip gain, ripple-delete a song",
@@ -249,7 +250,7 @@ PRODUCTS = {
             "No paid upgrades: one licence, two Macs, every future version",
         ],
         specs=["DAW for live sound", "multitrack", "mastering", "virtual soundcheck", "any console"],
-        glance=[("Platform", "macOS 11+"), ("Chip", "Apple Silicon"), ("Consoles", "Any"),
+        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon"), ("Consoles", "Any"),
                 ("Upgrades", "Free, every version"), ("Beta", "With engineers now")],
         longform=dict(
             what=dict(kicker="In detail", items=[
@@ -264,9 +265,17 @@ PRODUCTS = {
                  "truck&rsquo;s loaded."),
                 ("Every channel, from any console.",
                  "Every armed track records to its own file &mdash; Broadcast WAV, or lossless FLAC at a fraction "
-                 "of the disk &mdash; through any audio interface the Mac sees, whatever the desk. Running "
-                 "96&nbsp;kHz? Record at 48&nbsp;kHz, converted as it records: half the disk, and your "
-                 "interface&rsquo;s rate is never touched."),
+                 "of the disk &mdash; through any audio interface the Mac sees, whatever the desk."),
+                ("Your recording&rsquo;s sample rate, not the network&rsquo;s.",
+                 "A 96&nbsp;kHz Dante network doesn&rsquo;t have to mean 96&nbsp;kHz files. Switch on Sample rate "
+                 "conversion and Show Recorder records at the rate you choose, from 44.1 to 192&nbsp;kHz, converted "
+                 "on the fly as it records, while the interface and the rest of the network stay exactly where they "
+                 "are. Fifty channels of 24-bit audio at 96&nbsp;kHz is about 52&nbsp;GB an hour; at 48&nbsp;kHz "
+                 "it&rsquo;s about 26. The top bar shows both rates &mdash; &ldquo;recording 48&nbsp;kHz &middot; "
+                 "interface 96&nbsp;kHz&rdquo; &mdash; so there&rsquo;s no doubt what&rsquo;s on disk. If the "
+                 "network&rsquo;s rate changes mid-show, say when a Dante clock master changes, the take splits "
+                 "there and a new one carries on, with a marker saying where and how long the gap was. Leave it "
+                 "off and a session simply runs at the interface&rsquo;s rate."),
                 ("Built to be left running.",
                  "Before you start, it tells you how long the disk can record against the show&rsquo;s length, and "
                  "warns you before a FAT32 drive cuts a track short. Pre-record keeps the seconds before you pressed "
@@ -333,7 +342,7 @@ PRODUCTS = {
                  "Only for the console features: names and colours, scene markers and recalling scenes in playback. "
                  "Recording, the mix and timecode need nothing else."),
                 ("Windows? Intel Macs?",
-                 "Apple Silicon Macs, on macOS 11 or later."),
+                 "Mac first: Apple Silicon Macs, on macOS 11 or later. Windows is to follow."),
             ]),
         ),
     ),

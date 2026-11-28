@@ -403,7 +403,7 @@ __SEO__
       <span class="card-link">Learn more <span class="arw">&rarr;</span></span>
     </a>
 
-    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
+    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Show Recorder: Mac first, Windows to follow &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
   </div>
 </section>
 

@@ -216,7 +216,8 @@ PRODUCTS = {
         # console, never dLive-only (names, colours and scenes: the dLive
         # first); "no paid upgrades" is the headline promise; no price, no
         # date; LiveTrax never named; the free 8-track mode and Stream Deck not
-        # said yet; Apple Silicon only until the operator says otherwise (apps
+        # said yet; Apple Silicon and Intel, Mac first, Windows to follow (operator, 28 Nov 2026; was
+        # Apple Silicon only) (apps
         # repo CLAUDE.md); no plugin hosting, so the "DAW" line is answered in
         # the FAQ. The tagline is the headline on the Reels' end card too
         # (briefs/show-recorder-reels.md §3) — change both together.
@@ -250,7 +251,7 @@ PRODUCTS = {
             "No paid upgrades: one licence, two Macs, every future version",
         ],
         specs=["DAW for live sound", "multitrack", "mastering", "virtual soundcheck", "any console"],
-        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon"), ("Consoles", "Any"),
+        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "Any"),
                 ("Upgrades", "Free, every version"), ("Beta", "With engineers now")],
         longform=dict(
             what=dict(kicker="In detail", items=[
@@ -342,7 +343,7 @@ PRODUCTS = {
                  "Only for the console features: names and colours, scene markers and recalling scenes in playback. "
                  "Recording, the mix and timecode need nothing else."),
                 ("Windows? Intel Macs?",
-                 "Mac first: Apple Silicon Macs, on macOS 11 or later. Windows is to follow."),
+                 "Mac first: Apple Silicon and Intel Macs, on macOS 11 or later. Windows is to follow."),
             ]),
         ),
     ),

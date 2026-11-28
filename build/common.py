@@ -90,12 +90,12 @@ PRODUCTS = {
         # Copy: dylanmaudio-marketing copy/app-descriptions.md (Console Control)
         # and briefs/console-control-copy-draft.md; the origin story from
         # copy/how-i-use-it.md.
-        name="Console Control", abbr="", tag="Coming soon", accent="blue",
+        name="Console Control", abbr="", tag="Coming in December", when="in December", accent="blue",
         icon="console-control.png", affiliated=True, status="coming", store=None, youtube=None,
         video=False, gallery=True, manual=False, notify=CHECKOUT["console-control-notify"],
         seo_title="Console Control — timecode show automation for your console",
         seo_desc=("Complete console automation programmed on a timeline, locked to timecode or fired from a "
-                  "cue list. Coming soon — get notified."),
+                  "cue list. Coming in December — get notified."),
         tagline="Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.",
         lead=("Every fader, mute, Scene, Action and send, programmed on a timeline against your show&rsquo;s own "
               "audio and fired exactly when the show gets there. Drop in anywhere and the desk is right. "
@@ -205,6 +205,135 @@ PRODUCTS = {
                  "Yes: import a Reaper project (RPP) or a MIDI show as a starting point."),
                 ("Windows? Intel Macs?",
                  "Apple Silicon and Intel Macs, on macOS 11 or later. A Windows version is in testing."),
+            ]),
+        ),
+    ),
+    "show-recorder": dict(
+        # Announced 28 Nov 2026 (operator): "Show Recorder coming in December" on the
+        # site — a month, no day; still no price (copy bank rules below).
+        # Copy: dylanmaudio-marketing copy/app-descriptions.md, "Show Recorder",
+        # refreshed 6 Nov against the 0.2.15 beta's CHANGELOG — its rules: any
+        # console, never dLive-only (names, colours and scenes: the dLive
+        # first); "no paid upgrades" is the headline promise; no price, no
+        # date; LiveTrax never named; the free 8-track mode and Stream Deck not
+        # said yet; Apple Silicon only until the operator says otherwise (apps
+        # repo CLAUDE.md); no plugin hosting, so the "DAW" line is answered in
+        # the FAQ. The tagline is the headline on the Reels' end card too
+        # (briefs/show-recorder-reels.md §3) — change both together.
+        # Get notified: CHECKOUT["show-recorder-notify"] once the $0 COMING SOON
+        # product exists (copy/store-pages.md); until then the Discord.
+        name="Show Recorder", abbr="", tag="Coming in December", when="in December", accent="red",
+        icon="show-recorder.png", affiliated=True, status="coming", store=None, youtube=None,
+        video=False, gallery=False, manual=False, notify=CHECKOUT.get("show-recorder-notify"),
+        seo_title="Show Recorder — the DAW for live sound: multitrack recording and mastering",
+        seo_desc=("A DAW built for live sound: every channel from any console to its own file, the 2-track mastered "
+                  "as it records, and a virtual soundcheck. Coming in December."),
+        # The two headings the operator chose (6 Nov 2026) and locked in (7 Nov): "a DAW, specifically
+        # for live sound" and the mastering chain on the 2-track.
+        tagline="The DAW built for live sound. Your 2-track, mastered by the time the show ends.",
+        lead=("Show Recorder is a DAW built for live sound. Every channel from any console records to its own file, "
+              "through any interface the Mac sees, and it&rsquo;s built to be left running for the whole show. The "
+              "desk&rsquo;s 2-track and the crowd mics run through a full mastering chain as the show records, so "
+              "the mix is mastered and ready to hand over seconds after you press Stop. Then edit, find the songs, "
+              "export the stems, and play the night back through the desk for tomorrow&rsquo;s virtual soundcheck. "
+              "One licence covers every future version: no paid upgrades."),
+        features=[
+            "Every channel to its own file, from any console, through any interface: Dante, MADI, USB",
+            "Your 2-track mastered as it records: EQ, compressor, tape, clipper and limiter, ready at Stop",
+            "Built to be left running: pre-record, a second copy, crash recovery, every dropout marked",
+            "Edit like a DAW: split, trim, slip, clip gain, ripple-delete a song",
+            "Virtual soundcheck: every track back out where it came in",
+            "Find Songs, then the mix and stems per song, loudness and true peak measured",
+            "Timecode in and out: every night of a run lines up on one timeline",
+            "Names, colours and scenes from the desk: the dLive first, more on the way",
+            "No paid upgrades: one licence, two Macs, every future version",
+        ],
+        specs=["DAW for live sound", "multitrack", "mastering", "virtual soundcheck", "any console"],
+        glance=[("Platform", "macOS 11+"), ("Chip", "Apple Silicon"), ("Consoles", "Any"),
+                ("Upgrades", "Free, every version"), ("Beta", "With engineers now")],
+        longform=dict(
+            what=dict(kicker="In detail", items=[
+                ("Board tapes that don&rsquo;t sound like board tapes.",
+                 "The desk&rsquo;s 2-track (or your own mix of the multitrack), with the crowd mics blended in on "
+                 "their own Ambient Bus, through a real mastering chain: a 24-band mix EQ with dynamic bands and "
+                 "linear phase, a mix compressor with optical and discrete thresholds and a transformer stage, tape "
+                 "saturation, a clipper, and a limiter with eight styles and true peak. Switch on Render the mix "
+                 "during each take and it&rsquo;s mastered as the show records, a second or so behind: WAV, MP3 or "
+                 "both, ready seconds after Stop. The recording itself is never touched. Point the export folder at "
+                 "Dropbox, iCloud Drive or Google Drive and the mix is on its way to the band before the "
+                 "truck&rsquo;s loaded."),
+                ("Every channel, from any console.",
+                 "Every armed track records to its own file &mdash; Broadcast WAV, or lossless FLAC at a fraction "
+                 "of the disk &mdash; through any audio interface the Mac sees, whatever the desk. Running "
+                 "96&nbsp;kHz? Record at 48&nbsp;kHz, converted as it records: half the disk, and your "
+                 "interface&rsquo;s rate is never touched."),
+                ("Built to be left running.",
+                 "Before you start, it tells you how long the disk can record against the show&rsquo;s length, and "
+                 "warns you before a FAT32 drive cuts a track short. Pre-record keeps the seconds before you pressed "
+                 "Record, so a late press still has the count-in. A second copy of every take goes to another drive, "
+                 "a take is recovered after a crash or a power cut, and every dropout is counted and marked where it "
+                 "happened."),
+                ("A DAW, built around the show.",
+                 "A timeline that draws the waveforms as the take records. Split, trim and slip clips; set a "
+                 "clip&rsquo;s gain, mute or polarity; ripple-delete a song or move it, every track with it. "
+                 "Markers, regions, and undo for every edit. The Mixer and the mastering chain are heard live as you "
+                 "set them, saved with the session and carried night to night, and the FOH meter reads loudness, "
+                 "range, true peak and phase."),
+                ("Play the night back out.",
+                 "Every track plays back out where it came in, for a virtual soundcheck with no band on stage. "
+                 "Soundcheck mute and solo choose what reaches the desk, and playback can follow the show&rsquo;s "
+                 "timecode."),
+                ("Every song, found and exported.",
+                 "Find Songs splits the 2-track at its gaps, a region per song. Export the mastered mix and the "
+                 "stems for the show, each song or a selection, normalised to &minus;14&nbsp;LUFS or your own target "
+                 "under a true-peak ceiling, with the loudness, range and true peak of every mix reported."),
+                ("Timecode, built in.",
+                 "Every take is placed at its timecode to the sample, so every night of a run lines up. Recording "
+                 "can start when the code does; in playback, LTC and MTC go out for a desk or show controller to "
+                 "chase, and MMC can play, stop and record."),
+                ("Your desk&rsquo;s names, colours and scenes.",
+                 "On a dLive, New Session from the console builds the session from the desk: every channel named "
+                 "and coloured, stereo pairs joined, the desk&rsquo;s mixes ready to record as their own rows. Every "
+                 "scene recalled during a take becomes a named marker, and Recall scenes in playback puts the desk "
+                 "back in each song&rsquo;s scene. All through the free <a href=\"/products/midi-bridge/\">MIDI "
+                 "Bridge</a>. The dLive is the first console; more manufacturers are on the way."),
+                ("Bring work in, take it anywhere.",
+                 "Import Audio brings in WAV and FLAC, and Import Mix Settings is there too. Every recording opens in "
+                 "Reaper and other DAWs as Broadcast WAV, or FLAC with its timecode tag."),
+                ("No paid upgrades.",
+                 "One licence, two Macs, this and every future version. It goes online only to activate, never "
+                 "during a take."),
+            ]),
+            who=dict(kicker="Who it&rsquo;s for", paras=[
+                "FOH engineers who record every night of a run; touring engineers who owe the band a mix after the "
+                "show; house and festival engineers who virtual soundcheck before doors; churches recording every "
+                "service; and anyone tired of paying again for a recorder they already own.",
+            ]),
+            faq=dict(kicker="Questions", items=[
+                ("When is it out, and what will it cost?",
+                 "In December &mdash; it&rsquo;s in beta with engineers now. The price comes with the launch: press "
+                 "Get notified on this page to hear it first. There&rsquo;s nothing to download yet."),
+                ("Which consoles does it work with?",
+                 "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, USB &mdash; "
+                 "whatever the desk. Reading the desk&rsquo;s names, colours and scenes goes console by console: the "
+                 "dLive first, through the free MIDI Bridge, with more manufacturers on the way."),
+                ("Will upgrades cost extra?",
+                 "No. One licence covers two Macs and every future version, with no upgrade fees."),
+                ("What if it crashes, or the power goes, mid-show?",
+                 "The take is recovered when the session next opens: everything written to disk is kept. With a "
+                 "second copy on another drive, a dead main drive doesn&rsquo;t lose the show either."),
+                ("Do I have to record at my system&rsquo;s sample rate?",
+                 "No. Record at 48&nbsp;kHz from a 96&nbsp;kHz system, converted as it records &mdash; half the "
+                 "disk &mdash; and the interface&rsquo;s rate is never touched."),
+                ("Is it a full DAW? Does it host plugins?",
+                 "It&rsquo;s a DAW built around the live show: record, edit, mix, master and export. It doesn&rsquo;t "
+                 "host plugins: the EQ, compressor, tape, clipper and limiter are built in, and the stems export to "
+                 "any other DAW when you want one."),
+                ("Does it need MIDI Bridge?",
+                 "Only for the console features: names and colours, scene markers and recalling scenes in playback. "
+                 "Recording, the mix and timecode need nothing else."),
+                ("Windows? Intel Macs?",
+                 "Apple Silicon Macs, on macOS 11 or later."),
             ]),
         ),
     ),

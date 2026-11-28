@@ -24,7 +24,11 @@ REDIRECTS = {
     "sessions": ("/#book", "sessions &amp; consults"),
     "companion": ("/products/companion/", "the Companion module"),
     # The Console Control Reels' end card (operator, 26 Oct 2026): short to say and to
-    # type from a video. Show Recorder's /sr waits for its public page.
+    # type from a video.
+    # Show Recorder's, for its Reels' end card and the bio link: /sr to match /cc, and
+    # the long form that dylanmaudio-marketing briefs/show-recorder-reels.md names.
+    "sr":            ("/products/show-recorder/", "Show Recorder"),
+    "show-recorder": ("/products/show-recorder/", "Show Recorder"),
     "cc":       ("/products/console-control/", "Console Control"),
     # /cc-beta is no longer a redirect: it's the beta page itself (build_beta.py).
 }

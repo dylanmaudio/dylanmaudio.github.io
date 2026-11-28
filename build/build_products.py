@@ -15,12 +15,14 @@ import common as C
 # Console Control is not in BUILD: its product page stays down until it
 # launches (operator, 2026-09-21). The home page's "Coming soon" flagship
 # card is separate (build_site.py) and stays. Add the slug back at launch.
-BUILD = ["console-control", "midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "companion"]
+BUILD = ["console-control", "midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "companion",
+         "show-recorder"]
 
 # Slugs allowed into search results. Empty = every product page is parked
 # (noindex + absent from sitemap). At launch, add the slug here AND to
 # build_seo.PAGES so Google can index it.
-INDEXED = {"console-control", "talk-light-trigger", "midi-bridge", "pilot-tone-trigger", "time-code-tool", "companion"}
+INDEXED = {"console-control", "talk-light-trigger", "midi-bridge", "pilot-tone-trigger", "time-code-tool", "companion",
+           "show-recorder"}
 
 CSS = """
   :root{--bg:#0b0e12;--surface:#12171d;--surface-2:#161b21;--border:#232b34;--hairline:#1a212a;
@@ -360,6 +362,11 @@ def sale_code_attr(p):
     return f' data-sale-code="{sale["code"]}"' if sale and sale.get("code") else ""
 
 
+def coming(p, cap=False):
+    """The status line: 'coming soon', or 'coming in December' for a product that sets `when`."""
+    return ("Coming " if cap else "coming ") + p.get("when", "soon")
+
+
 def hero_cta(p):
     if p["status"] == "module":
         return module_ctas(p)
@@ -380,7 +387,7 @@ def hero_cta(p):
     if p.get("notify"):
         return (f'<a href="{p["notify"]}" target="_blank" rel="noopener" class="btn btn-primary">Get notified &mdash; free <span class="arw">&rarr;</span></a>'
                 f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Join the Discord</a>')
-    return ('<span class="btn btn-ghost disabled">Coming soon</span>'
+    return (f'<span class="btn btn-ghost disabled">{coming(p, cap=True)}</span>'
             f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get notified</a>')
 
 
@@ -434,13 +441,13 @@ def band(p):
             cta = (f'<a href="{p["store"]}" target="_blank" rel="noopener" class="btn btn-primary">View in store <span class="arw">&rarr;</span></a>'
                    f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get help</a>')
     elif p.get("notify"):
-        h = f"{p['name']} is coming soon."
+        h = f"{p['name']} is {coming(p)}."
         sub = ("Get notified &mdash; it&rsquo;s free. You&rsquo;ll hear the moment it launches, plus a few previews "
                "on the way. Nothing to pay, and you can unsubscribe any time.")
         cta = (f'<a href="{p["notify"]}" target="_blank" rel="noopener" class="btn btn-primary">Get notified &mdash; free <span class="arw">&rarr;</span></a>'
                f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Join the Discord</a>')
     else:
-        h, sub = f"{p['name']} is coming soon.", "Join the Discord to hear the moment it lands — and help shape it."
+        h, sub = f"{p['name']} is {coming(p)}.", "Join the Discord to hear the moment it lands — and help shape it."
         cta = (f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get notified</a>'
                f'<a href="/#contact" class="btn btn-ghost">Contact</a>')
     return (f'<section class="p-band"><div class="wrap"><div class="kicker" style="display:inline-block;">'
@@ -460,7 +467,7 @@ def status_row(p):
         else:
             v = p.get("price", "In store")
         return f'<div class="srow"><span class="k">Price</span><span class="v">{v}</span></div>'
-    return '<div class="srow"><span class="k">Status</span><span class="v">Coming soon</span></div>'
+    return f'<div class="srow"><span class="k">Status</span><span class="v">{coming(p, cap=True)}</span></div>'
 
 
 def longform(p):

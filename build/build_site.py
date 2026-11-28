@@ -104,20 +104,23 @@ __SEO__
   #software, #about, #book, #contact { border-bottom: 1px solid var(--hairline); }
 
   /* Flagship */
-  .flagship { position: relative; margin-top: 44px; display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
-    background: linear-gradient(180deg, rgba(79,163,247,0.07), transparent), var(--surface);
-    border: 1px solid color-mix(in srgb, var(--blue) 30%, var(--border)); border-radius: 16px; padding: 28px; transition: border-color .18s; }
-  .flagship:hover { border-color: color-mix(in srgb, var(--blue) 55%, var(--border)); }
+  .flagship { --fl: var(--blue); --fl-rgb: 79,163,247; position: relative; margin-top: 44px; display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
+    background: linear-gradient(180deg, rgba(var(--fl-rgb),0.07), transparent), var(--surface);
+    border: 1px solid color-mix(in srgb, var(--fl) 30%, var(--border)); border-radius: 16px; padding: 28px; transition: border-color .18s; }
+  .flagship:hover { border-color: color-mix(in srgb, var(--fl) 55%, var(--border)); }
   .flagship::before { content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--blue), transparent); opacity: 0.6; }
+    background: linear-gradient(90deg, transparent, var(--fl), transparent); opacity: 0.6; }
   .flagship .fl-icon { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); flex-shrink: 0; display: block; }
   .flagship .fl-main { flex: 1; min-width: 260px; }
-  .flagship .fl-badge { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue);
-    border: 1px solid color-mix(in srgb, var(--blue) 40%, var(--border)); background: rgba(79,163,247,0.1); border-radius: 999px; padding: 3px 10px; display: inline-block; }
+  .flagship .fl-badge { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fl);
+    border: 1px solid color-mix(in srgb, var(--fl) 40%, var(--border)); background: rgba(var(--fl-rgb),0.1); border-radius: 999px; padding: 3px 10px; display: inline-block; }
   .flagship h3 { margin: 12px 0 8px; font-size: 1.5rem; font-weight: 640; letter-spacing: -0.01em; }
   .flagship .fl-main > p { margin: 0 0 14px; color: var(--muted); font-size: 1.02rem; max-width: 54ch; }
   .flagship .fl-cta { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 10px; }
   @media (max-width: 720px) { .flagship .fl-cta { align-items: flex-start; } }
+  .flagship .card-link { color: var(--fl); }
+  .flagship.fl-red { --fl: var(--red); --fl-rgb: 232,92,92; }   /* Show Recorder: red where Console Control is blue */
+  .flagship + .flagship { margin-top: 18px; }
 
   .sub-head { margin-top: 48px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .sub-head .sub-note { color: var(--dim); font-size: 0.92rem; }
@@ -300,7 +303,7 @@ __SEO__
     <div class="hero-strip">
       <span><b>FOH</b> engineer</span><span class="sep">/</span>
       <span><b>Audio</b> educator</span><span class="sep">/</span>
-      <span><b>5</b> apps</span><span class="sep">/</span>
+      <span><b>6</b> apps</span><span class="sep">/</span>
       <span><b>Mac</b> &amp; <b>Windows</b></span>
     </div>
   </div>
@@ -311,7 +314,7 @@ __SEO__
     <div class="sec-head">
       <div class="kicker"><span class="tick">//</span>&nbsp; Software</div>
       <h2>Tools I build for the console &mdash; starting with the dLive.</h2>
-      <p>From a complete automation platform to focused menu-bar utilities &mdash; designed on tour, tested at showtime. The dLive is the first console; more manufacturers are on the way.</p>
+      <p>From a complete automation platform and a show recorder to focused menu-bar utilities &mdash; designed on tour, tested at showtime. The dLive is the first console; more manufacturers are on the way.</p>
     </div>
 
     <article class="flagship">
@@ -322,7 +325,18 @@ __SEO__
         <p><strong>Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.</strong> Every fader, mute, Scene, Action and send, programmed against your show&rsquo;s own audio and fired exactly when the show gets there &mdash; drop in anywhere and the desk is right. The dLive is the first console; more are on the way.</p>
         <div class="specs"><span class="spec">timeline</span><span class="spec">timecode</span><span class="spec">show automation</span><span class="spec">dLive first</span></div>
       </div>
-      <div class="fl-cta"><span class="soon">Coming soon</span><a href="products/console-control/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+      <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/console-control/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+    </article>
+
+    <article class="flagship fl-red">
+      <img class="fl-icon" src="assets/show-recorder.png" alt="Show Recorder app icon" width="88" height="88" />
+      <div class="fl-main">
+        <span class="fl-badge">Flagship</span>
+        <h3>Show Recorder</h3>
+        <p><strong>The DAW built for live sound. Your 2-track, mastered by the time the show ends.</strong> Every channel from any console to its own file, the desk&rsquo;s 2-track through a full mastering chain as it records, and the night played back out for a virtual soundcheck. No paid upgrades.</p>
+        <div class="specs"><span class="spec">multitrack</span><span class="spec">mastering</span><span class="spec">virtual soundcheck</span><span class="spec">any console</span></div>
+      </div>
+      <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/show-recorder/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
     </article>
 
     <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; The Utility Apps</span><span class="sub-note">Small menu-bar tools that each do one job well.</span></div>

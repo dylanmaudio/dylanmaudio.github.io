@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="A DAW built for live sound: every channel from any console to its own file, the 2-track mastered as it records, and a virtual soundcheck. Coming in December.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<link rel="icon" href="/assets/logo.png">
+<title>Show Recorder — the DAW for live sound: multitrack recording and mastering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://dylanmaudio.com/products/show-recorder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dylan [M] Audio">
+<meta property="og:title" content="Show Recorder — the DAW for live sound: multitrack recording and mastering">
+<meta property="og:description" content="A DAW built for live sound: every channel from any console to its own file, the 2-track mastered as it records, and a virtual soundcheck. Coming in December.">
+<meta property="og:url" content="https://dylanmaudio.com/products/show-recorder/">
+<meta property="og:image" content="https://dylanmaudio.com/assets/show-recorder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Show Recorder — the DAW for live sound: multitrack recording and mastering">
+<meta name="twitter:description" content="A DAW built for live sound: every channel from any console to its own file, the 2-track mastered as it records, and a virtual soundcheck. Coming in December.">
+<meta name="twitter:image" content="https://dylanmaudio.com/assets/show-recorder.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Show Recorder","operatingSystem":"macOS 11+","applicationCategory":"MultimediaApplication","description":"The DAW built for live sound. Your 2-track, mastered by the time the show ends.","url":"https://dylanmaudio.com/products/show-recorder/","author":{"@type":"Person","name":"Dylan Mitrovich","url":"https://dylanmaudio.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is it out, and what will it cost?","acceptedAnswer":{"@type":"Answer","text":"In December \u2014 it\u2019s in beta with engineers now. The price comes with the launch: press Get notified on this page to hear it first. There\u2019s nothing to download yet."}},{"@type":"Question","name":"Which consoles does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any. It records through any audio interface the Mac sees \u2014 Dante, MADI, USB \u2014 whatever the desk. Reading the desk\u2019s names, colours and scenes goes console by console: the dLive first, through the free MIDI Bridge, with more manufacturers on the way."}},{"@type":"Question","name":"Will upgrades cost extra?","acceptedAnswer":{"@type":"Answer","text":"No. One licence covers two Macs and every future version, with no upgrade fees."}},{"@type":"Question","name":"What if it crashes, or the power goes, mid-show?","acceptedAnswer":{"@type":"Answer","text":"The take is recovered when the session next opens: everything written to disk is kept. With a second copy on another drive, a dead main drive doesn\u2019t lose the show either."}},{"@type":"Question","name":"Do I have to record at my system\u2019s sample rate?","acceptedAnswer":{"@type":"Answer","text":"No. Record at 48\u00a0kHz from a 96\u00a0kHz system, converted as it records \u2014 half the disk \u2014 and the interface\u2019s rate is never touched."}},{"@type":"Question","name":"Is it a full DAW? Does it host plugins?","acceptedAnswer":{"@type":"Answer","text":"It\u2019s a DAW built around the live show: record, edit, mix, master and export. It doesn\u2019t host plugins: the EQ, compressor, tape, clipper and limiter are built in, and the stems export to any other DAW when you want one."}},{"@type":"Question","name":"Does it need MIDI Bridge?","acceptedAnswer":{"@type":"Answer","text":"Only for the console features: names and colours, scene markers and recalling scenes in playback. Recording, the mix and timecode need nothing else."}},{"@type":"Question","name":"Windows? Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"Apple Silicon Macs, on macOS 11 or later."}}]}]}</script>
+<style>
+  :root{--bg:#0b0e12;--surface:#12171d;--surface-2:#161b21;--border:#232b34;--hairline:#1a212a;
+    --text:#e6edf3;--muted:#8b949e;--dim:#5a6573;--blue:#4fa3f7;--green:#62d27a;--amber:#e89e3c;--red:#e85c5c;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Monaco,Consolas,monospace;--maxw:1120px;--pad:clamp(20px,5vw,48px);}
+  *{box-sizing:border-box;} html{scroll-behavior:smooth;} html,body{margin:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;} ::selection{background:rgba(79,163,247,0.28);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);}
+  .kicker .tick{color:var(--dim);}
+  /* toolbar */
+  header.bar{position:sticky;top:0;z-index:50;background:rgba(11,14,18,0.82);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hairline);}
+  .bar-inner{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;gap:20px;}
+  .wordmark{font-weight:600;font-size:15px;letter-spacing:0.09em;text-transform:uppercase;display:flex;align-items:center;gap:10px;white-space:nowrap;}
+  .wordmark .logo-mark{width:26px;height:26px;border-radius:50%;display:block;}
+  .wordmark .br{color:var(--blue);font-weight:700;letter-spacing:0;margin:0 -0.18em;}
+  .bar nav{margin-left:auto;display:flex;align-items:center;gap:6px;}
+  .bar nav a{font-size:13px;color:var(--muted);padding:6px 12px;border-radius:7px;transition:color .15s,background .15s;}
+  .bar nav a:hover{color:var(--text);background:var(--surface-2);} .bar nav a.active{color:var(--text);}
+  .nav-icon{display:inline-flex;align-items:center;padding:6px 9px;}
+  .nav-icon:hover{color:#5865F2;background:var(--surface-2);}
+  .bar .store-btn{font-family:var(--mono);font-size:12px;letter-spacing:0.03em;color:var(--text);border:1px solid var(--border);
+    padding:7px 13px;border-radius:8px;margin-left:6px;transition:border-color .15s,color .15s;}
+  .bar .store-btn:hover{border-color:var(--blue);color:var(--blue);}
+  @media (max-width:760px){.bar nav a:not(.store-btn):not(.nav-icon){display:none;}}
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;padding:11px 18px;border-radius:9px;
+    border:1px solid transparent;cursor:pointer;transition:all .15s;font-family:inherit;}
+  .btn .arw{transition:transform .18s;} .btn:hover .arw{transform:translateX(3px);}
+  .btn-primary{background:var(--blue);color:#06121f;font-weight:600;} .btn-primary:hover{background:#6cb4fa;}
+  .btn-ghost{border-color:var(--border);color:var(--text);} .btn-ghost:hover{border-color:var(--muted);background:var(--surface);}
+  .btn-discord{background:#5865F2;color:#fff;font-weight:600;} .btn-discord:hover{background:#6b76f0;}
+  .btn.disabled{opacity:.55;pointer-events:none;}
+  [hidden]{display:none!important;}
+  .sale-banner{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:22px 0 0;padding:12px 16px;
+    border-radius:11px;border:1px solid color-mix(in srgb,var(--green) 40%,var(--border));background:rgba(98,210,122,0.08);}
+  .sale-banner .s-hi{font-weight:640;color:var(--green);font-size:1.02rem;}
+  .sale-banner .s-sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:0.02em;}
+  .sale-banner code, .p-band code{font-family:var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:1px 6px;}
+  .srow s, .p-band s{color:var(--dim);}
+  section{padding-block:clamp(52px,8vw,96px);}
+  /* product hero */
+  .p-hero{border-bottom:1px solid var(--hairline);position:relative;overflow:hidden;}
+  .p-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(90% 60% at 20% 0%,rgba(79,163,247,0.10),transparent 55%);}
+  .p-hero-inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:clamp(40px,6vw,64px) var(--pad) clamp(36px,5vw,56px);}
+  .crumb{font-family:var(--mono);font-size:12px;color:var(--dim);display:inline-flex;gap:7px;align-items:center;letter-spacing:0.03em;}
+  .crumb:hover{color:var(--blue);}
+  .p-id{display:flex;align-items:center;gap:18px;margin-top:22px;}
+  .p-id img{width:72px;height:72px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.45);flex-shrink:0;}
+  .p-id h1{margin:0;font-size:clamp(2rem,4.6vw,3rem);letter-spacing:-0.02em;font-weight:650;}
+  .p-id .abbr{color:var(--dim);font-weight:500;font-size:0.5em;margin-left:8px;letter-spacing:0.04em;}
+  .p-badges{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--blue) 32%,var(--border));color:var(--blue);background:rgba(79,163,247,0.08);}
+  .tag.free{border-color:color-mix(in srgb,var(--green) 38%,var(--border));color:var(--green);background:rgba(98,210,122,0.08);}
+  .soon{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber);
+    border:1px solid color-mix(in srgb,var(--amber) 38%,var(--border));background:rgba(232,158,60,0.09);border-radius:999px;padding:4px 10px;}
+  .p-tagline{margin:24px 0 0;max-width:56ch;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;color:var(--text);}
+  .p-cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  /* video */
+  .video-wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+  .video-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--border);
+    background:linear-gradient(180deg,#10151b,#0b0e12);}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-facade{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;}
+  .video-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .video-facade .play{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(11,14,18,0.7);border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(4px);}
+  .video-facade .play svg{width:30px;height:30px;fill:#fff;margin-left:4px;}
+  .video-soon{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--dim);}
+  .video-soon .ring{width:64px;height:64px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);}
+  .video-soon .ring svg{width:26px;height:26px;fill:currentColor;margin-left:3px;}
+  .video-soon .lbl{font-family:var(--mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;}
+  /* store gallery (the LS product images, shown at a proper size in a scroller) */
+  .p-gallery .wrap{display:flex;justify-content:center;}
+  .g-wrap{width:100%;max-width:760px;}
+  /* isolation + translateZ: iOS Safari can leave part of an image unpainted inside a
+     rounded overflow:hidden box around a scroller; its own layer avoids that. */
+  .gallery{position:relative;width:100%;border-radius:16px;overflow:hidden;isolation:isolate;transform:translateZ(0);
+    border:1px solid var(--border);box-shadow:0 18px 48px rgba(0,0,0,0.5);}
+  .g-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    scrollbar-width:none;}
+  .g-track::-webkit-scrollbar{display:none;}
+  .g-slide{flex:0 0 100%;scroll-snap-align:start;margin:0;}
+  .g-slide img,.g-slide video{display:block;width:100%;height:auto;background:#0b0e12;}
+  .g-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;
+    border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--text);
+    background:rgba(11,14,18,0.66);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);transition:background .15s,opacity .15s;}
+  .g-nav:hover{background:rgba(11,14,18,0.85);} .g-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .g-nav:disabled{opacity:0;pointer-events:none;} .g-prev{left:12px;} .g-next{right:12px;}
+  .g-dots{display:flex;gap:8px;justify-content:center;margin-top:16px;}
+  .g-dot{width:8px;height:8px;padding:0;border-radius:50%;cursor:pointer;border:0;background:var(--border);transition:background .15s,transform .15s;}
+  .g-dot[aria-current="true"]{background:var(--blue);transform:scale(1.25);}
+  @media (hover:none){.g-nav{display:none;}}
+  /* overview */
+  .p-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(28px,5vw,60px);align-items:start;}
+  @media (max-width:820px){.p-grid{grid-template-columns:1fr;gap:28px;}}
+  .p-lead{font-size:1.14rem;line-height:1.55;color:var(--text);margin:0 0 22px;}
+  .p-body p{color:var(--muted);margin:0 0 16px;max-width:60ch;}
+  .p-sec-k{margin-bottom:16px;}
+  .feature-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;}
+  .feature-list li{display:flex;gap:12px;align-items:flex-start;color:var(--text);font-size:0.98rem;}
+  .feature-list .ck{color:var(--green);flex-shrink:0;margin-top:2px;}
+  .feature-list .ck svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;}
+  .side{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;font-family:var(--mono);font-size:13px;}
+  .side .h{color:var(--dim);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--hairline);}
+  .srow{display:flex;justify-content:space-between;gap:14px;padding:6px 0;}
+  .srow .k{color:var(--dim);} .srow .v{color:var(--text);text-align:right;} .srow .v.g{color:var(--green);}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .chips .spec{font-family:var(--mono);font-size:11px;color:var(--dim);border:1px solid var(--hairline);border-radius:6px;padding:3px 8px;background:var(--bg);}
+  /* long-form (optional per product: common.PRODUCTS[slug]["longform"]) */
+  .lf{border-top:1px solid var(--hairline);}
+  .lf .wrap{max-width:820px;}
+  .lf-block{margin-bottom:clamp(40px,6vw,64px);} .lf-block:last-child{margin-bottom:0;}
+  .lf p{color:var(--muted);margin:0 0 16px;max-width:68ch;} .lf p:last-child{margin-bottom:0;}
+  .lf h3{font-size:1.05rem;font-weight:620;letter-spacing:-0.01em;margin:26px 0 8px;color:var(--text);}
+  .lf .lf-item:first-of-type h3{margin-top:0;}
+  .lf em{color:var(--text);font-style:italic;}
+  .lf-steps{counter-reset:step;list-style:none;padding:0;margin:0 0 16px;}
+  .lf-steps li{counter-increment:step;position:relative;padding-left:44px;margin-bottom:18px;}
+  .lf-steps li::before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--blue);
+    border:1px solid color-mix(in srgb,var(--blue) 40%,var(--border));background:rgba(79,163,247,0.08);}
+  .lf-steps li h3{margin-top:2px;}
+  .lf code{font-family:var(--mono);font-size:0.9em;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1px 6px;}
+  #install{scroll-margin-top:80px;} .lf a{color:var(--blue);} .lf a:hover{text-decoration:underline;}
+  /* what's new */
+  .wn{border-top:1px solid var(--hairline);}
+  .wn .wrap{max-width:820px;}
+  .wn-h{font-size:1.3rem;font-weight:640;letter-spacing:-0.01em;margin:0 0 16px;}
+  .wn-date{color:var(--dim);font-weight:500;font-size:0.8em;}
+  .wn-list{margin:0;padding-left:20px;color:var(--muted);}
+  .wn-list li{margin:0 0 10px;max-width:68ch;}
+  .wn-more summary{cursor:pointer;color:var(--blue);font-family:var(--mono);font-size:13px;margin:6px 0 14px;}
+  /* cta band */
+  .p-band{border-top:1px solid var(--hairline);text-align:center;}
+  .p-band h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-0.02em;font-weight:640;margin:14px 0 0;text-wrap:balance;}
+  .p-band p{color:var(--muted);margin:14px auto 0;max-width:46ch;}
+  .p-band .p-cta-row{justify-content:center;}
+  .p-band .p-offline{max-width:62ch;margin:44px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:13.5px;scroll-margin-top:80px;}
+  .p-offline .k{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);}
+  .p-offline a{color:var(--blue);font-family:var(--mono);font-size:0.95em;white-space:nowrap;} .p-offline a:hover{text-decoration:underline;}
+  /* footer */
+  footer.site{border-top:1px solid var(--hairline);padding:34px var(--pad);}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);}
+  .foot-inner .fl{display:flex;gap:20px;flex-wrap:wrap;} .foot-inner a:hover{color:var(--text);}
+  .foot-inner .fl .di:hover{color:#5865F2;}
+  .foot-mono{font-family:var(--mono);font-size:12px;}
+  .foot-legal{max-width:78ch;margin:20px auto 0;padding-top:18px;border-top:1px solid var(--hairline);font-size:11.5px;line-height:1.5;color:var(--dim);}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;}}
+</style>
+</head>
+<body class="product">
+<header class="bar">
+  <div class="bar-inner">
+    <a href="/" class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</a>
+    <nav>
+      <a href="/#software" class="active">Software</a>
+      <a href="/about.html">About</a>
+      <a href="/#book">Book</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://discord.gg/zBkPrFhzPQ" class="nav-icon" aria-label="Join the Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.45.882-.617 1.283a18.27 18.27 0 0 0-5.535 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.9 8.48 1.14 12.49 1.52 16.44a19.9 19.9 0 0 0 6.05 3.06c.49-.67.925-1.38 1.3-2.13-.716-.27-1.4-.605-2.045-.998.171-.126.34-.257.5-.39a14.2 14.2 0 0 0 12.35 0c.163.14.332.27.5.39-.646.394-1.333.728-2.048.998.375.75.81 1.46 1.3 2.13a19.87 19.87 0 0 0 6.053-3.06c.447-4.58-.766-8.55-3.212-12.07ZM8.02 14.01c-1.183 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.182 0-2.156-1.085-2.156-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg></a>
+      <a href="https://store.dylanmaudio.com" class="store-btn">Store&nbsp;&#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<section class="p-hero">
+  <div class="p-hero-inner">
+    <a class="crumb" href="/#software">&larr; All software</a>
+    <div class="p-id">
+      <img src="/assets/show-recorder.png" alt="Show Recorder app icon" width="72" height="72" />
+      <div>
+        <h1>Show Recorder</h1>
+        <div class="p-badges"><span class="tag">Coming in December</span></div>
+      </div>
+    </div>
+    <p class="p-tagline">The DAW built for live sound. Your 2-track, mastered by the time the show ends.</p>
+    
+    <div class="p-cta-row"><span class="btn btn-ghost disabled">Coming in December</span><a href="https://discord.gg/zBkPrFhzPQ" class="btn btn-discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.45.882-.617 1.283a18.27 18.27 0 0 0-5.535 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.9 8.48 1.14 12.49 1.52 16.44a19.9 19.9 0 0 0 6.05 3.06c.49-.67.925-1.38 1.3-2.13-.716-.27-1.4-.605-2.045-.998.171-.126.34-.257.5-.39a14.2 14.2 0 0 0 12.35 0c.163.14.332.27.5.39-.646.394-1.333.728-2.048.998.375.75.81 1.46 1.3 2.13a19.87 19.87 0 0 0 6.053-3.06c.447-4.58-.766-8.55-3.212-12.07ZM8.02 14.01c-1.183 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.182 0-2.156-1.085-2.156-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg> Get notified</a></div>
+  </div>
+</section>
+
+
+
+
+
+<section><div class="wrap p-grid">
+  <div class="p-body">
+    <div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; What it does</div>
+    <p class="p-lead">Show Recorder is a DAW built for live sound. Every channel from any console records to its own file, through any interface the Mac sees, and it&rsquo;s built to be left running for the whole show. The desk&rsquo;s 2-track and the crowd mics run through a full mastering chain as the show records, so the mix is mastered and ready to hand over seconds after you press Stop. Then edit, find the songs, export the stems, and play the night back through the desk for tomorrow&rsquo;s virtual soundcheck. One licence covers every future version: no paid upgrades.</p>
+  </div>
+  <div>
+    <ul class="feature-list"><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Every channel to its own file, from any console, through any interface: Dante, MADI, USB</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Your 2-track mastered as it records: EQ, compressor, tape, clipper and limiter, ready at Stop</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Built to be left running: pre-record, a second copy, crash recovery, every dropout marked</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Edit like a DAW: split, trim, slip, clip gain, ripple-delete a song</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Virtual soundcheck: every track back out where it came in</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Find Songs, then the mix and stems per song, loudness and true peak measured</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Timecode in and out: every night of a run lines up on one timeline</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Names, colours and scenes from the desk: the dLive first, more on the way</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>No paid upgrades: one licence, two Macs, every future version</span></li></ul>
+    <div class="side" style="margin-top:24px;">
+      <div class="h">// At a glance</div>
+      <div class="srow"><span class="k">Status</span><span class="v">Coming in December</span></div>
+      <div class="srow"><span class="k">Platform</span><span class="v">macOS 11+</span></div><div class="srow"><span class="k">Chip</span><span class="v">Apple Silicon</span></div><div class="srow"><span class="k">Consoles</span><span class="v">Any</span></div><div class="srow"><span class="k">Upgrades</span><span class="v">Free, every version</span></div><div class="srow"><span class="k">Beta</span><span class="v">With engineers now</span></div>
+      
+      <div class="srow"><span class="k">Maker</span><span class="v">dylanmaudio</span></div>
+      <div class="chips"><span class="spec">DAW for live sound</span><span class="spec">multitrack</span><span class="spec">mastering</span><span class="spec">virtual soundcheck</span><span class="spec">any console</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="lf"><div class="wrap"><div class="lf-block"><div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; In detail</div><div class="lf-item"><h3>Board tapes that don&rsquo;t sound like board tapes.</h3><p>The desk&rsquo;s 2-track (or your own mix of the multitrack), with the crowd mics blended in on their own Ambient Bus, through a real mastering chain: a 24-band mix EQ with dynamic bands and linear phase, a mix compressor with optical and discrete thresholds and a transformer stage, tape saturation, a clipper, and a limiter with eight styles and true peak. Switch on Render the mix during each take and it&rsquo;s mastered as the show records, a second or so behind: WAV, MP3 or both, ready seconds after Stop. The recording itself is never touched. Point the export folder at Dropbox, iCloud Drive or Google Drive and the mix is on its way to the band before the truck&rsquo;s loaded.</p></div><div class="lf-item"><h3>Every channel, from any console.</h3><p>Every armed track records to its own file &mdash; Broadcast WAV, or lossless FLAC at a fraction of the disk &mdash; through any audio interface the Mac sees, whatever the desk. Running 96&nbsp;kHz? Record at 48&nbsp;kHz, converted as it records: half the disk, and your interface&rsquo;s rate is never touched.</p></div><div class="lf-item"><h3>Built to be left running.</h3><p>Before you start, it tells you how long the disk can record against the show&rsquo;s length, and warns you before a FAT32 drive cuts a track short. Pre-record keeps the seconds before you pressed Record, so a late press still has the count-in. A second copy of every take goes to another drive, a take is recovered after a crash or a power cut, and every dropout is counted and marked where it happened.</p></div><div class="lf-item"><h3>A DAW, built around the show.</h3><p>A timeline that draws the waveforms as the take records. Split, trim and slip clips; set a clip&rsquo;s gain, mute or polarity; ripple-delete a song or move it, every track with it. Markers, regions, and undo for every edit. The Mixer and the mastering chain are heard live as you set them, saved with the session and carried night to night, and the FOH meter reads loudness, range, true peak and phase.</p></div><div class="lf-item"><h3>Play the night back out.</h3><p>Every track plays back out where it came in, for a virtual soundcheck with no band on stage. Soundcheck mute and solo choose what reaches the desk, and playback can follow the show&rsquo;s timecode.</p></div><div class="lf-item"><h3>Every song, found and exported.</h3><p>Find Songs splits the 2-track at its gaps, a region per song. Export the mastered mix and the stems for the show, each song or a selection, normalised to &minus;14&nbsp;LUFS or your own target under a true-peak ceiling, with the loudness, range and true peak of every mix reported.</p></div><div class="lf-item"><h3>Timecode, built in.</h3><p>Every take is placed at its timecode to the sample, so every night of a run lines up. Recording can start when the code does; in playback, LTC and MTC go out for a desk or show controller to chase, and MMC can play, stop and record.</p></div><div class="lf-item"><h3>Your desk&rsquo;s names, colours and scenes.</h3><p>On a dLive, New Session from the console builds the session from the desk: every channel named and coloured, stereo pairs joined, the desk&rsquo;s mixes ready to record as their own rows. Every scene recalled during a take becomes a named marker, and Recall scenes in playback puts the desk back in each song&rsquo;s scene. All through the free <a href="/products/midi-bridge/">MIDI Bridge</a>. The dLive is the first console; more manufacturers are on the way.</p></div><div class="lf-item"><h3>Bring work in, take it anywhere.</h3><p>Import Audio brings in WAV and FLAC, and Import Mix Settings is there too. Every recording opens in Reaper and other DAWs as Broadcast WAV, or FLAC with its timecode tag.</p></div><div class="lf-item"><h3>No paid upgrades.</h3><p>One licence, two Macs, this and every future version. It goes online only to activate, never during a take.</p></div></div><div class="lf-block"><div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; Who it&rsquo;s for</div><p>FOH engineers who record every night of a run; touring engineers who owe the band a mix after the show; house and festival engineers who virtual soundcheck before doors; churches recording every service; and anyone tired of paying again for a recorder they already own.</p></div><div class="lf-block"><div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; Questions</div><div class="lf-item"><h3>When is it out, and what will it cost?</h3><p>In December &mdash; it&rsquo;s in beta with engineers now. The price comes with the launch: press Get notified on this page to hear it first. There&rsquo;s nothing to download yet.</p></div><div class="lf-item"><h3>Which consoles does it work with?</h3><p>Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, USB &mdash; whatever the desk. Reading the desk&rsquo;s names, colours and scenes goes console by console: the dLive first, through the free MIDI Bridge, with more manufacturers on the way.</p></div><div class="lf-item"><h3>Will upgrades cost extra?</h3><p>No. One licence covers two Macs and every future version, with no upgrade fees.</p></div><div class="lf-item"><h3>What if it crashes, or the power goes, mid-show?</h3><p>The take is recovered when the session next opens: everything written to disk is kept. With a second copy on another drive, a dead main drive doesn&rsquo;t lose the show either.</p></div><div class="lf-item"><h3>Do I have to record at my system&rsquo;s sample rate?</h3><p>No. Record at 48&nbsp;kHz from a 96&nbsp;kHz system, converted as it records &mdash; half the disk &mdash; and the interface&rsquo;s rate is never touched.</p></div><div class="lf-item"><h3>Is it a full DAW? Does it host plugins?</h3><p>It&rsquo;s a DAW built around the live show: record, edit, mix, master and export. It doesn&rsquo;t host plugins: the EQ, compressor, tape, clipper and limiter are built in, and the stems export to any other DAW when you want one.</p></div><div class="lf-item"><h3>Does it need MIDI Bridge?</h3><p>Only for the console features: names and colours, scene markers and recalling scenes in playback. Recording, the mix and timecode need nothing else.</p></div><div class="lf-item"><h3>Windows? Intel Macs?</h3><p>Apple Silicon Macs, on macOS 11 or later.</p></div></div></div></section>
+
+
+
+<section class="p-band"><div class="wrap"><div class="kicker" style="display:inline-block;"><span class="tick">//</span>&nbsp; Show Recorder</div><h2>Show Recorder is coming in December.</h2><p>Join the Discord to hear the moment it lands — and help shape it.</p><div class="p-cta-row"><a href="https://discord.gg/zBkPrFhzPQ" class="btn btn-discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.45.882-.617 1.283a18.27 18.27 0 0 0-5.535 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.9 8.48 1.14 12.49 1.52 16.44a19.9 19.9 0 0 0 6.05 3.06c.49-.67.925-1.38 1.3-2.13-.716-.27-1.4-.605-2.045-.998.171-.126.34-.257.5-.39a14.2 14.2 0 0 0 12.35 0c.163.14.332.27.5.39-.646.394-1.333.728-2.048.998.375.75.81 1.46 1.3 2.13a19.87 19.87 0 0 0 6.053-3.06c.447-4.58-.766-8.55-3.212-12.07ZM8.02 14.01c-1.183 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.182 0-2.156-1.085-2.156-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg> Get notified</a><a href="/#contact" class="btn btn-ghost">Contact</a></div></div></section>
+
+<footer class="site">
+  <div class="foot-inner">
+    <div class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
+    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="https://discord.gg/zBkPrFhzPQ" target="_blank" rel="noopener">Discord</a><a href="https://store.dylanmaudio.com">Store &#8599;</a><a href="/privacy/">Privacy</a></div>
+    <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
+  </div>
+  <div class="foot-legal">Developed independently by dylanmaudio and not affiliated with, endorsed by, or supported by Allen&nbsp;&amp;&nbsp;Heath Ltd. dLive, Avantis, SQ and Qu are trademarks of Allen&nbsp;&amp;&nbsp;Heath Ltd, used here for identification only.</div>
+</footer>
+
+<script>
+  (function(){var s=document.getElementById('whats-new');if(!s)return;fetch('/updates/'+s.dataset.slug+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){if(!m||m.version!==s.dataset.version)return;if(m.released){var d=new Date(m.released+'T12:00:00');s.querySelector('.wn-date').textContent=' · released '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}s.hidden=false;if(location.hash==='#whats-new')s.scrollIntoView();}).catch(function(){});})();
+  (function(){var s=document.querySelector('[data-sale-until]');if(!s)return;var now=Date.now(),end=new Date(s.getAttribute('data-sale-until')+'T23:59:59').getTime(),f=s.getAttribute('data-sale-from'),on=now<=end&&(!f||now>=new Date(f+'T00:00:00').getTime());document.querySelectorAll('.sale-only').forEach(function(e){e.hidden=!on;});document.querySelectorAll('.sale-reg').forEach(function(e){e.hidden=on;});if(on){document.querySelectorAll('a[data-sale-code]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('checkout[discount_code]',a.getAttribute('data-sale-code'));a.href=u.toString();}catch(e){}});}})();
+  (function(){try{var q=new URLSearchParams(location.search),keys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'],got=[];keys.forEach(function(k){var v=q.get(k);if(v){got.push([k,v.slice(0,100)]);}});if(!got.length)return;document.querySelectorAll('a[href^="https://store.dylanmaudio.com/checkout/"],a[href^="https://licence.dylanmaudio.com/buy/"]').forEach(function(a){var u=new URL(a.href),ls=u.origin==='https://store.dylanmaudio.com';got.forEach(function(kv){u.searchParams.set(ls?'checkout[custom]['+kv[0]+']':kv[0],kv[1]);});a.href=u.toString();});}catch(e){}})();
+  
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DWELL=5000;
+document.querySelectorAll('[data-gallery]').forEach(function(g){
+  var track=g.querySelector('.g-track'),slides=[].slice.call(track.children),n=slides.length,
+      dots=g.querySelectorAll('.g-dot'),prev=g.querySelector('.g-prev'),next=g.querySelector('.g-next'),
+      cur=0,auto=!reduce,inView=!('IntersectionObserver' in window),held=false,timer=null,plays=0,t;
+  function vid(i){return slides[i].querySelector('video');}
+  function at(){return Math.round(track.scrollLeft/track.clientWidth);}
+  function show(i){track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'});}
+  function running(){return auto&&inView&&!held&&!document.hidden;}
+  function advance(){if(running())show((cur+1)%n);}
+  function schedule(){clearTimeout(timer);if(running()&&!vid(cur))timer=setTimeout(advance,DWELL);}
+  function play(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){clearTimeout(timer);timer=setTimeout(advance,DWELL);});}
+  function activate(){slides.forEach(function(s,j){var v=vid(j);if(!v)return;
+    if(j===cur&&inView&&!reduce){v.currentTime=0;plays=0;play(v);}else v.pause();});
+    var nv=vid((cur+1)%n);if(nv)nv.preload='auto';}
+  function stop(){auto=false;clearTimeout(timer);}
+  slides.forEach(function(s,j){var v=vid(j);if(!v)return;
+    if(reduce){v.controls=true;v.preload='metadata';}
+    v.addEventListener('ended',function(){plays++;
+      if(running()&&plays*v.duration*1000>=DWELL)advance();else if(!reduce){v.currentTime=0;play(v);}});});
+  prev.addEventListener('click',function(){stop();show(Math.max(0,at()-1));});
+  next.addEventListener('click',function(){stop();show(Math.min(n-1,at()+1));});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){stop();show(i);});});
+  var tx=0,ty=0;
+  track.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  track.addEventListener('touchmove',function(e){var dx=Math.abs(e.touches[0].clientX-tx),dy=Math.abs(e.touches[0].clientY-ty);
+    if(dx>10&&dx>dy)stop();},{passive:true});
+  track.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')stop();});
+  track.addEventListener('keydown',stop);
+  track.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop();},{passive:true});
+  g.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){held=true;schedule();}});
+  g.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){held=false;schedule();}});
+  g.addEventListener('focusin',function(){held=true;schedule();});
+  g.addEventListener('focusout',function(){held=false;schedule();});
+  document.addEventListener('visibilitychange',schedule);
+  if(!inView)new IntersectionObserver(function(es){inView=es[0].isIntersecting;activate();schedule();},{threshold:0.5}).observe(g);
+  track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){
+    var c=at();dots.forEach(function(d,i){d.setAttribute('aria-current',i===c?'true':'false');});
+    prev.disabled=c<=0;next.disabled=c>=n-1;
+    if(c!==cur){cur=c;activate();}schedule();},60);},{passive:true});
+  prev.disabled=true;activate();schedule();
+});
+})();
+
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d20d574500344548bef2df8dba76b57d"}'></script>
+</body>
+</html>

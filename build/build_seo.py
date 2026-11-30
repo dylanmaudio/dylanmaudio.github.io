@@ -19,6 +19,7 @@ PAGES = [
     ("products/console-control/", "0.7"),
     ("products/show-recorder/", "0.7"),
     ("privacy/", "0.2"),
+    ("pricing/", "0.6"),
     ("terms/", "0.2"),
     ("refunds/", "0.2"),
     ("products/companion/", "0.6"),

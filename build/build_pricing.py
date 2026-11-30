@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Generate the pricing page -> pricing/index.html (served at /pricing/).
+
+Written 30 Nov 2026 for Paddle's domain review, whose form wants a pricing
+page at its own address (it refused the homepage). Prices come from the same
+places as the homepage's cards (common.PRODUCTS, and the bundles below, which
+match build_site.py's), so the two can't drift: change a price in one, change
+it here in the same commit.
+
+Console Control and Show Recorder are "coming" with no price until the
+operator publishes one (their launch adds the price here and on the cards).
+The dLive Menubar Utilities bundle is renamed Console Menubar Utilities on
+8 Dec, with Console Bridge: not before.
+"""
+import common as C
+import build_404 as NF
+import build_privacy as PV
+
+UPDATED = "30 November 2026"
+
+PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
+FREE = ("midi-bridge", "companion")
+COMING = ("console-control", "show-recorder")
+
+# The homepage's two bundle cards (build_site.py), same names, prices and words.
+BUNDLES = [
+    ("dLive Menubar Utilities", "$69", "$78",
+     "Talk Light Trigger + Pilot Tone Trigger, plus MIDI Bridge &mdash; the dLive menu-bar set, on Mac and Windows. "
+     "One key unlocks both paid apps.", "dlive-menubar"),
+    ("All Menubar Utilities", "$109", "$147",
+     "Every menu-bar app &mdash; Talk Light Trigger, Pilot Tone Trigger and Time Code Tool &mdash; in one licence, "
+     "on Mac and Windows. One key unlocks all three paid apps; MIDI Bridge is free for everyone.", "all-menubar"),
+]
+
+CSS = r"""
+  /* Pricing */
+  .pr-list { margin:8px 0 0; border-top:1px solid var(--border); }
+  .pr-row { display:flex; gap:16px; align-items:flex-start; justify-content:space-between;
+            padding:16px 0; border-bottom:1px solid var(--border); }
+  .pr-row .pr-main { flex:1; min-width:0; }
+  .pr-row h3 { margin:0; font-size:1.02rem; font-weight:620; }
+  .pr-row h3 a { color:var(--text); }
+  .pr-row p { margin:4px 0 0; color:var(--muted); font-size:0.93rem; }
+  .pr-row .pr-price { text-align:right; white-space:nowrap; }
+  .pr-row .pr-amt { font-family:var(--mono); font-size:17px; font-variant-numeric:tabular-nums; color:var(--text); }
+  .pr-row .pr-amt .was { color:var(--dim); text-decoration:line-through; font-size:0.78em; margin-right:4px; }
+  .pr-row .pr-buy { display:block; margin-top:6px; font-size:0.88rem; }
+  .pr-note { font-size:0.93rem; }
+  @media (max-width:520px) { .pr-row .pr-price { white-space:normal; max-width:7.5em; } }
+"""
+
+
+def row(name, href, desc, amount, buy=None, buy_label="Buy"):
+    buy_html = f'<a class="pr-buy" href="{buy}">{buy_label} &rarr;</a>' if buy else ""
+    return (f'      <div class="pr-row"><div class="pr-main"><h3><a href="{href}">{name}</a></h3><p>{desc}</p></div>'
+            f'<div class="pr-price"><div class="pr-amt">{amount}</div>{buy_html}</div></div>')
+
+
+def body():
+    P = C.PRODUCTS
+    paid = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"], P[s]["price"], C.CHECKOUT[s]) for s in PAID)
+    bundles = "\n".join(row(n, "/#software", d, f'<span class="was">{was}</span> {price}', C.CHECKOUT[key], "Get bundle")
+                        for n, price, was, d, key in BUNDLES)
+    free = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"], "Free") for s in FREE)
+    coming = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"], "Coming in December") for s in COMING)
+    return f"""
+<main>
+  <article class="pv">
+    <div class="kicker"><span class="tick">//</span>&nbsp; Pricing</div>
+    <h1>Pricing</h1>
+    <p class="lede">Every app and bundle, and what it costs. Prices are in US dollars. Each paid app runs in full for 20 minutes each launch without a key, so you can try it with your rig first.</p>
+    <p class="upd">Updated {UPDATED}</p>
+
+    <h2>Apps</h2>
+    <div class="pr-list">
+{paid}
+    </div>
+
+    <h2>Bundles</h2>
+    <div class="pr-list">
+{bundles}
+    </div>
+
+    <h2>Free</h2>
+    <div class="pr-list">
+{free}
+    </div>
+
+    <h2>Coming soon</h2>
+    <div class="pr-list">
+{coming}
+    </div>
+
+    <h2>What a licence includes</h2>
+    <p class="pr-note">A licence has no end date. Each app in a licence can be activated on up to two computers at a time. Every purchase has a <a href="/refunds/">30-day money-back guarantee</a>, and the <a href="/terms/">Terms of Sale</a> say who sells to you and how.</p>
+  </article>
+</main>
+"""
+
+
+def build():
+    html = NF.HTML
+    head, rest = html.split("<main>", 1)
+    tail = rest.split("</main>", 1)[1]
+    tail = tail[:tail.index("<script>")] + "</body>\n</html>"          # drop the 404's path script
+    head = (head.replace('<meta name="robots" content="noindex, follow">\n', "")
+                .replace("<title>Page not found — Dylan [M] Audio</title>",
+                         '<title>Pricing — Dylan [M] Audio</title>\n'
+                         '<meta name="description" content="Prices for every dylanmaudio app and bundle: Talk Light '
+                         'Trigger, Pilot Tone Trigger, Time Code Tool, the menu-bar bundles, and the free apps.">')
+                .replace("</style>", PV.CSS + CSS + "</style>"))
+    assert "<title>Pricing" in head and "noindex" not in head
+    out = head + body().strip("\n") + "\n" + tail
+    out = (out.replace("__DISCORD_URL__", C.DISCORD_URL)
+              .replace("__DISCORD_SVG__", C.DISCORD_SVG)
+              .replace("__STORE_URL__", C.STORE_URL)
+              .replace("__NONAFFIL__", C.NONAFFIL))
+    C.write("pricing/index.html", C.inject_analytics(out))
+
+
+if __name__ == "__main__":
+    build()

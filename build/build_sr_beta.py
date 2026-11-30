@@ -33,8 +33,8 @@ import build_beta as B          # the guide's building blocks and styles, shared
 SLUG = "sr-beta"
 NAME = "Show Recorder"
 ICON = "show-recorder.png"
-VERSION = "0.2.17 BETA"          # with the MIDI Bridge 1.5.0 beta, a second file on the store page (since 0.2.15, 28 Oct 2026)
-BETA_UNTIL = "1 January 2027"    # 0.2.17's own date (its CHANGELOG); earlier betas stop recording after 30 Nov
+VERSION = "0.3.2 BETA"           # with Console Bridge 1.5.0-beta.8, a second file on the store page (to testers 30 Nov 2026)
+BETA_UNTIL = "1 January 2027"    # from 0.2.17 (its CHANGELOG); 0.3.2 keeps it (setup.py BETA_UNTIL 2027-01-01)
 DOWNLOAD = C.CHECKOUT["show-recorder-beta"]
 CARDS = "show-recorder-beta"
 FEEDBACK = "mailto:dylan@dylanmaudio.com?subject=Show%20Recorder%20beta"
@@ -48,7 +48,7 @@ LEAD = ("Multitrack recording for live shows, built for FOH. Record every channe
 FEATURES = [
     "Any console, any audio interface: Dante, MADI, USB",
     "Virtual soundcheck: every track back out its own output",
-    "The finished mix built in: EQ, compression, tape, clipper and limiter on the buses and master",
+    "The finished mix built in: a channel strip for every track, and EQ, compression, tape, clipper and limiter on the master",
     "Find Songs, then export the stereo mix and stems per song, loudness measured",
     "Record at 48 kHz from a 96 kHz system, converted as it records",
     "Show-safe: disk time and FAT32 warnings, crash recovery, dropouts marked, Lock",
@@ -58,34 +58,50 @@ FEATURES = [
 # ---------------------------------------------------------------- the guide
 # The beta slides' copy (dylanmaudio-marketing store-assets/build_sr_beta_slides.py).
 
-NEW = [  # 0.2.17 against 0.2.15 (what testers held): the CHANGELOGs of 0.2.16 and 0.2.17 as built (f9b26552),
-         # chosen by STRATEGY: Show Recorder release, 18 Nov 2026; the same points as the testers' upload note
-    ("Every channel its own, at any rate.",
-     "At a session rate different from the interface&rsquo;s &mdash; 48 kHz from a 96 kHz Dante network, say "
-     "&mdash; each track now records its own input, past 32 channels too, and plays back only where it&rsquo;s "
-     "patched. Earlier betas could record the wrong input, or a mix of inputs, on some tracks. The interface label "
-     "shows both rates: &ldquo;recording 48 kHz &middot; interface 96 kHz&rdquo;."),
-    ("Sample rate conversion, your choice.",
-     "A new setting, in the Recording panel and <b>Settings &rarr; Recording</b>. Off, a session runs at the "
-     "interface&rsquo;s rate; On, you can record at another rate, as before. If you already use Show Recorder it "
-     "starts On, so nothing changes until you choose; on a new install it starts Off. New sessions also have a rate "
-     "of their own: <b>Settings &rarr; Recording &rarr; New sessions record at</b>. During a take, don&rsquo;t "
-     "change the interface&rsquo;s sample rate or its clock master: if it changes, press Stop and then Record."),
-    ("256-channel interfaces.",
-     "A 256-channel interface, a DAD Core 256 for example, now records and plays. Converting between rates at the "
-     "full 256 channels in and 256 out drops audio on an M1 Pro: if you need every channel, run the session at the "
-     "interface&rsquo;s own rate."),
-    ("Takes that come back.",
-     "Each track holds 10 seconds of audio on its way to the disk, so a drive held up for a few seconds no longer "
-     "costs audio. After a crash or a power cut the take comes back with its markers and renamed tracks, and a take "
-     "Stop couldn&rsquo;t save, on a full disk say, comes back when the session next opens."),
-    ("Markers and regions.",
-     "A click on a region selects it and leaves the playhead where it is; double-click to rename it. A click on a "
-     "marker goes to it; right-click to rename or delete. <kbd>[</kbd> twice while playing goes back two markers."),
-    ("And more.",
-     "New Session asks where to save the show; <b>Mute all</b> for the Sub-Mixer and Sync and the Multitrack "
-     "outputs; holding Space no longer stops a take and then plays; Record, Stop and Play no longer wait for an "
-     "Import Audio or a Save As that&rsquo;s copying files."),
+NEW = [  # 0.3.2 against 0.2.17 (what testers held): the CHANGELOGs of 0.2.18 to 0.3.2 as built (origin/main
+         # bde6f1ba), cut down for testers, 30 Nov 2026. Matches the beta slides' "New since 0.2.17".
+    ("Before you update.",
+     "Show Recorder no longer makes a MIDI port when it opens. If another app sends it MTC or MMC, turn on "
+     "<b>Settings &rarr; MIDI &rarr; Make Show Recorder MIDI In</b>; hearing the desk through Console Bridge "
+     "doesn&rsquo;t need it. A session saved by 0.3.2 won&rsquo;t open in an earlier beta. (0.3.2)"),
+    ("A new Mixer.",
+     "Every track in the mix gets its own channel strip: EQ, compressor, pan, fader, meter, M and S. L/R Mix is now "
+     "a channel into the Master like the others, and the Ambient Bus stays. An older session opens with its L/R Mix "
+     "bus folded into the channels that fed it, its level and mute carried over. (0.3.2)"),
+    ("A new look for the processing.",
+     "Knobs, a display of the gain reduction over the last few seconds, and new meters, on every compressor, EQ, "
+     "the limiter, Tape, Clipper and the Chain. Drag an EQ band&rsquo;s point on its curve, with an analyser behind "
+     "it. A channel&rsquo;s compressor can listen to the L/R Mix (<b>Key: L/R Mix</b>). Auto release is now the last "
+     "Release choice: choosing a time turns it off. (0.3.2)"),
+    ("Fades, and one clip at a time.",
+     "Drag the square at a clip&rsquo;s top corner to fade it in or out; a fade-in over another clip crossfades. "
+     "Where takes overlap, only the top clip plays now. Double-click a clip to select its span; "
+     "<b>Loop Clip</b> is on its right-click menu. (0.3.0)"),
+    ("Console Control&rsquo;s songs on your takes.",
+     "With Console Control 0.4.1 or later open on the same Mac, a take on timecode gets the regions and markers of "
+     "its open show, each at its frame. Choose which in <b>Settings &rarr; Markers</b>. (0.3.1)"),
+    ("When the disk or the interface misbehaves.",
+     "A failing or full disk leaves silence where audio was lost, with a marker and Stop naming what and how long. "
+     "If the interface&rsquo;s sample rate changes mid-take, the take ends there and a new one carries on. After "
+     "macOS&rsquo;s audio restarts, the interface opens again by itself, and a stuck one no longer freezes the "
+     "window. (0.2.18)"),
+    ("A copy every 30 seconds.",
+     "Show Recorder keeps a copy of a changed session, never during a take. After a crash or a forced quit, "
+     "it&rsquo;s offered back when you next open the session. (0.2.18)"),
+    ("Sessions in, files found.",
+     "<b>Import Reaper Project</b> is back on the File menu. <b>Find Missing Files</b> puts each clip back on its "
+     "file after a drive is renamed or a session moves to another Mac. (0.2.21)"),
+    ("Closer editing.",
+     "Zoom in to a few pixels a sample. Drag either end of a time selection. <kbd>Tab</kbd> and "
+     "<kbd>&#8679;Tab</kbd> go to the next and previous transient. Hide a track from its right-click menu: it "
+     "still records and plays. <kbd>&#8997;</kbd>-drag across the marker strip to erase markers. (0.3.1, 0.3.2)"),
+    ("More ways out.",
+     "Export each selected clip as its own file. Add an LTC reference file beside the mix. Solo tracks in the "
+     "export mix with the Mixer&rsquo;s S, and see roughly how long an export has left. (0.3.1, 0.3.2)"),
+    ("From the console and the deck.",
+     "In New Session from the console, make any channel stereo with the next, and drag down the list to tick many "
+     "at once. Much more from a Companion deck or an OSC controller: the pages, the side panel, Arm all, Find "
+     "songs, Sync from Console and zoom. (0.2.18, 0.3.0)"),
 ]
 
 WHAT = [
@@ -112,13 +128,13 @@ FIRST_SESSION = [
      "console."),
     ("Bring in the console&rsquo;s names",
      "<b>Sync from Console</b> (<kbd>⌃⌥R</kbd>) reads every channel&rsquo;s name and colour from a dLive, an SQ, "
-     "a Wing or a DiGiCo SD, through the MIDI Bridge 1.5 beta (a second download with this one), and shows what would change first."),
+     "a Wing or a DiGiCo SD, through the Console Bridge 1.5 beta (a second download with this one), and shows what would change first."),
     ("Patch",
      "Select tracks, type the first channel, then <b>Inputs</b> to cascade them, or click and drag in the Patch "
      "Matrix."),
     ("Arm",
-     "Click <b>Arm</b> at the top of the arm column, or <kbd>⌃⌥A</kbd>. <kbd>⌥</kbd>-click a track&rsquo;s arm "
-     "button to make it rec-safe."),
+     "Click <b>Arm all</b>, above the tracks beside Markers / Regions, or <kbd>⌃⌥A</kbd>. <kbd>⌥</kbd>-click a "
+     "track&rsquo;s arm button to make it rec-safe."),
     ("Check before you record",
      "The Recording panel: time left on the disk against the show&rsquo;s length. <b>Before You Record</b> "
      "(<kbd>⌃⌥P</kbd>) lists anything that would make the take wrong."),
@@ -165,7 +181,7 @@ SOUNDCHECK = [
      "Beside each output: what plays to the console. They change nothing recorded or exported."),
     ("The desk follows the show.",
      "Scene recalls become markers during a take, named as the desk shows them; <b>Recall scenes in playback</b> "
-     "puts the console in the right scene wherever you jump. On a dLive, a Wing or a DiGiCo SD, through MIDI "
+     "puts the console in the right scene wherever you jump. On a dLive, a Wing or a DiGiCo SD, through Console "
      "Bridge."),
     ("Gapless, to the sample.",
      "Drag across the ruler to loop a section; <kbd>⇧L</kbd> switches it off and on. A take always runs straight "
@@ -177,8 +193,8 @@ AFTER = [
      "<b>Find Songs</b> splits at the L/R Mix&rsquo;s quiet gaps, ready to rename. Run it again and the regions "
      "you placed are kept."),
     ("A mastering chain.",
-     "EQ, compressor, tape, clipper and limiter on the master; EQ and a compressor on each bus. Every stage heard "
-     "live."),
+     "EQ, compressor, tape, clipper and limiter on the master; EQ and a compressor on every channel and the "
+     "Ambient Bus. Every stage heard live."),
     ("Mix and stems, per song.",
      "WAV or MP3, normalized to a LUFS target under a true-peak ceiling if you like, with a CUE sheet for the "
      "whole show."),
@@ -228,8 +244,8 @@ THE_BETA = [
     ("A show is never interrupted.",
      "The date is checked once, at launch: a session that runs past midnight on the last day keeps recording."),
     ("You need a Mac and an audio interface.",
-     "macOS 11 or later, Apple Silicon. Any interface the Mac sees: Dante, MADI, USB. The MIDI Bridge 1.5 beta, a "
-     "second download with this one, for the console features. No analytics, no telemetry."),
+     "macOS 11 or later, Apple Silicon or Intel. Any interface the Mac sees: Dante, MADI, USB. Console Bridge "
+     "1.5.0-beta.8, a second download with this one, for the console features. No analytics, no telemetry."),
 ]
 
 
@@ -250,16 +266,16 @@ def build():
     seo = C.seo_head(f"{SLUG}/", title, desc, image=f"assets/{ICON}", noindex=True)
     features = "".join(f"<li>{P.CK}<span>{f}</span></li>" for f in FEATURES)
     glance = [("Version", VERSION), ("Beta until", BETA_UNTIL), ("Price", "Free during the beta"),
-              ("Platform", "macOS 11+"), ("Chip", "Apple Silicon"),
+              ("Platform", "macOS 11+"), ("Chip", "Apple Silicon and Intel"),
               ("Interfaces", "Any the Mac sees: Dante, MADI, USB"),
               ("Console", "Any; names and scenes from the dLive, SQ, Wing and DiGiCo SD"),
-              ("Needs", "MIDI Bridge 1.5 beta, a second download, for the console features")]
+              ("Needs", "Console Bridge 1.5.0-beta.8, a second download, for the console features")]
     glance_rows = "".join(f'<div class="srow"><span class="k">{k}</span><span class="v">{v}</span></div>'
                           for k, v in glance)
 
     guide = "".join([
-        B.block(B.kick(f"New in {VERSION.replace(' BETA', '')}")
-                + "<p>Since 0.2.15. The full list comes with the download.</p>" + B.items(NEW), "new"),
+        B.block(B.kick("New since 0.2.17")
+                + "<p>In 0.2.18 to 0.3.2. The full list comes with the download.</p>" + B.items(NEW), "new"),
         B.block(B.kick("What it is")
                 + "<p>A multitrack recorder for front of house, from any console through any audio interface. Built "
                   "to be left running for a whole show and trusted, with the after-show work in the same window.</p>"
@@ -322,7 +338,8 @@ def build():
     <p class="beta-note">The download is a free checkout on the store: the links come by email, and <b>Check for
       Updates</b> in the app tells you when a new beta is out. <b>Already a tester?</b> The newest beta is in
       <a href="/orders/">your order</a>: sign in with the email you used, with no second checkout. For the console features &mdash; names, colours
-      and scenes from the desk &mdash; <b>the MIDI Bridge 1.5 beta comes with it, as a second download</b>: install that too.
+      and scenes from the desk &mdash; <b>Console Bridge 1.5.0-beta.8 (formerly MIDI Bridge) comes with it, as a
+      second download</b>: install that too.
       Then see <a href="#new">what&rsquo;s new</a>, or start with <a href="#start">your first session</a>. The
       <a href="{QUICK_REF}" target="_blank" rel="noopener">Quick Reference</a> and the full
       <a href="{MANUAL}" target="_blank" rel="noopener">Reference Manual</a> are PDFs, also in the disk image.</p>

@@ -9,6 +9,8 @@ final 1 Dec version, with the operator's answer of 30 Nov: "30 day refund
 window, email only." It names no rental and no free tier: those lines join
 at the 1.0 launch (the Outbox note "2026-11-30 Terms and Refund pages -
 draft"). From 3 Dec, when Find my key is live, Delivery adds it.
+At launch, if rentals are kept out of the 30 days (with the operator via
+RM), the Refund page's lede ("on everything we sell") changes with its body.
 
 The toolbar, footer and styles are the 404 page's (build_404.HTML), as the
 privacy page's are, so the standalone pages can't drift apart.

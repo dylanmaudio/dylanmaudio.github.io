@@ -34,8 +34,8 @@ import build_products as P
 
 SLUG = "cc-beta"
 PRODUCT = C.PRODUCTS["console-control"]
-VERSION = "0.3.15 BETA"          # with MIDI Bridge 1.5.0-beta.3, a second file on the store page (0.3.15 to testers 18 Nov 2026)
-BETA_UNTIL = "1 January 2027"     # from 0.3.15 (#499); 0.3.13 and earlier stop sending after 30 November
+VERSION = "0.4.2 BETA"           # with Console Bridge 1.5.0-beta.8, a second file on the store page (0.4.2 to testers 30 Nov 2026)
+BETA_UNTIL = "1 January 2027"     # from 0.3.15 (#499); setup.py BETA_UNTIL 2027-01-01 for 0.4.2 too
 DOWNLOAD = C.CHECKOUT["console-control-beta"]
 # The carousel: the beta product's own store set, in assets/cards/console-control-beta/,
 # copied there by dylanmaudio-marketing store-assets/publish_site_cards.py.
@@ -48,60 +48,76 @@ QUICK_REF = "/guides/console-control-quick-reference.pdf"
 # ---------------------------------------------------------------- the guide
 # (heading, detail) - detail may carry HTML.
 
-NEW = [  # Since 0.3.13, the testers' build until 18 Nov: 0.3.15's and 0.3.14's CHANGELOG entries as built
-         # (f9b26552), in this thread's selection (18 Nov). Nothing from 0.3.16; no 1.0 date.
-    ("Three more consoles: the Avantis, the Qu and the LV1.",
-     "Settings &rarr; MIDI &rarr; Console now lists the Allen &amp; Heath Avantis, the current Qu range and the "
-     "Waves eMotion LV1, beside the dLive, the SQ, the Wing and the DiGiCo SD. Set MIDI Bridge 1.5.0-beta.3 (a "
-     "second download with this one) to the same desk. The Qu has so far been run against a virtual Qu, not a "
-     "real one. A new show is now for the console MIDI Bridge is set to. (0.3.14, 0.3.15)"),
-    ("Panic ends everything.",
-     "In a cue-list show, Panic now ends everything still due to go to the console: a GO&rsquo;s fader ramps and "
-     "the next auto-follow. Stop still lets a GO&rsquo;s ramp run to its end. (0.3.15)"),
-    ("Show Mode locks everything.",
-     "New, Open, Close Show and the imports are refused, and Settings opens read-only. Leave Show Mode to change "
-     "them. Quitting or closing the window while the show plays, chases or records now asks first. (0.3.15)"),
-    ("Calibrate latency through the console.",
-     "Settings &rarr; Sync &rarr; Calibrate&hellip; &rarr; Measure the loop plays Console Control&rsquo;s own "
-     "timecode through your LTC channel and a spare channel&rsquo;s mute, and gives both numbers: how late the "
-     "timecode arrives and the console&rsquo;s lead. It replaces Measure and Check by ear. (0.3.14)"),
-    ("A newer autosave is offered back.",
-     "After a crash, opening the show offers the newest autosave if it&rsquo;s newer than your last save. "
-     "(0.3.15)"),
-    ("Big interfaces, and 96 kHz.",
-     "A 256-channel Dante or MADI card opens with all 256. At 96 kHz, playing or following MTC no longer runs "
-     "about 4% slow. What plays on outputs 1&ndash;2 no longer also comes out of 3 and 5&ndash;8, and an "
-     "interface that can&rsquo;t start says so instead of falling back to the Mac&rsquo;s speakers. (0.3.15)"),
-    ("Following timecode, more surely.",
-     "When the playback stops and plays from somewhere else, the console is conformed to the new song. A cue "
-     "isn&rsquo;t sent twice when the code stops and carries on, and slightly noisy 30 fps code is no longer "
-     "taken for 29.97. (0.3.14, 0.3.15)"),
-    ("When MIDI Bridge loses the console, you&rsquo;re told.",
-     "When it gets the console back, Console Control says so and asks you to press Conform. Nothing is sent by "
-     "itself. (0.3.14)"),
-    ("Editing stays where you are.",
-     "Only a click on the ruler moves the playhead; a click in the tracks selects. Zoom out to 10 hours across "
-     "the window. Add Region (<kbd>⌥R</kbd>) covers the time selection. A held Return no longer repeats GO. "
-     "(0.3.15)"),
-    ("And smaller fixes.",
-     "Sync from Console reads every Wing colour and a dLive&rsquo;s unnamed channels; Conform no longer lets a "
-     "Scene undo the faders it set; a show that can&rsquo;t open says why; a Bluetooth headset&rsquo;s microphone "
-     "is never opened; Import Audio asks you to save a new show first. (0.3.14, 0.3.15)"),
+NEW = [  # Since 0.3.15, the testers' build until 30 Nov: the CHANGELOG entries v0.3.18 (0.3.16 and 0.3.17
+         # folded in), v0.4.0, v0.4.1 and v0.4.2 as built (apps repo origin/main bde6f1ba), in this thread's
+         # selection (30 Nov). No 1.0 date, no price.
+    ("MIDI Bridge is now Console Bridge.",
+     "Install Console Bridge 1.5.0-beta.8, the second download with this one. Your settings and Start at login "
+     "carry over, and its MIDI ports keep their names. On a dLive it reads the desk&rsquo;s scene names and MIDI "
+     "Actions each time it connects, so Sync from Console (<kbd>⌃⌥R</kbd>) now brings them in with the channel "
+     "names and colours, and no show file needs importing. Import Console Show File&hellip; has moved to the "
+     "Console menu, for preparing away from the desk. (0.3.18, 0.4.0, 0.4.1)"),
+    ("A cue right after a fade fires.",
+     "With the console lead above 0, a fader cue just after a fade on the same track could be undone as it was "
+     "sent, so it seemed not to fire. A holding cue you added to get round it can stay. A take recorded while "
+     "chasing timecode is now placed where its first sample was recorded, not a few frames early. (0.4.2)"),
+    ("Safer at a show.",
+     "Stop ends a recording and keeps the take. When the interface&rsquo;s sample rate is changed, Console Control "
+     "reopens it at the new rate, keeping the playhead and the chase. If the interface fails, the reference tracks are muted rather than played from "
+     "the Mac&rsquo;s speakers. Panic while Console Bridge restarts sends nothing later by itself. A show "
+     "you haven&rsquo;t saved yet is autosaved too. (0.3.18)"),
+    ("Edit the reference audio, as in Show Recorder.",
+     "<kbd>B</kbd> splits clips at the playhead; drag a clip&rsquo;s edge to trim it, <kbd>⌥⌘</kbd>-drag to slip "
+     "the audio, and <kbd>⌘C</kbd>, <kbd>⌘X</kbd>, <kbd>⌘V</kbd> copy, cut and paste. Clip gain&hellip; and "
+     "Export clip&hellip; are on a clip&rsquo;s right-click menu. Zoom in to a quarter of a frame, and "
+     "<kbd>Tab</kbd> / <kbd>⇧Tab</kbd> move to the next or previous transient in the selected reference track. "
+     "(0.4.0, 0.4.1, 0.4.2)"),
+    ("Processing, redrawn.",
+     "The compressor, the equaliser and the master&rsquo;s limiter have a new look: knobs, the level and the gain "
+     "reduction drawn over time, and an EQ curve with a point to drag for each band. An analyser behind the curve "
+     "shows what goes in and what comes out, and Flat resets every band. Same controls and settings. (0.4.2)"),
+    ("Import any Reaper project.",
+     "File &rarr; Import Reaper Project&hellip; reads its markers, regions and audio, a track of Bank Select and "
+     "Program Change as a Scenes track, and a mute envelope as a console track. They arrive muted, so nothing "
+     "reaches the console until you&rsquo;ve checked them. The Automation Pack&rsquo;s own import is File "
+     "&rarr; Import Automation Pack Project&hellip;. (0.4.0)"),
+    ("Only the songs you&rsquo;re using.",
+     "Settings &rarr; Sync &rarr; Timeline starts at and Timeline ends at hide the rest of the timeline without "
+     "deleting it. Their markers and regions leave the lists and the jumps, and still play if their timecode "
+     "comes. (0.4.1)"),
+    ("Preflight checks your Actions.",
+     "On a dLive, every Action cue is checked against the desk&rsquo;s own MIDI triggers, as Console Bridge reads them, and "
+     "one the desk won&rsquo;t answer is listed with where to set it. Console Control also tells you when the LTC "
+     "runs at 29.97 and the show is set to 30, or the other way round. (0.3.18, 0.4.2)"),
+    ("Getting round the timeline.",
+     "Move Range (<kbd>⇧R</kbd>) works again and asks where to. Select Time Range&hellip; can pick a whole song "
+     "by its region, and <kbd>⌥⇧[</kbd> / <kbd>⌥⇧]</kbd> jump between regions. While latched, <kbd>[</kbd> and "
+     "<kbd>]</kbd> step through every marker. The view follows the playhead centred, and timecode boxes fill "
+     "from the right, as a DAW&rsquo;s counter does. (0.4.0, 0.4.1)"),
+    ("Show Mode, and Reference out.",
+     "Show Mode&rsquo;s timecode is smaller, leaving room for the cues: <kbd>⌘+</kbd> and <kbd>⌘&minus;</kbd> "
+     "size it. Reference out (<kbd>⌘⇧M</kbd>, or REF on the transport) mutes every reference track in one press. "
+     "(0.3.18, 0.4.1)"),
+    ("And smaller things.",
+     "Show Recorder 0.3.1 or later, open beside it, can print this show&rsquo;s markers and regions on its takes. "
+     "Export Audio&hellip; can write the Mix, the LTC and the Click as three files. A track&rsquo;s Colour&hellip; "
+     "offers the console&rsquo;s own strip colours. <kbd>⌥</kbd>-drag erases cues, and <kbd>⌥</kbd>-click "
+     "deletes one. (0.4.0, 0.4.1)"),
 ]
 
 FIRST_SESSION = [
-    ("Start MIDI Bridge",
-     "The 1.5 beta, a second download with this one, set to your console. Console Control talks to the console through it. Wait "
+    ("Start Console Bridge",
+     "1.5.0-beta.8, a second download with this one, set to your console. Console Control talks to the console through it. Wait "
      "for the green line at the bottom of the window."),
     ("Choose the console",
-     "Settings (<kbd>⌘,</kbd>) &rarr; MIDI &rarr; Console: the desk MIDI Bridge is set to. On a dLive, match the "
+     "Settings (<kbd>⌘,</kbd>) &rarr; MIDI &rarr; Console: the desk Console Bridge is set to. On a dLive, match the "
      "base MIDI channel too &mdash; the same number as Utility &rarr; Control &rarr; MIDI on the console."),
     ("Add your tracks",
      "<b>+ Track</b>, pick a type and a range. &ldquo;1-16&rdquo; makes sixteen input tracks in "
      "one step."),
     ("Bring in the console&rsquo;s names",
-     "Sync from Console (<kbd>⌃⌥R</kbd>) for channel names and colours, straight from the desk. File &rarr; Import "
-     "Console Show File for a dLive&rsquo;s Scene names and Actions."),
+     "Sync from Console (<kbd>⌃⌥R</kbd>) for channel names and colours, straight from the desk, and on a dLive its "
+     "Scene names and Actions too. Away from the desk, Console &rarr; Import Console Show File&hellip;."),
     ("Import a show recording",
      "<kbd>⌘I</kbd>. With an LTC track present, every song is placed at its own timecode and outlined as a region."),
     ("Place cues",
@@ -123,7 +139,7 @@ IDEAS = [
     ("Fired vs pending &mdash; plain text was sent, a dot was not.",
      "A dot beside a readout means &ldquo;the console should be here, but it hasn&rsquo;t been sent&rdquo;. "
      "Conform Console sends everything pending in one pass."),
-    ("One console path &mdash; everything goes through MIDI Bridge.",
+    ("One console path &mdash; everything goes through Console Bridge.",
      "Console Control never opens its own connection to the desk, so your DAW, Companion and the other apps keep "
      "working beside it."),
 ]
@@ -166,7 +182,7 @@ SHOW_DAY = [
      "Flags problems before the show: bridge and console link, base-channel mismatches, chase switched off, "
      "send lanes the console can&rsquo;t route."),
     ("Show Mode &mdash; <kbd>⌘⇧L</kbd>",
-     "Locks editing, undo, opening and closing shows, and Settings. Huge timecode, sync, chase, bridge health and live per-track readouts &mdash; and "
+     "Locks editing, undo, opening and closing shows, and Settings. Large timecode (<kbd>⌘+</kbd> / <kbd>⌘&minus;</kbd> to size it), sync, chase, bridge health and live per-track readouts &mdash; and "
      "what&rsquo;s coming next, with countdowns. Asks before it enters and before it leaves."),
     ("Conform Console &mdash; <kbd>⌃⌥C</kbd>",
      "A one-shot chase you can use at any moment. Play always conforms first, so the console enters playback in "
@@ -192,9 +208,9 @@ STREAM_DECK = [
 
 TROUBLE = [
     ("var(--green)", "Green", "Console connected through the bridge. Its IP is shown."),
-    ("var(--amber)", "Amber", "Bridge running, console unreachable. Check the console&rsquo;s address in MIDI "
+    ("var(--amber)", "Amber", "Bridge running, console unreachable. Check the console&rsquo;s address in Console "
                               "Bridge, and the network."),
-    ("var(--red)", "Red", "The MIDI Bridge app isn&rsquo;t running. Start it."),
+    ("var(--red)", "Red", "Console Bridge isn&rsquo;t running. Start it."),
     ("var(--blue)", "Green, but nothing moves",
      "Check chase for everything (<kbd>⇧C</kbd>), the track&rsquo;s M, the lane&rsquo;s CHASE button (grey is off) &mdash; or run "
      "Preflight (<kbd>⌃⌥P</kbd>)."),
@@ -213,8 +229,8 @@ THE_BETA = [
      "Your shows stay yours. Console output stops until you install a newer beta."),
     ("A show is never interrupted.",
      "The date is only checked when the app starts, so a show that runs past midnight carries on."),
-    ("You need MIDI Bridge and a current Mac.",
-     "The MIDI Bridge 1.5 beta, a second download with this one. macOS 11 or later, Apple Silicon or Intel. Companion and a "
+    ("You need Console Bridge and a current Mac.",
+     "Console Bridge 1.5.0-beta.8, a second download with this one. macOS 11 or later, Apple Silicon or Intel. Companion and a "
      "Stream Deck if you want keys. No analytics, no telemetry."),
 ]
 
@@ -291,19 +307,16 @@ def build():
     features = "".join(f"<li>{P.CK}<span>{f}</span></li>" for f in p["features"])
     glance = [("Version", VERSION), ("Beta until", BETA_UNTIL), ("Price", "Free during the beta"),
               ("Platform", "macOS 11+"), ("Chip", "Apple Silicon &amp; Intel"), ("Console", "dLive &middot; SQ &middot; Avantis &middot; Qu &middot; Wing &middot; DiGiCo SD &middot; LV1"),
-              ("Needs", "MIDI Bridge 1.5.0-beta.3, a second download with this one"),
+              ("Needs", "Console Bridge 1.5.0-beta.8, a second download with this one"),
               ("Stream Deck", '<a href="/products/companion/" style="color:var(--blue)">via Companion</a>')]
     glance_rows = "".join(f'<div class="srow"><span class="k">{k}</span><span class="v">{v}</span></div>'
                           for k, v in glance)
 
     guide = "".join([
-        block(kick("New since 0.3.13")
-              + "<p>0.3.14 and 0.3.15 add the Avantis, the Qu and the LV1, and make Panic and Show Mode safe "
-                "at a show. The full list comes with the download.</p>"
-              + '<p class="beta-note"><b>Known in this beta:</b> Import Audio with a single file fails, and '
-                "then does nothing until Console Control is restarted. Pick the file together with a second "
-                "one and delete the extra clip, or, for a file of two or more channels, choose Split channels "
-                "and set its channels to Reference. It&rsquo;s fixed in the next beta.</p>"
+        block(kick("New since 0.3.15")
+              + "<p>0.3.18 to 0.4.2: MIDI Bridge becomes Console Bridge, the reference tracks get Show "
+                "Recorder&rsquo;s editing, Processing is redrawn, and a run of fixes found at shows makes it "
+                "safer. The full list comes with the download.</p>"
               + items(NEW), "new"),
         block(kick("Your first session, in eight steps")
               + "<p>Twenty minutes at the desk, or at home with a show recording. Nothing reaches the console "
@@ -362,8 +375,8 @@ def build():
     <div class="p-cta-row">{ctas()}</div>
     <p class="beta-note">The download is a free checkout on the store: the links come by email, and I&rsquo;ll email
       you when a new beta is out. <b>Already a tester?</b> The newest beta is in <a href="/orders/">your order</a>:
-      sign in with the email you used, with no second checkout. <b>The MIDI Bridge 1.5 beta comes with it, as a second download</b>: every cue reaches the console
-      through it, so install that too.
+      sign in with the email you used, with no second checkout. <b>Console Bridge 1.5.0-beta.8 (formerly MIDI Bridge) comes with it, as a second download</b>: every cue
+      reaches the console through it, so install that too.
       Then see <a href="#new">what&rsquo;s new</a>, or start with <a href="#start">your first session</a>. The full
       <a href="{MANUAL}" target="_blank" rel="noopener">Reference Manual</a> and the
       <a href="{QUICK_REF}" target="_blank" rel="noopener">Quick Reference</a> are PDFs, also in the disk image.</p>

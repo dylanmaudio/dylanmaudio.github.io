@@ -466,7 +466,7 @@ SIGNUP_CSS = """
   .su a{color:var(--ac);text-decoration:underline;text-underline-offset:2px;}
   .su .su-status{font-size:13px;color:var(--amber);min-height:1.3em;margin:8px 0 0;}
   .su .su-status:empty{margin:0;min-height:0;}
-  .su .su-done b{color:var(--text);font-weight:600;word-break:break-all;}
+  .su .su-done b{color:var(--text);font-weight:600;overflow-wrap:anywhere;}
   .su .su-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;} .su .su-dl a{text-decoration:none;}
   .su .su-small{font-size:12.5px;color:var(--dim);margin:0;}
   .su .su-x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--dim);font-size:24px;

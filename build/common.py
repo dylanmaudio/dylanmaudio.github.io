@@ -77,18 +77,18 @@ CHECKOUT = {
     # product, which never unlocks; operator, 23 Oct 2026): /sr-beta's button.
     "show-recorder-beta": f"{STORE_URL}/checkout/buy/acb6ee1d-a737-499e-9ff8-6f5dcaccad4f",
     # Talk Light Trigger: two variants (licence 2024669, free trial 2006006); validated 23 Sept.
-    "talk-light-trigger": f"{STORE_URL}/checkout/buy/178c7256-4ba5-4269-9c0f-79876a37aee7?enabled=2024669",
+    "talk-light-trigger": f"{LICENCE_URL}/buy/talk-light-trigger",
     "talk-light-trigger-trial": f"{STORE_URL}/checkout/buy/5700dc17-83ae-4e2a-8534-29eaddbf51b6?enabled=2006006",
     # Pilot Tone Trigger: two variants (licence 2019975, free trial 2013072); validated 23 Sept.
-    "pilot-tone-trigger": f"{STORE_URL}/checkout/buy/cc74ef8c-6c9c-449d-89da-c8ebbeff1d9c?enabled=2019975",
+    "pilot-tone-trigger": f"{LICENCE_URL}/buy/pilot-tone-trigger",
     "pilot-tone-trigger-trial": f"{STORE_URL}/checkout/buy/f1b17f98-2bed-4bef-be31-bf1f0cfb2c5d?enabled=2013072",
     # Time Code Tool: the store product has two variants; `?enabled=<variant>`
     # restricts the checkout to one of them (licence 2024673, free trial 2013074).
-    "time-code-tool": f"{STORE_URL}/checkout/buy/a60bb362-a29b-49fa-83c4-e1d65a9d9b6a?enabled=2024673",
+    "time-code-tool": f"{LICENCE_URL}/buy/time-code-tool",
     "time-code-tool-trial": f"{STORE_URL}/checkout/buy/52a61e9a-34cd-4ee7-88ca-c859e14fd365?enabled=2013074",
     # Bundles
-    "dlive-menubar": f"{STORE_URL}/checkout/buy/f6c14f2a-d9f6-4d0f-adbd-9eafec887950",  # TLT+PTT (+free Bridge)
-    "all-menubar": f"{STORE_URL}/checkout/buy/7ce181d1-c1c1-4607-8389-88744e958f46",    # + Time Code Tool
+    "dlive-menubar": f"{LICENCE_URL}/buy/dlive-menubar",  # TLT+PTT (+free Bridge)
+    "all-menubar": f"{LICENCE_URL}/buy/all-menubar",    # + Time Code Tool
 }
 
 # Discord glyph (inline SVG, uses currentColor).

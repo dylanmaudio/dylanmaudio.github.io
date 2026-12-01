@@ -105,6 +105,7 @@ CSS = """
   /* store gallery (the LS product images, shown at a proper size in a scroller) */
   .p-gallery .wrap{display:flex;justify-content:center;}
   .g-wrap{width:100%;max-width:760px;}
+  .g-wrap.g-tall{max-width:560px;}   /* 4:5 cards: as tall as a 16:9 slide is wide */
   /* isolation + translateZ: iOS Safari can leave part of an image unpainted inside a
      rounded overflow:hidden box around a scroller; its own layer avoids that. */
   .gallery{position:relative;width:100%;border-radius:16px;overflow:hidden;isolation:isolate;transform:translateZ(0);
@@ -310,10 +311,11 @@ def gallery_block(slug, p):
     imgs = sorted(q.name for q in folder.glob("*.png")) if folder.is_dir() else []
     if not imgs:
         return ""
-    slides, dots = [], []
+    slides, dots, tall = [], [], True
     for i, name in enumerate(imgs):
         head = (folder / name).read_bytes()[16:24]                 # PNG IHDR: width, height
         w, h = int.from_bytes(head[:4], "big"), int.from_bytes(head[4:], "big")
+        tall = tall and h > w
         src, label = f"/assets/cards/{slug}/{name}", f'{p["name"]} — image {i + 1} of {len(imgs)}'
         if (folder / name).with_suffix(".mp4").exists():      # an animated card: the PNG is its poster
             media = (f'<video src="{src[:-4]}.mp4" poster="{src}" muted playsinline preload="none" '
@@ -325,10 +327,10 @@ def gallery_block(slug, p):
         dots.append(f'<button class="g-dot" type="button" aria-label="Go to image {i + 1}"'
                     f'{" aria-current=\"true\"" if i == 0 else ""}></button>')
     if len(imgs) == 1:                    # a single image needs no controls
-        return (f'<section class="p-gallery"><div class="wrap"><div class="g-wrap"><div class="gallery">'
+        return (f'<section class="p-gallery"><div class="wrap"><div class="g-wrap{" g-tall" if tall else ""}"><div class="gallery">'
                 f'<div class="g-track">{"".join(slides)}</div></div></div></div></section>')
     return (f'<section class="p-gallery" aria-label="{p["name"]} gallery"><div class="wrap">'
-            f'<div class="g-wrap" data-gallery>'
+            f'<div class="g-wrap{" g-tall" if tall else ""}" data-gallery>'
             f'<div class="gallery">'
             f'<div class="g-track" tabindex="0">{"".join(slides)}</div>'
             f'<button class="g-nav g-prev" type="button" aria-label="Previous image">{CHEV_L}</button>'

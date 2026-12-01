@@ -379,13 +379,10 @@ def signup_kind(slug, p):
     (C.LIST_ENDPOINT set): 'free', 'trial' or 'notify'. None = today's links."""
     if not C.LIST_ENDPOINT or slug not in C.LIST_PRODUCTS:
         return None
-    if p["status"] == "free":
-        return "free"
-    if p["status"] == "buy" and p.get("trial"):
-        return "trial"
-    if p["status"] == "coming":
-        return "notify"
-    return None
+    kind = ("free" if p["status"] == "free" else
+            "trial" if p["status"] == "buy" and p.get("trial") else
+            "notify" if p["status"] == "coming" else None)
+    return kind if kind in C.LIST_KINDS else None
 
 
 SIGNUP_BTN = {"free": "Download &mdash; Free", "trial": "Download the free trial", "notify": "Get notified &mdash; free"}

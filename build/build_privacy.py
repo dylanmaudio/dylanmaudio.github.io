@@ -19,7 +19,7 @@ UPDATED = "1 December 2026"
 # to what the licence service's /subscribe does (apps repo, src/list.js).
 SIGNUPS_LS = """      <li><strong>Free trials, free apps and Get notified</strong> go through Lemon Squeezy&rsquo;s store for now, with your email address. I use it to send the download, update news and launch news &mdash; never sold or shared &mdash; and you can unsubscribe from any email.</li>"""
 
-SIGNUPS_LIST = """      <li><strong>Free downloads, free trials and Get notified</strong> ask for your email address. It goes to my licence service (licence.dylanmaudio.com), which keeps your address, the app, the kind of sign-up, the page you were on and the exact wording you agreed to, with the time &mdash; that&rsquo;s my record of your consent, kept even if you later unsubscribe. Resend (resend.com) sends the email with your download link or confirmation.</li>
+SIGNUPS_LIST = """      <li><strong>__LIST_WHAT__</strong> ask__LIST_S__ for your email address. It goes to my licence service (licence.dylanmaudio.com), which keeps your address, the app, the kind of sign-up, the page you were on and the exact wording you agreed to, with the time &mdash; that&rsquo;s my record of your consent, kept even if you later unsubscribe. Resend (resend.com) sends the email__LIST_MAIL__.</li>
       <li><strong>The news list</strong> is kept in Kit (kit.com), tagged with the app you asked about.__KIT_IF__ It&rsquo;s update and launch news, never sold or shared, and every email has an unsubscribe link. Sign-ups made through the old Lemon Squeezy store are moving to the same list. Paddle&rsquo;s checkout asks too: tick its box and you join with the app you bought.</li>"""
 
 BODY = r"""
@@ -86,6 +86,22 @@ CSS = r"""
 """
 
 
+
+def signup_text():
+    """The sign-up bullets with the form on: only the kinds it has taken over
+    (C.LIST_KINDS); free apps and trials keep the Lemon Squeezy line until then."""
+    dl = {"free", "trial"} <= C.LIST_KINDS
+    txt = (SIGNUPS_LIST
+           .replace("__LIST_WHAT__", "Free downloads, free trials and Get notified" if dl else "Get notified")
+           .replace("__LIST_S__", "" if dl else "s")
+           .replace("__LIST_MAIL__", " with your download link or confirmation" if dl else " confirming it")
+           .replace("__KIT_IF__", " A free download or trial joins it only if you tick the box for news."
+                    if C.LIST_NEWS_BOX and dl else ""))
+    if not dl:
+        txt = SIGNUPS_LS.replace("Free trials, free apps and Get notified</strong> go",
+                                 "Free trials and free apps</strong> go") + "\n" + txt
+    return txt
+
 def build():
     html = NF.HTML
     head, rest = html.split("<main>", 1)
@@ -99,8 +115,7 @@ def build():
                 .replace("</style>", CSS + "</style>"))
     assert "<title>Privacy" in head and "noindex" not in head
     on = bool(C.LIST_ENDPOINT)
-    signups = (SIGNUPS_LIST.replace("__KIT_IF__", " A free download or trial joins it only if you tick the box for news." if C.LIST_NEWS_BOX else "")
-               if on else SIGNUPS_LS)
+    signups = signup_text() if on else SIGNUPS_LS
     body = BODY.strip("\n").replace("__UPDATED__", (C.LIST_SINCE or UPDATED) if on else UPDATED)
     out = (head + body.replace("__SIGNUPS__", signups) + "\n" + tail)
     out = (out.replace("__DISCORD_URL__", C.DISCORD_URL)

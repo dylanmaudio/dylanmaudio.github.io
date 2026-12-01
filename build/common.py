@@ -50,6 +50,11 @@ LIST_NEWS_BOX = False
 # are hosted (D5); until then the email carries the way to the download and
 # the form just says "check your inbox".
 DOWNLOADS = {}
+# Which buttons the form takes over. Get notified first (operator, 1 Dec:
+# "Lets go option 2", for Show Recorder): it needs no file. Add "free" and
+# "trial" once DOWNLOADS has the hosted files, so those emails carry the
+# download; until then those buttons keep their Lemon Squeezy links.
+LIST_KINDS = {"notify"}
 # The products /subscribe accepts (its contract, 1 Dec 2026). A page whose
 # slug isn't here keeps its old links even with the form on.
 LIST_PRODUCTS = {"midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool",

@@ -39,6 +39,11 @@ REDIRECTS = {
     "sr":            ("/products/show-recorder/", "Show Recorder"),
     "show-recorder": ("/products/show-recorder/", "Show Recorder"),
     "mitrokicks":    ("/products/mitrokicks/", "[M]itrokicks"),
+    # Console Bridge, MIDI Bridge's new name (operator, 1 Dec 2026): /cb to match
+    # /cc and /sr, plus the long form. Both go to the midi-bridge page until the
+    # rename ships on 8 Dec; repoint them then if the page moves to its own slug.
+    "cb":             ("/products/midi-bridge/", "Console Bridge"),
+    "console-bridge": ("/products/midi-bridge/", "Console Bridge"),
     "cc":       ("/products/console-control/", "Console Control"),
     # /cc-beta is no longer a redirect: it's the beta page itself (build_beta.py).
     # Your orders and downloads (operator, 16 Nov 2026, #587).

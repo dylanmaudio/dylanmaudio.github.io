@@ -15,6 +15,15 @@ Add a short link by adding a row to REDIRECTS below, then rebuild.
 """
 import common as C
 
+# Lemon Squeezy's My Orders: one sign-in (a link emailed to the address the
+# customer ordered with) shows every order, with its current downloads and
+# licence keys. The apps' update pages (build_update.py) send people here
+# rather than to the store front, where they'd order again (#587). Through
+# our own short link because Console Control and Show Recorder only open
+# dylanmaudio.com addresses, and so it can be repointed when the downloads
+# move (apps repo docs/brief-distribution.md).
+ORDERS_URL = "https://app.lemonsqueezy.com/my-orders"
+
 # slug -> (destination URL, human label shown for the half-second it renders)
 # Site-relative destinations ("/", "/#book", "/about.html") are checked below
 # against the generated HTML, so a renamed section id breaks the build instead
@@ -31,6 +40,8 @@ REDIRECTS = {
     "show-recorder": ("/products/show-recorder/", "Show Recorder"),
     "cc":       ("/products/console-control/", "Console Control"),
     # /cc-beta is no longer a redirect: it's the beta page itself (build_beta.py).
+    # Your orders and downloads (operator, 16 Nov 2026, #587).
+    "orders":   (ORDERS_URL, "your orders on the store"),
 }
 
 HTML = r"""<!DOCTYPE html>

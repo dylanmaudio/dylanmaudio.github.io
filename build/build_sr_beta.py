@@ -320,7 +320,8 @@ def build():
     <p class="p-tagline">{TAGLINE} Free to try until {BETA_UNTIL}.</p>
     <div class="p-cta-row">{ctas()}</div>
     <p class="beta-note">The download is a free checkout on the store: the links come by email, and <b>Check for
-      Updates</b> in the app tells you when a new beta is out. For the console features &mdash; names, colours
+      Updates</b> in the app tells you when a new beta is out. <b>Already a tester?</b> The newest beta is in
+      <a href="/orders/">your order</a>: sign in with the email you used, with no second checkout. For the console features &mdash; names, colours
       and scenes from the desk &mdash; <b>the MIDI Bridge 1.5 beta comes with it, as a second download</b>: install that too.
       Then see <a href="#new">what&rsquo;s new</a>, or start with <a href="#start">your first session</a>. The
       <a href="{QUICK_REF}" target="_blank" rel="noopener">Quick Reference</a> and the full

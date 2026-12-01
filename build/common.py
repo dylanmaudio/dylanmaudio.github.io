@@ -124,10 +124,10 @@ PRODUCTS = {
               "audio and fired exactly when the show gets there. Drop in anywhere and the desk is right. "
               "The dLive is the first console; more manufacturers are on the way."),
         features=[
-            "Fader, mute, Scene, Action and send cues on a timeline, locked to LTC or MTC",
+            "Set up from the console: Sync from Console reads the channel names and colours, scenes and Actions from the desk",
+            "Console cues, on a timeline: faders with ramps, mutes, Scenes, Actions and sends, against timecode or via a cue list",
             "Import a live recording and every track lands at its real timecode — a whole set in under a minute",
             "A tempo map from your click in seconds; snap cues to the beat",
-            "Your console's own Scene names, channel names and colours",
             "Chase: locate anywhere and the console conforms",
             "Preflight before doors, Show Mode during, Panic always",
             "Works with MIDI Bridge, Time Code Tool and your Stream Deck",
@@ -151,9 +151,10 @@ PRODUCTS = {
                 "of the CPU Reaper needs (3% against 10%, on a Mac mini M4). That app is Console Control.",
             ]),
             what=dict(kicker="In detail", items=[
-                ("Console cues on a timeline, locked to timecode.",
-                 "Fader, mute, Scene, Action, mute-group and send-level cues play against LTC or MTC from any "
-                 "interface &mdash; or the app&rsquo;s own clock while you program. Cues sit at timecode, not bars, "
+                ("Console cues, on a timeline.",
+                 "Faders with ramps, mutes, Scenes, Actions and sends &mdash; mute groups too &mdash; against "
+                 "timecode or via a cue list: LTC or MTC from any interface, the app&rsquo;s own clock while you "
+                 "program, or GO when the show has no timecode. Cues sit at timecode, not bars, "
                  "so a vamp or a dropped click moves nothing."),
                 ("Bring the show in and program against it.",
                  "Record your reference through the virtual audio device, or import a whole set from a live "
@@ -162,9 +163,10 @@ PRODUCTS = {
                 ("A tempo map without touching a file.",
                  "Import or record a click and it maps the tempo in seconds &mdash; no warping, no moving audio "
                  "&mdash; so markers and cues snap to a beat grid while everything stays on timecode."),
-                ("The console&rsquo;s own names.",
-                 "Import the show file for Scene names and Action data; sync to the connected console and channel "
-                 "names and colours come across live. You program with the names already on the desk."),
+                ("Set up from the console.",
+                 "Sync from Console reads the channel names and colours, scenes and Actions from the connected "
+                 "desk, so you program with the names already on it. The dLive is the first console; more "
+                 "manufacturers are on the way."),
                 ("Any channel, any parameter.",
                  "Add a track for any input, aux, FX send or return, DCA, group, master or matrix for fader and mute "
                  "control, and send lanes for deeper automation. A cue is an absolute value &mdash; &ldquo;fader to "
@@ -254,7 +256,10 @@ PRODUCTS = {
                   "as it records, and a virtual soundcheck. Coming in December."),
         # The two headings the operator chose (6 Nov 2026) and locked in (7 Nov): "a DAW, specifically
         # for live sound" and the mastering chain on the 2-track.
-        tagline="The DAW built for live sound. Your 2-track, mastered by the time the show ends.",
+        # 1 Dec 2026 (operator, December announce cards): the headline, then the operator's own
+        # subtitle; "Your 2-track, mastered by the time the show ends" moved to the features.
+        tagline=("The DAW built for live sound. A robust record and playback solution with direct console "
+                 "integration, and in-built mix post-processing."),
         lead=("Show Recorder is a DAW built for live sound. Every channel from any console records to its own file, "
               "through any interface the Mac sees, and it&rsquo;s built to be left running for the whole show. The "
               "desk&rsquo;s 2-track and the crowd mics run through a full mastering chain as the show records, so "
@@ -262,15 +267,19 @@ PRODUCTS = {
               "export the stems, and play the night back through the desk for tomorrow&rsquo;s virtual soundcheck. "
               "One licence covers every future version: no paid upgrades."),
         features=[
-            "Every channel to its own file, from any console, through any interface: Dante, MADI, USB",
-            "Sample rate conversion on the fly: record 48 kHz from a 96 kHz network, half the disk",
-            "Your 2-track mastered as it records: EQ, compressor, tape, clipper and limiter, ready at Stop",
-            "Built to be left running: pre-record, a second copy, crash recovery, every dropout marked",
+            # The December cards' five, in their order (operator, 1 Dec 2026); the rest follow.
+            "Set up from the console: channel names and colours read from the desk, its mixes recorded on a "
+            "separate Sub-Mixer interface, its scene recalls as markers (the dLive first, more manufacturers on the way)",
+            "Every channel to its own file: from any console, through Dante, MADI, SoundGrid, USB or your interface of choice",
+            "Your 2-track, mastered by the time the show ends: a killer mastering chain, built in, live as you "
+            "record or offline after the show",
+            "Built to be left running: disk-time warnings, a pre-record buffer, a second copy, crash recovery, "
+            "and every dropout marked",
+            "Sample-rate conversion on the fly: record and play back at 48 kHz on a 96 kHz interface, for half the disk space",
             "Edit like a DAW: split, trim, slip, clip gain, ripple-delete a song",
             "Virtual soundcheck: every track back out where it came in",
             "Find Songs, then the mix and stems per song, loudness and true peak measured",
             "Timecode in and out: every night of a run lines up on one timeline",
-            "Names, colours and scenes from the desk: the dLive first, more on the way",
             "No paid upgrades: one licence, two Macs, every future version",
         ],
         specs=["DAW for live sound", "multitrack", "mastering", "virtual soundcheck", "any console"],
@@ -289,7 +298,8 @@ PRODUCTS = {
                  "truck&rsquo;s loaded."),
                 ("Every channel, from any console.",
                  "Every armed track records to its own file &mdash; Broadcast WAV, or lossless FLAC at a fraction "
-                 "of the disk &mdash; through any audio interface the Mac sees, whatever the desk."),
+                 "of the disk &mdash; through Dante, MADI, SoundGrid, USB or any audio interface the Mac sees, "
+                 "whatever the desk."),
                 ("Your recording&rsquo;s sample rate, not the network&rsquo;s.",
                  "A 96&nbsp;kHz Dante network doesn&rsquo;t have to mean 96&nbsp;kHz files. Switch on Sample rate "
                  "conversion and Show Recorder records at the rate you choose, from 44.1 to 192&nbsp;kHz, converted "
@@ -347,7 +357,7 @@ PRODUCTS = {
                  "In December &mdash; it&rsquo;s in beta with engineers now. The price comes with the launch: press "
                  "Get notified on this page to hear it first. There&rsquo;s nothing to download yet."),
                 ("Which consoles does it work with?",
-                 "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, USB &mdash; "
+                 "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, SoundGrid, USB &mdash; "
                  "whatever the desk. Reading the desk&rsquo;s names, colours and scenes goes console by console: the "
                  "dLive first, through the free MIDI Bridge, with more manufacturers on the way."),
                 ("Will upgrades cost extra?",

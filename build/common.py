@@ -38,8 +38,8 @@ LICENCE_URL = "https://licence.dylanmaudio.com"
 # Store thread says /subscribe is deployed, and set LIST_SINCE to that day
 # (it becomes the privacy page's "Updated" date, whose sign-up text changes
 # with the same switch).
-LIST_ENDPOINT = ""               # f"{LICENCE_URL}/subscribe" once it's live
-LIST_SINCE = ""                  # e.g. "8 December 2026"
+LIST_ENDPOINT = f"{LICENCE_URL}/subscribe"               # f"{LICENCE_URL}/subscribe" once it's live
+LIST_SINCE = "1 December 2026"                  # e.g. "8 December 2026"
 # A separate, unticked "and news" box on free and trial sign-ups. Off = the
 # brief's wording (the download, and update and launch news, together).
 # On = the download alone unless the box is ticked (sends news: false

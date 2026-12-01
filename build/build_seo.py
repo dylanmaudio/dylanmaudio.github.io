@@ -18,6 +18,7 @@ PAGES = [
     ("products/time-code-tool/", "0.7"),
     ("products/console-control/", "0.7"),
     ("products/show-recorder/", "0.7"),
+    ("products/mitrokicks/", "0.7"),
     ("privacy/", "0.2"),
     ("pricing/", "0.6"),
     ("terms/", "0.2"),

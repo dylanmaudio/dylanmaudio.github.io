@@ -16,11 +16,11 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "30 November 2026"
+UPDATED = "1 December 2026"
 
 PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
 FREE = ("midi-bridge", "companion")
-COMING = ("console-control", "show-recorder")
+COMING = ("console-control", "show-recorder", "mitrokicks")
 
 # The homepage's two bundle cards (build_site.py), same names, prices and words.
 BUNDLES = [
@@ -46,6 +46,7 @@ CSS = r"""
   .pr-row .pr-amt .was { color:var(--dim); text-decoration:line-through; font-size:0.78em; margin-right:4px; }
   .pr-row .pr-buy { display:block; margin-top:6px; font-size:0.88rem; }
   .pr-note { font-size:0.93rem; }
+  .pr-row .pr-when { display:block; margin-top:6px; font-family:var(--sans); font-size:0.88rem; color:var(--muted); }
   @media (max-width:520px) { .pr-row .pr-price { white-space:normal; max-width:7.5em; } }
 """
 
@@ -62,7 +63,10 @@ def body():
     bundles = "\n".join(row(n, "/#software", d, f'<span class="was">{was}</span> {price}', C.CHECKOUT[key], "Get bundle")
                         for n, price, was, d, key in BUNDLES)
     free = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"], "Free") for s in FREE)
-    coming = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"], "Coming in December") for s in COMING)
+    # A coming product with a public price shows it, with the month under it (mitrokicks, $10).
+    coming = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"],
+                            (f'{P[s]["price"]}<span class="pr-when">Coming in December</span>' if P[s].get("price")
+                             else "Coming in December")) for s in COMING)
     return f"""
 <main>
   <article class="pv">

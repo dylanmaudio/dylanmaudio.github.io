@@ -16,13 +16,13 @@ import common as C
 # launches (operator, 2026-09-21). The home page's "Coming soon" flagship
 # card is separate (build_site.py) and stays. Add the slug back at launch.
 BUILD = ["console-control", "midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "companion",
-         "show-recorder"]
+         "show-recorder", "mitrokicks"]
 
 # Slugs allowed into search results. Empty = every product page is parked
 # (noindex + absent from sitemap). At launch, add the slug here AND to
 # build_seo.PAGES so Google can index it.
 INDEXED = {"console-control", "talk-light-trigger", "midi-bridge", "pilot-tone-trigger", "time-code-tool", "companion",
-           "show-recorder"}
+           "show-recorder", "mitrokicks"}
 
 CSS = """
   :root{--bg:#0b0e12;--surface:#12171d;--surface-2:#161b21;--border:#232b34;--hairline:#1a212a;

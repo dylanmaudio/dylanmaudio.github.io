@@ -339,6 +339,95 @@ PRODUCTS = {
             ]),
         ),
     ),
+    "mitrokicks": dict(
+        # dylanmaudio's first plugin: a live drum trigger (AU, VST3, Standalone).
+        # Coming in December at $10 (operator, 1 Dec 2026). Every claim is the
+        # plugin README's (the livetrigger repo, 1.1.0); the headings are the
+        # release post's (dylanmaudio-marketing store-assets/build_mitrokicks_assets.py,
+        # operator, 30 Nov). The name is written lower-case, as the plugin writes
+        # it. The moustache joke is said once, as the post does. Not a console
+        # app: nothing here is dLive- or console-specific. No Windows claim: its
+        # Windows VST3 is still a pull request.
+        name="mitrokicks", abbr="", tag="Coming in December", when="in December", accent="red", hue="mk",
+        icon="mitrokicks.png", affiliated=False, status="coming", store=None, youtube=None,
+        video=False, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+",
+        seo_title="mitrokicks \u2014 a live drum trigger plugin (AU, VST3) with zero latency",
+        seo_desc=("A live drum trigger for the Mac: AU, VST3 and a Standalone app. Zero added latency, "
+                  "sidechain filters, velocity 1:1 in dB. $10, coming in December."),
+        tagline="A live drum trigger. Zero latency, no fuss.",
+        lead=("My first plugin. A drum comes in, mitrokicks hears the hit and plays your sample &mdash; "
+              "starting on the exact input sample that crosses the threshold, mid-buffer included, so it "
+              "reports 0&nbsp;samples of latency to your host. Drop a sample on it, drag the red line to where "
+              "the drum sits, and it fires. One screen, one control for each job. AU, VST3 and a Standalone "
+              "app, on Apple Silicon and Intel Macs."),
+        features=[
+            "Zero added latency: the sample starts on the input sample that crosses the threshold",
+            "Sidechain high- and low-pass filters shape what it hears, never the sound; Listen lets you hear it",
+            "Velocity follows the drum, 1:1 in dB, or every hit at full level",
+            "Overlap fades the last hit as the next lands, so fast doubles don&rsquo;t turn to mud",
+            "Retrigger and a 3&nbsp;dB re-arm, so a ringing kick fires once",
+            "WAV, AIFF, FLAC, MP3, M4A, CAF or OGG samples, saved inside your session",
+            "AU, VST3 and a Standalone app, for Apple Silicon and Intel",
+            "Full-featured 20-minute trial sessions",
+        ],
+        specs=["drum trigger", "zero latency", "AU", "VST3", "Standalone", "sidechain"],
+        glance=[("Formats", "AU &middot; VST3 &middot; Standalone"), ("Platform", "macOS 12+"),
+                ("Chip", "Apple Silicon &amp; Intel"), ("Latency", "0 samples"), ("Price", "$10")],
+        longform=dict(
+            what=dict(kicker="In detail", items=[
+                ("Zero latency. Actually zero.",
+                 "mitrokicks adds 0&nbsp;samples of latency and reports 0 to the host: the sample starts on the "
+                 "exact input sample that crosses the threshold, including mid-buffer. A hit&rsquo;s peak "
+                 "isn&rsquo;t known when it crosses the threshold, so the sample starts at the level seen so far "
+                 "and rises to the right level over the next 2&nbsp;ms as the peak arrives &mdash; the way a "
+                 "drum&rsquo;s attack rises, with nothing delayed. What you hear is your host&rsquo;s buffer: set "
+                 "it as small as the machine allows (32&ndash;64 samples)."),
+                ("Load a kick. Set the threshold. Play.",
+                 "Drop a sample on it or click the waveform to load one, up to 30&nbsp;seconds. Fire plays it once "
+                 "to check it without hitting the drum. The IN meter shows the drum with the threshold as a red "
+                 "line you drag; every hit leaves a short dash at its peak."),
+                ("Hears the kick, not the cymbals.",
+                 "High-pass (20&nbsp;Hz&ndash;2&nbsp;kHz) and low-pass (200&nbsp;Hz&ndash;20&nbsp;kHz) filters, "
+                 "24&nbsp;dB an octave, shape what the detector hears &mdash; kick bleed out of a snare mic, "
+                 "cymbals out of a kick mic &mdash; and never touch the sound. Listen plays the filtered "
+                 "sidechain while you set them, and it&rsquo;s never saved with the session, so a recalled show "
+                 "never starts with it on."),
+                ("Plays it as hard as it&rsquo;s hit.",
+                 "Velocity follows the drum 1:1 in dB: hits at or above the blue line play at full level, and a "
+                 "hit 10&nbsp;dB under it plays 10&nbsp;dB quieter. Overlap fades earlier hits as a new one "
+                 "lands (2&nbsp;ms to 1&nbsp;s), or turn it fully up and let every hit ring. Up to 32 hits sound "
+                 "at once; past that the oldest fades over 3&nbsp;ms instead of clicking."),
+                ("Fires once per hit.",
+                 "Retrigger sets the shortest time between two hits, 5 to 500&nbsp;ms. After a hit it re-arms "
+                 "only once that time has passed and the drum has fallen 3&nbsp;dB under the threshold, and a "
+                 "short envelope bridges a low drum&rsquo;s zero crossings, so a ringing kick doesn&rsquo;t "
+                 "machine-gun."),
+                ("Your sample travels with the session.",
+                 "The sample is saved inside the session or preset, so a project still opens if the file moves. "
+                 "A sample at another rate from the session is resampled in real time."),
+                ("Yes, that&rsquo;s a moustache.",
+                 "The kick drum in the middle is the trigger light. On every hit its hoop lights red and the "
+                 "moustache on the head glows blue, as bright as the hit. Click it to fire the sample. And yes, "
+                 "it&rsquo;s nearly my surname."),
+            ]),
+            faq=dict(kicker="Questions", items=[
+                ("When is it out, and what does it cost?",
+                 "In December, for $10. Press Get notified on this page to hear the moment it lands."),
+                ("Which formats, and which Macs?",
+                 "AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel."),
+                ("Does it pass the mic through?",
+                 "No: the output is the sample only. Put mitrokicks on a duplicate of the drum channel, or on an "
+                 "aux, and blend it with the mic."),
+                ("Can I try it first?",
+                 "Yes. Everything works for 20 minutes each time it loads; the licence chip turns amber at "
+                 "10 minutes and red at 1. Then it stops firing new hits, until it&rsquo;s reloaded or "
+                 "activated."),
+                ("How does the licence work?",
+                 "One licence covers two computers. Activate once, and after that it never goes online. The AU, "
+                 "the VST3 and the Standalone share it, so they use one seat."),
+            ]),
+        ),
+    ),
     "companion": dict(
         name="Companion Module", abbr="", tag="Free", accent="green",
         icon="companion.png", gallery=True, affiliated=True, status="module", youtube=None, video=False,
@@ -1077,6 +1166,7 @@ HUES = {
     "tct":    "#9d5bf4",   # Time Code Tool, violet
     "cxc":    "#2e80f2",   # Console Control, the family blue
     "sr":     "#ea3c43",   # Show Recorder, record red
+    "mk":     "#ea3c43",   # mitrokicks: its own record red (the plugin's Source/Theme.h `red`)
 }
 
 REQUIREMENTS = "macOS 11 or later &middot; Apple Silicon and Intel"

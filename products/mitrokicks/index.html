@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="A live drum trigger for the Mac: AU, VST3 and a Standalone app. Zero added latency, sidechain filters, velocity 1:1 in dB. $10, coming in December.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<link rel="icon" href="/assets/logo.png">
+<title>mitrokicks — a live drum trigger plugin (AU, VST3) with zero latency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://dylanmaudio.com/products/mitrokicks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dylan [M] Audio">
+<meta property="og:title" content="mitrokicks — a live drum trigger plugin (AU, VST3) with zero latency">
+<meta property="og:description" content="A live drum trigger for the Mac: AU, VST3 and a Standalone app. Zero added latency, sidechain filters, velocity 1:1 in dB. $10, coming in December.">
+<meta property="og:url" content="https://dylanmaudio.com/products/mitrokicks/">
+<meta property="og:image" content="https://dylanmaudio.com/assets/mitrokicks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mitrokicks — a live drum trigger plugin (AU, VST3) with zero latency">
+<meta name="twitter:description" content="A live drum trigger for the Mac: AU, VST3 and a Standalone app. Zero added latency, sidechain filters, velocity 1:1 in dB. $10, coming in December.">
+<meta name="twitter:image" content="https://dylanmaudio.com/assets/mitrokicks.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"mitrokicks","operatingSystem":"macOS 12+","applicationCategory":"MultimediaApplication","description":"A live drum trigger. Zero latency, no fuss.","url":"https://dylanmaudio.com/products/mitrokicks/","author":{"@type":"Person","name":"Dylan Mitrovich","url":"https://dylanmaudio.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is it out, and what does it cost?","acceptedAnswer":{"@type":"Answer","text":"In December, for $10. Press Get notified on this page to hear the moment it lands."}},{"@type":"Question","name":"Which formats, and which Macs?","acceptedAnswer":{"@type":"Answer","text":"AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel."}},{"@type":"Question","name":"Does it pass the mic through?","acceptedAnswer":{"@type":"Answer","text":"No: the output is the sample only. Put mitrokicks on a duplicate of the drum channel, or on an aux, and blend it with the mic."}},{"@type":"Question","name":"Can I try it first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything works for 20 minutes each time it loads; the licence chip turns amber at 10 minutes and red at 1. Then it stops firing new hits, until it\u2019s reloaded or activated."}},{"@type":"Question","name":"How does the licence work?","acceptedAnswer":{"@type":"Answer","text":"One licence covers two computers. Activate once, and after that it never goes online. The AU, the VST3 and the Standalone share it, so they use one seat."}}]}]}</script>
+<style>
+  :root{--bg:#0b0e12;--surface:#12171d;--surface-2:#161b21;--border:#232b34;--hairline:#1a212a;
+    --text:#e6edf3;--muted:#8b949e;--dim:#5a6573;--blue:#4fa3f7;--ac:var(--blue);--ac-rgb:79,163,247;--ac-hi:#6cb4fa;--green:#62d27a;--amber:#e89e3c;--red:#e85c5c;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Monaco,Consolas,monospace;--maxw:1120px;--pad:clamp(20px,5vw,48px);}
+  *{box-sizing:border-box;} html{scroll-behavior:smooth;} html,body{margin:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;} ::selection{background:rgba(79,163,247,0.28);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ac);}
+  .kicker .tick{color:var(--dim);}
+  /* toolbar */
+  header.bar{position:sticky;top:0;z-index:50;background:rgba(11,14,18,0.82);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hairline);}
+  .bar-inner{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;gap:20px;}
+  .wordmark{font-weight:600;font-size:15px;letter-spacing:0.09em;text-transform:uppercase;display:flex;align-items:center;gap:10px;white-space:nowrap;}
+  .wordmark .logo-mark{width:26px;height:26px;border-radius:50%;display:block;}
+  .wordmark .br{color:var(--blue);font-weight:700;letter-spacing:0;margin:0 -0.18em;}
+  .bar nav{margin-left:auto;display:flex;align-items:center;gap:6px;}
+  .bar nav a{font-size:13px;color:var(--muted);padding:6px 12px;border-radius:7px;transition:color .15s,background .15s;}
+  .bar nav a:hover{color:var(--text);background:var(--surface-2);} .bar nav a.active{color:var(--text);}
+  .nav-icon{display:inline-flex;align-items:center;padding:6px 9px;}
+  .nav-icon:hover{color:#5865F2;background:var(--surface-2);}
+  .bar .store-btn{font-family:var(--mono);font-size:12px;letter-spacing:0.03em;color:var(--text);border:1px solid var(--border);
+    padding:7px 13px;border-radius:8px;margin-left:6px;transition:border-color .15s,color .15s;}
+  .bar .store-btn:hover{border-color:var(--blue);color:var(--blue);}
+  @media (max-width:760px){.bar nav a:not(.store-btn):not(.nav-icon){display:none;}}
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;padding:11px 18px;border-radius:9px;
+    border:1px solid transparent;cursor:pointer;transition:all .15s;font-family:inherit;}
+  .btn .arw{transition:transform .18s;} .btn:hover .arw{transform:translateX(3px);}
+  .btn-primary{background:var(--ac);color:#06121f;font-weight:600;} .btn-primary:hover{background:var(--ac-hi);}
+  .btn-ghost{border-color:var(--border);color:var(--text);} .btn-ghost:hover{border-color:var(--muted);background:var(--surface);}
+  .btn-discord{background:#5865F2;color:#fff;font-weight:600;} .btn-discord:hover{background:#6b76f0;}
+  .btn.disabled{opacity:.55;pointer-events:none;}
+  [hidden]{display:none!important;}
+  /* a product's own hue: body.hue-<id>, from common.HUES (appended below); the site chrome stays blue */
+  .sale-banner{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:22px 0 0;padding:12px 16px;
+    border-radius:11px;border:1px solid color-mix(in srgb,var(--green) 40%,var(--border));background:rgba(98,210,122,0.08);}
+  .sale-banner .s-hi{font-weight:640;color:var(--green);font-size:1.02rem;}
+  .sale-banner .s-sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:0.02em;}
+  .sale-banner code, .p-band code{font-family:var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:1px 6px;}
+  .srow s, .p-band s{color:var(--dim);}
+  section{padding-block:clamp(52px,8vw,96px);}
+  /* product hero */
+  .p-hero{border-bottom:1px solid var(--hairline);position:relative;overflow:hidden;}
+  .p-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(90% 60% at 20% 0%,rgba(var(--ac-rgb),0.10),transparent 55%);}
+  .p-hero-inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:clamp(40px,6vw,64px) var(--pad) clamp(36px,5vw,56px);}
+  .crumb{font-family:var(--mono);font-size:12px;color:var(--dim);display:inline-flex;gap:7px;align-items:center;letter-spacing:0.03em;}
+  .crumb:hover{color:var(--ac);}
+  .p-id{display:flex;align-items:center;gap:18px;margin-top:22px;}
+  .p-id img{width:72px;height:72px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.45);flex-shrink:0;}
+  .p-id h1{margin:0;font-size:clamp(2rem,4.6vw,3rem);letter-spacing:-0.02em;font-weight:650;}
+  .p-id .abbr{color:var(--dim);font-weight:500;font-size:0.5em;margin-left:8px;letter-spacing:0.04em;}
+  .p-badges{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--ac) 32%,var(--border));color:var(--ac);background:rgba(var(--ac-rgb),0.08);}
+  .tag.free{border-color:color-mix(in srgb,var(--green) 38%,var(--border));color:var(--green);background:rgba(98,210,122,0.08);}
+  .soon{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber);
+    border:1px solid color-mix(in srgb,var(--amber) 38%,var(--border));background:rgba(232,158,60,0.09);border-radius:999px;padding:4px 10px;}
+  .p-tagline{margin:24px 0 0;max-width:56ch;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;color:var(--text);}
+  .p-cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  /* video */
+  .video-wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+  .video-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--border);
+    background:linear-gradient(180deg,#10151b,#0b0e12);}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-facade{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;}
+  .video-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .video-facade .play{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(11,14,18,0.7);border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(4px);}
+  .video-facade .play svg{width:30px;height:30px;fill:#fff;margin-left:4px;}
+  .video-soon{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--dim);}
+  .video-soon .ring{width:64px;height:64px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);}
+  .video-soon .ring svg{width:26px;height:26px;fill:currentColor;margin-left:3px;}
+  .video-soon .lbl{font-family:var(--mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;}
+  /* store gallery (the LS product images, shown at a proper size in a scroller) */
+  .p-gallery .wrap{display:flex;justify-content:center;}
+  .g-wrap{width:100%;max-width:760px;}
+  /* isolation + translateZ: iOS Safari can leave part of an image unpainted inside a
+     rounded overflow:hidden box around a scroller; its own layer avoids that. */
+  .gallery{position:relative;width:100%;border-radius:16px;overflow:hidden;isolation:isolate;transform:translateZ(0);
+    border:1px solid var(--border);box-shadow:0 18px 48px rgba(0,0,0,0.5);}
+  .g-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    scrollbar-width:none;}
+  .g-track::-webkit-scrollbar{display:none;}
+  .g-slide{flex:0 0 100%;scroll-snap-align:start;margin:0;}
+  .g-slide img,.g-slide video{display:block;width:100%;height:auto;background:#0b0e12;}
+  .g-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;
+    border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--text);
+    background:rgba(11,14,18,0.66);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);transition:background .15s,opacity .15s;}
+  .g-nav:hover{background:rgba(11,14,18,0.85);} .g-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .g-nav:disabled{opacity:0;pointer-events:none;} .g-prev{left:12px;} .g-next{right:12px;}
+  .g-dots{display:flex;gap:8px;justify-content:center;margin-top:16px;}
+  .g-dot{width:8px;height:8px;padding:0;border-radius:50%;cursor:pointer;border:0;background:var(--border);transition:background .15s,transform .15s;}
+  .g-dot[aria-current="true"]{background:var(--ac);transform:scale(1.25);}
+  @media (hover:none){.g-nav{display:none;}}
+  /* overview */
+  .p-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(28px,5vw,60px);align-items:start;}
+  @media (max-width:820px){.p-grid{grid-template-columns:1fr;gap:28px;}}
+  .p-lead{font-size:1.14rem;line-height:1.55;color:var(--text);margin:0 0 22px;}
+  .p-body p{color:var(--muted);margin:0 0 16px;max-width:60ch;}
+  .p-sec-k{margin-bottom:16px;}
+  .feature-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;}
+  .feature-list li{display:flex;gap:12px;align-items:flex-start;color:var(--text);font-size:0.98rem;}
+  .feature-list .ck{color:var(--green);flex-shrink:0;margin-top:2px;}
+  .feature-list .ck svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;}
+  .side{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;font-family:var(--mono);font-size:13px;}
+  .side .h{color:var(--dim);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--hairline);}
+  .srow{display:flex;justify-content:space-between;gap:14px;padding:6px 0;}
+  .srow .k{color:var(--dim);} .srow .v{color:var(--text);text-align:right;} .srow .v.g{color:var(--green);}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .chips .spec{font-family:var(--mono);font-size:11px;color:var(--dim);border:1px solid var(--hairline);border-radius:6px;padding:3px 8px;background:var(--bg);}
+  /* long-form (optional per product: common.PRODUCTS[slug]["longform"]) */
+  .lf{border-top:1px solid var(--hairline);}
+  .lf .wrap{max-width:820px;}
+  .lf-block{margin-bottom:clamp(40px,6vw,64px);} .lf-block:last-child{margin-bottom:0;}
+  .lf p{color:var(--muted);margin:0 0 16px;max-width:68ch;} .lf p:last-child{margin-bottom:0;}
+  .lf h3{font-size:1.05rem;font-weight:620;letter-spacing:-0.01em;margin:26px 0 8px;color:var(--text);}
+  .lf .lf-item:first-of-type h3{margin-top:0;}
+  .lf em{color:var(--text);font-style:italic;}
+  .lf-steps{counter-reset:step;list-style:none;padding:0;margin:0 0 16px;}
+  .lf-steps li{counter-increment:step;position:relative;padding-left:44px;margin-bottom:18px;}
+  .lf-steps li::before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--ac);
+    border:1px solid color-mix(in srgb,var(--ac) 40%,var(--border));background:rgba(var(--ac-rgb),0.08);}
+  .lf-steps li h3{margin-top:2px;}
+  .lf code{font-family:var(--mono);font-size:0.9em;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1px 6px;}
+  #install{scroll-margin-top:80px;} .lf a{color:var(--ac);} .lf a:hover{text-decoration:underline;}
+  /* what's new */
+  .wn{border-top:1px solid var(--hairline);}
+  .wn .wrap{max-width:820px;}
+  .wn-h{font-size:1.3rem;font-weight:640;letter-spacing:-0.01em;margin:0 0 16px;}
+  .wn-date{color:var(--dim);font-weight:500;font-size:0.8em;}
+  .wn-list{margin:0;padding-left:20px;color:var(--muted);}
+  .wn-list li{margin:0 0 10px;max-width:68ch;}
+  .wn-more summary{cursor:pointer;color:var(--ac);font-family:var(--mono);font-size:13px;margin:6px 0 14px;}
+  /* cta band */
+  .p-band{border-top:1px solid var(--hairline);text-align:center;}
+  .p-band h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-0.02em;font-weight:640;margin:14px 0 0;text-wrap:balance;}
+  .p-band p{color:var(--muted);margin:14px auto 0;max-width:46ch;}
+  .p-band .p-cta-row{justify-content:center;}
+  .p-band .p-offline{max-width:62ch;margin:44px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:13.5px;scroll-margin-top:80px;}
+  .p-offline .k{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);}
+  .p-offline a{color:var(--ac);font-family:var(--mono);font-size:0.95em;white-space:nowrap;} .p-offline a:hover{text-decoration:underline;}
+  /* footer */
+  footer.site{border-top:1px solid var(--hairline);padding:34px var(--pad);}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);}
+  .foot-inner .fl{display:flex;gap:20px;flex-wrap:wrap;} .foot-inner a:hover{color:var(--text);}
+  .foot-inner .fl .di:hover{color:#5865F2;}
+  .foot-mono{font-family:var(--mono);font-size:12px;}
+  .foot-legal{max-width:78ch;margin:20px auto 0;padding-top:18px;border-top:1px solid var(--hairline);font-size:11.5px;line-height:1.5;color:var(--dim);}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;}}
+  body.hue-bridge{--ac:#4db0ec;--ac-rgb:77,176,236;--ac-hi:color-mix(in srgb,#4db0ec 78%,#fff);}
+  body.hue-tlt{--ac:#edd473;--ac-rgb:237,212,115;--ac-hi:color-mix(in srgb,#edd473 78%,#fff);}
+  body.hue-ptt{--ac:#0b8ba2;--ac-rgb:11,139,162;--ac-hi:color-mix(in srgb,#0b8ba2 78%,#fff);}
+  body.hue-tct{--ac:#9d5bf4;--ac-rgb:157,91,244;--ac-hi:color-mix(in srgb,#9d5bf4 78%,#fff);}
+  body.hue-cxc{--ac:#2e80f2;--ac-rgb:46,128,242;--ac-hi:color-mix(in srgb,#2e80f2 78%,#fff);}
+  body.hue-sr{--ac:#ea3c43;--ac-rgb:234,60,67;--ac-hi:color-mix(in srgb,#ea3c43 78%,#fff);}
+  body.hue-mk{--ac:#ea3c43;--ac-rgb:234,60,67;--ac-hi:color-mix(in srgb,#ea3c43 78%,#fff);}
+</style>
+</head>
+<body class="product hue-mk">
+<header class="bar">
+  <div class="bar-inner">
+    <a href="/" class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</a>
+    <nav>
+      <a href="/#software" class="active">Software</a>
+      <a href="/about.html">About</a>
+      <a href="/#book">Book</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://discord.gg/zBkPrFhzPQ" class="nav-icon" aria-label="Join the Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.45.882-.617 1.283a18.27 18.27 0 0 0-5.535 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.9 8.48 1.14 12.49 1.52 16.44a19.9 19.9 0 0 0 6.05 3.06c.49-.67.925-1.38 1.3-2.13-.716-.27-1.4-.605-2.045-.998.171-.126.34-.257.5-.39a14.2 14.2 0 0 0 12.35 0c.163.14.332.27.5.39-.646.394-1.333.728-2.048.998.375.75.81 1.46 1.3 2.13a19.87 19.87 0 0 0 6.053-3.06c.447-4.58-.766-8.55-3.212-12.07ZM8.02 14.01c-1.183 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.182 0-2.156-1.085-2.156-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg></a>
+      <a href="/pricing/" class="store-btn">Store</a>
+    </nav>
+  </div>
+</header>
+
+<section class="p-hero">
+  <div class="p-hero-inner">
+    <a class="crumb" href="/#software">&larr; All software</a>
+    <div class="p-id">
+      <img src="/assets/mitrokicks.png" alt="mitrokicks app icon" width="72" height="72" />
+      <div>
+        <h1>mitrokicks</h1>
+        <div class="p-badges"><span class="tag">Coming in December</span></div>
+      </div>
+    </div>
+    <p class="p-tagline">A live drum trigger. Zero latency, no fuss.</p>
+    
+    <div class="p-cta-row"><span class="btn btn-ghost disabled">Coming in December</span><a href="https://discord.gg/zBkPrFhzPQ" class="btn btn-discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.45.882-.617 1.283a18.27 18.27 0 0 0-5.535 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.9 8.48 1.14 12.49 1.52 16.44a19.9 19.9 0 0 0 6.05 3.06c.49-.67.925-1.38 1.3-2.13-.716-.27-1.4-.605-2.045-.998.171-.126.34-.257.5-.39a14.2 14.2 0 0 0 12.35 0c.163.14.332.27.5.39-.646.394-1.333.728-2.048.998.375.75.81 1.46 1.3 2.13a19.87 19.87 0 0 0 6.053-3.06c.447-4.58-.766-8.55-3.212-12.07ZM8.02 14.01c-1.183 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.182 0-2.156-1.085-2.156-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg> Get notified</a></div>
+  </div>
+</section>
+
+
+
+<section class="p-gallery"><div class="wrap"><div class="g-wrap"><div class="gallery"><div class="g-track"><figure class="g-slide"><img src="/assets/cards/mitrokicks/01-plugin.png" alt="mitrokicks — image 1 of 1" width="2060" height="1052" loading="eager" fetchpriority="high"></figure></div></div></div></div></section>
+
+<section><div class="wrap p-grid">
+  <div class="p-body">
+    <div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; What it does</div>
+    <p class="p-lead">My first plugin. A drum comes in, mitrokicks hears the hit and plays your sample &mdash; starting on the exact input sample that crosses the threshold, mid-buffer included, so it reports 0&nbsp;samples of latency to your host. Drop a sample on it, drag the red line to where the drum sits, and it fires. One screen, one control for each job. AU, VST3 and a Standalone app, on Apple Silicon and Intel Macs.</p>
+  </div>
+  <div>
+    <ul class="feature-list"><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Zero added latency: the sample starts on the input sample that crosses the threshold</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Sidechain high- and low-pass filters shape what it hears, never the sound; Listen lets you hear it</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Velocity follows the drum, 1:1 in dB, or every hit at full level</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Overlap fades the last hit as the next lands, so fast doubles don&rsquo;t turn to mud</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Retrigger and a 3&nbsp;dB re-arm, so a ringing kick fires once</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>WAV, AIFF, FLAC, MP3, M4A, CAF or OGG samples, saved inside your session</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>AU, VST3 and a Standalone app, for Apple Silicon and Intel</span></li><li><span class="ck"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Full-featured 20-minute trial sessions</span></li></ul>
+    <div class="side" style="margin-top:24px;">
+      <div class="h">// At a glance</div>
+      <div class="srow"><span class="k">Status</span><span class="v">Coming in December</span></div>
+      <div class="srow"><span class="k">Formats</span><span class="v">AU &middot; VST3 &middot; Standalone</span></div><div class="srow"><span class="k">Platform</span><span class="v">macOS 12+</span></div><div class="srow"><span class="k">Chip</span><span class="v">Apple Silicon &amp; Intel</span></div><div class="srow"><span class="k">Latency</span><span class="v">0 samples</span></div><div class="srow"><span class="k">Price</span><span class="v">$10</span></div>
+      <div class="srow"><span class="k">Trial</span><span class="v">20-min sessions</span></div>
+      <div class="srow"><span class="k">Maker</span><span class="v">dylanmaudio</span></div>
+      <div class="chips"><span class="spec">drum trigger</span><span class="spec">zero latency</span><span class="spec">AU</span><span class="spec">VST3</span><span class="spec">Standalone</span><span class="spec">sidechain</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="lf"><div class="wrap"><div class="lf-block"><div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; In detail</div><div class="lf-item"><h3>Zero latency. Actually zero.</h3><p>mitrokicks adds 0&nbsp;samples of latency and reports 0 to the host: the sample starts on the exact input sample that crosses the threshold, including mid-buffer. A hit&rsquo;s peak isn&rsquo;t known when it crosses the threshold, so the sample starts at the level seen so far and rises to the right level over the next 2&nbsp;ms as the peak arrives &mdash; the way a drum&rsquo;s attack rises, with nothing delayed. What you hear is your host&rsquo;s buffer: set it as small as the machine allows (32&ndash;64 samples).</p></div><div class="lf-item"><h3>Load a kick. Set the threshold. Play.</h3><p>Drop a sample on it or click the waveform to load one, up to 30&nbsp;seconds. Fire plays it once to check it without hitting the drum. The IN meter shows the drum with the threshold as a red line you drag; every hit leaves a short dash at its peak.</p></div><div class="lf-item"><h3>Hears the kick, not the cymbals.</h3><p>High-pass (20&nbsp;Hz&ndash;2&nbsp;kHz) and low-pass (200&nbsp;Hz&ndash;20&nbsp;kHz) filters, 24&nbsp;dB an octave, shape what the detector hears &mdash; kick bleed out of a snare mic, cymbals out of a kick mic &mdash; and never touch the sound. Listen plays the filtered sidechain while you set them, and it&rsquo;s never saved with the session, so a recalled show never starts with it on.</p></div><div class="lf-item"><h3>Plays it as hard as it&rsquo;s hit.</h3><p>Velocity follows the drum 1:1 in dB: hits at or above the blue line play at full level, and a hit 10&nbsp;dB under it plays 10&nbsp;dB quieter. Overlap fades earlier hits as a new one lands (2&nbsp;ms to 1&nbsp;s), or turn it fully up and let every hit ring. Up to 32 hits sound at once; past that the oldest fades over 3&nbsp;ms instead of clicking.</p></div><div class="lf-item"><h3>Fires once per hit.</h3><p>Retrigger sets the shortest time between two hits, 5 to 500&nbsp;ms. After a hit it re-arms only once that time has passed and the drum has fallen 3&nbsp;dB under the threshold, and a short envelope bridges a low drum&rsquo;s zero crossings, so a ringing kick doesn&rsquo;t machine-gun.</p></div><div class="lf-item"><h3>Your sample travels with the session.</h3><p>The sample is saved inside the session or preset, so a project still opens if the file moves. A sample at another rate from the session is resampled in real time.</p></div><div class="lf-item"><h3>Yes, that&rsquo;s a moustache.</h3><p>The kick drum in the middle is the trigger light. On every hit its hoop lights red and the moustache on the head glows blue, as bright as the hit. Click it to fire the sample. And yes, it&rsquo;s nearly my surname.</p></div></div><div class="lf-block"><div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; Questions</div><div class="lf-item"><h3>When is it out, and what does it cost?</h3><p>In December, for $10. Press Get notified on this page to hear the moment it lands.</p></div><div class="lf-item"><h3>Which formats, and which Macs?</h3><p>AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel.</p></div><div class="lf-item"><h3>Does it pass the mic through?</h3><p>No: the output is the sample only. Put mitrokicks on a duplicate of the drum channel, or on an aux, and blend it with the mic.</p></div><div class="lf-item"><h3>Can I try it first?</h3><p>Yes. Everything works for 20 minutes each time it loads; the licence chip turns amber at 10 minutes and red at 1. Then it stops firing new hits, until it&rsquo;s reloaded or activated.</p></div><div class="lf-item"><h3>How does the licence work?</h3><p>One licence covers two computers. Activate once, and after that it never goes online. The AU, the VST3 and the Standalone share it, so they use one seat.</p></div></div></div></section>
+
+
+
+<section class="p-band"><div class="wrap"><div class="kicker" style="display:inline-block;"><span class="tick">//</span>&nbsp; mitrokicks</div><h2>mitrokicks is coming in December.</h2><p>Join the Discord to hear the moment it lands — and help shape it.</p><div class="p-cta-row"><a href="https://discord.gg/zBkPrFhzPQ" class="btn btn-discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.21.375-.45.882-.617 1.283a18.27 18.27 0 0 0-5.535 0A12.6 12.6 0 0 0 9.11 3 19.74 19.74 0 0 0 4.677 4.37C1.9 8.48 1.14 12.49 1.52 16.44a19.9 19.9 0 0 0 6.05 3.06c.49-.67.925-1.38 1.3-2.13-.716-.27-1.4-.605-2.045-.998.171-.126.34-.257.5-.39a14.2 14.2 0 0 0 12.35 0c.163.14.332.27.5.39-.646.394-1.333.728-2.048.998.375.75.81 1.46 1.3 2.13a19.87 19.87 0 0 0 6.053-3.06c.447-4.58-.766-8.55-3.212-12.07ZM8.02 14.01c-1.183 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.182 0-2.156-1.085-2.156-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg> Get notified</a><a href="/#contact" class="btn btn-ghost">Contact</a></div></div></section>
+
+<footer class="site">
+  <div class="foot-inner">
+    <div class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
+    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="https://discord.gg/zBkPrFhzPQ" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
+    <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
+  </div>
+  <div class="foot-legal">Developed independently by dylanmaudio and not affiliated with, endorsed by, or supported by Allen&nbsp;&amp;&nbsp;Heath Ltd. dLive, Avantis, SQ and Qu are trademarks of Allen&nbsp;&amp;&nbsp;Heath Ltd, used here for identification only.</div>
+</footer>
+
+<script>
+  (function(){var s=document.getElementById('whats-new');if(!s)return;fetch('/updates/'+s.dataset.slug+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){if(!m||m.version!==s.dataset.version)return;if(m.released){var d=new Date(m.released+'T12:00:00');s.querySelector('.wn-date').textContent=' · released '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}s.hidden=false;if(location.hash==='#whats-new')s.scrollIntoView();}).catch(function(){});})();
+  (function(){var s=document.querySelector('[data-sale-until]');if(!s)return;var now=Date.now(),end=new Date(s.getAttribute('data-sale-until')+'T23:59:59').getTime(),f=s.getAttribute('data-sale-from'),on=now<=end&&(!f||now>=new Date(f+'T00:00:00').getTime());document.querySelectorAll('.sale-only').forEach(function(e){e.hidden=!on;});document.querySelectorAll('.sale-reg').forEach(function(e){e.hidden=on;});if(on){document.querySelectorAll('a[data-sale-code]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('checkout[discount_code]',a.getAttribute('data-sale-code'));a.href=u.toString();}catch(e){}});}})();
+  (function(){try{var q=new URLSearchParams(location.search),keys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'],got=[];keys.forEach(function(k){var v=q.get(k);if(v){got.push([k,v.slice(0,100)]);}});if(!got.length)return;document.querySelectorAll('a[href^="https://store.dylanmaudio.com/checkout/"],a[href^="https://licence.dylanmaudio.com/buy/"]').forEach(function(a){var u=new URL(a.href),ls=u.origin==='https://store.dylanmaudio.com';got.forEach(function(kv){u.searchParams.set(ls?'checkout[custom]['+kv[0]+']':kv[0],kv[1]);});a.href=u.toString();});}catch(e){}})();
+  
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DWELL=5000;
+document.querySelectorAll('[data-gallery]').forEach(function(g){
+  var track=g.querySelector('.g-track'),slides=[].slice.call(track.children),n=slides.length,
+      dots=g.querySelectorAll('.g-dot'),prev=g.querySelector('.g-prev'),next=g.querySelector('.g-next'),
+      cur=0,auto=!reduce,inView=!('IntersectionObserver' in window),held=false,timer=null,plays=0,t;
+  function vid(i){return slides[i].querySelector('video');}
+  function at(){return Math.round(track.scrollLeft/track.clientWidth);}
+  function show(i){track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'});}
+  function running(){return auto&&inView&&!held&&!document.hidden;}
+  function advance(){if(running())show((cur+1)%n);}
+  function schedule(){clearTimeout(timer);if(running()&&!vid(cur))timer=setTimeout(advance,DWELL);}
+  function play(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){clearTimeout(timer);timer=setTimeout(advance,DWELL);});}
+  function activate(){slides.forEach(function(s,j){var v=vid(j);if(!v)return;
+    if(j===cur&&inView&&!reduce){v.currentTime=0;plays=0;play(v);}else v.pause();});
+    var nv=vid((cur+1)%n);if(nv)nv.preload='auto';}
+  function stop(){auto=false;clearTimeout(timer);}
+  slides.forEach(function(s,j){var v=vid(j);if(!v)return;
+    if(reduce){v.controls=true;v.preload='metadata';}
+    v.addEventListener('ended',function(){plays++;
+      if(running()&&plays*v.duration*1000>=DWELL)advance();else if(!reduce){v.currentTime=0;play(v);}});});
+  prev.addEventListener('click',function(){stop();show(Math.max(0,at()-1));});
+  next.addEventListener('click',function(){stop();show(Math.min(n-1,at()+1));});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){stop();show(i);});});
+  var tx=0,ty=0;
+  track.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  track.addEventListener('touchmove',function(e){var dx=Math.abs(e.touches[0].clientX-tx),dy=Math.abs(e.touches[0].clientY-ty);
+    if(dx>10&&dx>dy)stop();},{passive:true});
+  track.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')stop();});
+  track.addEventListener('keydown',stop);
+  track.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop();},{passive:true});
+  g.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){held=true;schedule();}});
+  g.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){held=false;schedule();}});
+  g.addEventListener('focusin',function(){held=true;schedule();});
+  g.addEventListener('focusout',function(){held=false;schedule();});
+  document.addEventListener('visibilitychange',schedule);
+  if(!inView)new IntersectionObserver(function(es){inView=es[0].isIntersecting;activate();schedule();},{threshold:0.5}).observe(g);
+  track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){
+    var c=at();dots.forEach(function(d,i){d.setAttribute('aria-current',i===c?'true':'false');});
+    prev.disabled=c<=0;next.disabled=c>=n-1;
+    if(c!==cur){cur=c;activate();}schedule();},60);},{passive:true});
+  prev.disabled=true;activate();schedule();
+});
+})();
+
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d20d574500344548bef2df8dba76b57d"}'></script>
+</body>
+</html>

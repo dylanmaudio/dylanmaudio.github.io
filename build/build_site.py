@@ -303,7 +303,7 @@ __SEO__
     <div class="hero-strip">
       <span><b>FOH</b> engineer</span><span class="sep">/</span>
       <span><b>Audio</b> educator</span><span class="sep">/</span>
-      <span><b>6</b> apps</span><span class="sep">/</span>
+      <span><b>7</b> apps</span><span class="sep">/</span>
       <span><b>Mac</b> &amp; <b>Windows</b></span>
     </div>
   </div>
@@ -403,7 +403,20 @@ __SEO__
       <span class="card-link">Learn more <span class="arw">&rarr;</span></span>
     </a>
 
-    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Show Recorder: Mac first, Windows to follow &middot; prices in USD, tax added at checkout where it applies &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
+    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Plugins</span><span class="sub-note">For your DAW or live host.</span></div>
+    <div class="apps">
+      <article class="card" style="grid-column: 1 / -1;">
+        <div class="card-top">
+          <img class="app-icon" src="assets/mitrokicks.png" alt="mitrokicks icon" width="56" height="56" />
+          <div><h3>mitrokicks</h3><span class="tag">Plugin</span></div>
+        </div>
+        <p>My first plugin: a live drum trigger. A drum comes in, it hears the hit and plays your sample, starting on the exact input sample that crosses the threshold, so it adds zero latency. Sidechain filters, velocity 1:1 in dB, and one screen with one control for each job. AU, VST3 and a Standalone app.</p>
+        <div class="specs"><span class="spec">drum trigger</span><span class="spec">zero latency</span><span class="spec">AU &middot; VST3</span></div>
+        <div class="card-foot"><span class="price">$10</span><span class="soon">Coming in December</span><a href="products/mitrokicks/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+      </article>
+    </div>
+
+    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Show Recorder: Mac first, Windows to follow &middot; mitrokicks: macOS 12 or later &middot; prices in USD, tax added at checkout where it applies &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
   </div>
 </section>
 

@@ -474,9 +474,6 @@ SIGNUP_CSS = """
   .su .su-x:hover{color:var(--text);background:var(--surface-2);}
 """
 
-if C.LIST_ENDPOINT:
-    CSS += SIGNUP_CSS
-
 # Opens the dialog and POSTs the sign-up as JSON to /subscribe (its contract:
 # any 2xx = done, 400 = malformed). No cookies, no third-party script.
 SIGNUP_JS = r"""(function(){
@@ -787,7 +784,7 @@ def build_page(slug, p):
 <title>{p_title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {seo}
-<style>{CSS}</style>
+<style>{CSS}{SIGNUP_CSS if signup_kind(slug, p) else ''}</style>
 </head>
 <body class="product{(' hue-' + p['hue']) if p.get('hue') else ''}">
 {nav("software")}

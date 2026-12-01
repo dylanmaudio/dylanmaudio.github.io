@@ -348,20 +348,21 @@ PRODUCTS = {
         # people read; Mitrokicks (capital M, the file names' spelling) where search
         # reads it, since brackets split the word: seo_title, seo_desc, seo_name. The
         # slug, the buy URL and the bundle id stay mitrokicks. The moustache joke is said once, as the post does. Not a console
-        # app: nothing here is dLive- or console-specific. No Windows claim: its
-        # Windows VST3 is still a pull request.
+        # app: nothing here is dLive- or console-specific. Windows (operator, 1 Dec:
+        # "windows is built"): a 64-bit VST3 and a Standalone app, no AU, Windows 10
+        # (1809) and 11 (livetrigger feature/windows-build, README and installer).
         name="[M]itrokicks", seo_name="Mitrokicks", abbr="", tag="Coming in December", when="in December", accent="red", hue="mk",
         icon="mitrokicks.png", affiliated=False, status="coming", store=None, youtube=None,
-        video=False, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+",
+        video=False, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+, Windows 10 and 11",
         seo_title="Mitrokicks \u2014 a live drum trigger plugin (AU, VST3) with zero latency",
-        seo_desc=("A live drum trigger for the Mac: AU, VST3 and a Standalone app. Zero added latency, "
-                  "sidechain filters, velocity 1:1 in dB. $10, coming in December."),
+        seo_desc=("A live drum trigger: VST3 and Standalone on Mac and Windows, AU on the Mac. Zero added "
+                  "latency, velocity 1:1 in dB. $10, coming in December."),
         tagline="A live drum trigger. Zero latency, no fuss.",
         lead=("My first plugin. A drum comes in, [M]itrokicks hears the hit and plays your sample &mdash; "
               "starting on the exact input sample that crosses the threshold, mid-buffer included, so it "
               "reports 0&nbsp;samples of latency to your host. Drop a sample on it, drag the red line to where "
               "the drum sits, and it fires. One screen, one control for each job. AU, VST3 and a Standalone "
-              "app, on Apple Silicon and Intel Macs."),
+              "app on the Mac; VST3 and a Standalone app on Windows."),
         features=[
             "Zero added latency: the sample starts on the input sample that crosses the threshold",
             "Sidechain high- and low-pass filters shape what it hears, never the sound; Listen lets you hear it",
@@ -369,12 +370,12 @@ PRODUCTS = {
             "Overlap fades the last hit as the next lands, so fast doubles don&rsquo;t turn to mud",
             "Retrigger and a 3&nbsp;dB re-arm, so a ringing kick fires once",
             "WAV, AIFF, FLAC, MP3, M4A, CAF or OGG samples, saved inside your session",
-            "AU, VST3 and a Standalone app, for Apple Silicon and Intel",
+            "Mac (AU, VST3, Standalone) and Windows 10 and 11 (VST3, Standalone)",
             "Full-featured 20-minute trial sessions",
         ],
         specs=["drum trigger", "zero latency", "AU", "VST3", "Standalone", "sidechain"],
-        glance=[("Formats", "AU &middot; VST3 &middot; Standalone"), ("Platform", "macOS 12+"),
-                ("Chip", "Apple Silicon &amp; Intel"), ("Latency", "0 samples"), ("Price", "$10")],
+        glance=[("Formats", "AU &middot; VST3 &middot; Standalone"), ("Platform", "macOS 12+ &middot; Windows 10 &amp; 11"),
+                ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"), ("Latency", "0 samples"), ("Price", "$10")],
         longform=dict(
             what=dict(kicker="In detail", items=[
                 ("Zero latency. Actually zero.",
@@ -415,8 +416,9 @@ PRODUCTS = {
             faq=dict(kicker="Questions", items=[
                 ("When is it out, and what does it cost?",
                  "In December, for $10. Press Get notified on this page to hear the moment it lands."),
-                ("Which formats, and which Macs?",
-                 "AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel."),
+                ("Which formats, and which computers?",
+                 "On the Mac: AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel. On "
+                 "Windows: a 64-bit VST3 and a Standalone app, on Windows 10 and 11."),
                 ("Does it pass the mic through?",
                  "No: the output is the sample only. Put [M]itrokicks on a duplicate of the drum channel, or on an "
                  "aux, and blend it with the mic."),
@@ -425,7 +427,7 @@ PRODUCTS = {
                  "10 minutes and red at 1. Then it stops firing new hits, until it&rsquo;s reloaded or "
                  "activated."),
                 ("How does the licence work?",
-                 "One licence covers two computers. Activate once, and after that it never goes online. The AU, "
+                 "One licence covers two computers, Mac or PC. Activate once, and after that it never goes online. The AU, "
                  "the VST3 and the Standalone share it, so they use one seat."),
             ]),
         ),

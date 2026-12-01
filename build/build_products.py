@@ -374,7 +374,153 @@ def coming(p, cap=False):
     return ("Coming " if cap else "coming ") + p.get("when", "soon")
 
 
-def hero_cta(p):
+def signup_kind(slug, p):
+    """Which sign-up a page's primary button opens when the form is on
+    (C.LIST_ENDPOINT set): 'free', 'trial' or 'notify'. None = today's links."""
+    if not C.LIST_ENDPOINT or slug not in C.LIST_PRODUCTS:
+        return None
+    if p["status"] == "free":
+        return "free"
+    if p["status"] == "buy" and p.get("trial"):
+        return "trial"
+    if p["status"] == "coming":
+        return "notify"
+    return None
+
+
+SIGNUP_BTN = {"free": "Download &mdash; Free", "trial": "Download the free trial", "notify": "Get notified &mdash; free"}
+
+
+def signup_ctas(slug, p, discord_label):
+    """The CTA row with the form on: the primary button opens the sign-up
+    dialog (signup_dialog); Buy and Discord stay links."""
+    kind = signup_kind(slug, p)
+    out = (f'<button type="button" class="btn btn-primary" data-signup>{SIGNUP_BTN[kind]} '
+           f'<span class="arw">&rarr;</span></button>')
+    if kind == "trial":
+        price = f' &mdash; {btn_price(p)}' if p.get("price") else ""
+        out += f'<a href="{p["store"]}"{sale_code_attr(p)} target="_blank" rel="noopener" class="btn btn-ghost">Buy a licence{price}</a>'
+    return out + f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} {discord_label}</a>'
+
+
+def signup_dialog(slug, p):
+    """The one sign-up dialog a page's [data-signup] buttons open. Its consent
+    text ([data-consent], verbatim) is what /subscribe records as consent."""
+    kind = signup_kind(slug, p)
+    if not kind:
+        return ""
+    n = p["name"]
+    box = C.LIST_NEWS_BOX and kind != "notify"
+    if kind == "notify":
+        h, lede, go = (f"Get notified about {n}",
+                       f"It&rsquo;s {coming(p)}. Leave your email and I&rsquo;ll tell you the day it launches.",
+                       "Notify me")
+        consent = "I&rsquo;ll email you launch news. Unsubscribe any time."
+        done = (f"You&rsquo;re on the list. A confirmation is on its way to <b></b>.")
+    else:
+        what = "the download" if kind == "free" else "the free trial"
+        h = f"Download {n}" if kind == "free" else f"Try {n} free"
+        lede = f"Where should I send {what}?"
+        go = "Send me the download" if kind == "free" else "Send me the trial"
+        consent = ("I&rsquo;ll email you the download." if box else
+                   "I&rsquo;ll email you the download, and update and launch news. Unsubscribe any time.")
+        dl = C.DOWNLOADS.get(slug) or {}
+        links = "".join(f'<a class="btn btn-ghost" data-os="{k}" href="{dl[k]}">Download for {lbl}</a>'
+                        for k, lbl in (("mac", "Mac"), ("win", "Windows")) if dl.get(k))
+        done = ((f"Your download should start now. The link is in your inbox too, at <b></b>."
+                 f'<span class="su-dl">{links}</span>') if links else
+                f"Check your inbox: the download link is on its way to <b></b>.")
+    news = ('<label class="su-news"><input type="checkbox" name="news"> <span data-consent>Also send me update '
+            'and launch news. Unsubscribe any time.</span></label>') if box else ""
+    return (f'<dialog class="su" id="signup" aria-labelledby="su-h" data-kind="{kind}" data-product="{slug}">'
+            f'<button type="button" class="su-x" aria-label="Close">&times;</button>'
+            f'<h2 id="su-h">{h}</h2>'
+            f'<form novalidate><p>{lede}</p>'
+            f'<label class="su-lbl" for="su-email">Email</label>'
+            f'<div class="su-row"><input id="su-email" type="email" name="email" required autocomplete="email" '
+            f'inputmode="email" placeholder="you@example.com">'
+            f'<button type="submit" class="btn btn-primary">{go}</button></div>'
+            f'<div class="su-hp" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></div>'
+            f'<p class="su-consent"><span data-consent>{consent}</span> <a href="/privacy/">Privacy</a></p>'
+            f'{news}'
+            f'<p class="su-status" role="status" aria-live="polite"></p></form>'
+            f'<div class="su-done" hidden><p>{done}</p><p class="su-small">Nothing there in a few minutes? '
+            f'Check your spam folder, or email <a href="mailto:dylan@dylanmaudio.com">dylan@dylanmaudio.com</a>.</p></div>'
+            f'</dialog>')
+
+
+SIGNUP_CSS = """
+  /* the email sign-up dialog (C.LIST_ENDPOINT) */
+  dialog.su{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;
+    padding:28px 26px 22px;width:min(460px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(0,0,0,.5);}
+  dialog.su::backdrop{background:rgba(5,7,10,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+  .su h2{font-size:1.3rem;line-height:1.25;font-weight:640;margin:0 28px 6px 0;letter-spacing:-0.01em;}
+  .su p{color:var(--muted);margin:0 0 14px;font-size:0.95rem;}
+  .su .su-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  .su .su-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .su input[type=email]{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:10px 13px;border-radius:9px;
+    border:1px solid var(--border);background:var(--bg);color:var(--text);}
+  .su input[type=email]:focus{outline:2px solid var(--ac);outline-offset:1px;}
+  .su .su-row .btn{flex:0 0 auto;justify-content:center;}
+  .su .su-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .su .su-news{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin:14px 0 0;cursor:pointer;}
+  .su .su-news input{margin-top:3px;accent-color:var(--ac);}
+  .su .su-consent{font-size:12.5px;color:var(--dim);margin:14px 0 0;}
+  .su a{color:var(--ac);text-decoration:underline;text-underline-offset:2px;}
+  .su .su-status{font-size:13px;color:var(--amber);min-height:1.3em;margin:8px 0 0;}
+  .su .su-status:empty{margin:0;min-height:0;}
+  .su .su-done b{color:var(--text);font-weight:600;word-break:break-all;}
+  .su .su-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;} .su .su-dl a{text-decoration:none;}
+  .su .su-small{font-size:12.5px;color:var(--dim);margin:0;}
+  .su .su-x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--dim);font-size:24px;
+    line-height:1;padding:4px 9px;border-radius:7px;cursor:pointer;}
+  .su .su-x:hover{color:var(--text);background:var(--surface-2);}
+"""
+
+if C.LIST_ENDPOINT:
+    CSS += SIGNUP_CSS
+
+# Opens the dialog and POSTs the sign-up as JSON to /subscribe (its contract:
+# any 2xx = done, 400 = malformed). No cookies, no third-party script.
+SIGNUP_JS = r"""(function(){
+    var d=document.getElementById('signup'); if(!d||typeof d.showModal!=='function') return;
+    var f=d.querySelector('form'), st=d.querySelector('.su-status'), done=d.querySelector('.su-done');
+    document.querySelectorAll('[data-signup]').forEach(function(b){
+      b.addEventListener('click',function(){ d.showModal(); if(!f.hidden) f.email.focus(); });
+    });
+    d.querySelector('.su-x').addEventListener('click',function(){ d.close(); });
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=f.email.value.trim(), go=f.querySelector('[type=submit]');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ st.textContent='That email address doesn’t look right.'; f.email.focus(); return; }
+      var consent=[].map.call(d.querySelectorAll('[data-consent]'),function(n){ return n.textContent.replace(/\s+/g,' ').trim(); }).join(' ');
+      var body={email:email,product:d.dataset.product,kind:d.dataset.kind,page:location.pathname.slice(0,200),consent:consent,hp:f.hp.value};
+      if(f.news) body.news=f.news.checked;
+      go.disabled=true; st.textContent='Sending…';
+      fetch('__LIST_ENDPOINT__',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){
+          if(r.ok){
+            f.hidden=true; done.hidden=false; done.querySelector('b').textContent=email;
+            var a=done.querySelector(/Windows/.test(navigator.userAgent)?'[data-os=win]':'[data-os=mac]');
+            if(a) location.href=a.href;
+            return;
+          }
+          st.textContent=r.status===400?'That email address doesn’t look right.':'That didn’t go through. Try again in a minute, or email dylan@dylanmaudio.com.';
+          go.disabled=false;
+        })
+        .catch(function(){ st.textContent='That didn’t go through. Check your connection and try again.'; go.disabled=false; });
+    });
+  })();"""
+
+
+def signup_js(slug, p):
+    return ("\n  " + SIGNUP_JS.replace("__LIST_ENDPOINT__", C.LIST_ENDPOINT)) if signup_kind(slug, p) else ""
+
+
+def hero_cta(p, slug=None):
+    if signup_kind(slug, p):
+        return signup_ctas(slug, p, "Join the Discord" if p["status"] == "coming" else "Get help")
     if p["status"] == "module":
         return module_ctas(p)
     if p["status"] == "free":
@@ -418,7 +564,8 @@ def offline_note(p):
             'downloading</strong> in its General settings and download it again.</p>')
 
 
-def band(p):
+def band(p, slug=None):
+    kind = signup_kind(slug, p)
     if p["status"] == "module":
         h = f"{p['name']} is free."
         sub = p.get("band_sub", "Install it from inside Companion, and drop into the Discord if you hit a snag.")
@@ -447,16 +594,21 @@ def band(p):
         else:
             cta = (f'<a href="{p["store"]}" target="_blank" rel="noopener" class="btn btn-primary">View in store <span class="arw">&rarr;</span></a>'
                    f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get help</a>')
-    elif p.get("notify"):
+    elif p.get("notify") or kind == "notify":
         h = f"{p['name']} is {coming(p)}."
         sub = ("Get notified &mdash; it&rsquo;s free. You&rsquo;ll hear the moment it launches, plus a few previews "
                "on the way. Nothing to pay, and you can unsubscribe any time.")
-        cta = (f'<a href="{p["notify"]}" target="_blank" rel="noopener" class="btn btn-primary">Get notified &mdash; free <span class="arw">&rarr;</span></a>'
+        if kind:   # the form's consent covers launch news, not previews
+            sub = ("Get notified &mdash; it&rsquo;s free. I&rsquo;ll email you the day it launches. "
+                   "Nothing to pay, and you can unsubscribe any time.")
+        cta = (f'<a href="{p.get("notify")}" target="_blank" rel="noopener" class="btn btn-primary">Get notified &mdash; free <span class="arw">&rarr;</span></a>'
                f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Join the Discord</a>')
     else:
         h, sub = f"{p['name']} is {coming(p)}.", "Join the Discord to hear the moment it lands — and help shape it."
         cta = (f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get notified</a>'
                f'<a href="/#contact" class="btn btn-ghost">Contact</a>')
+    if kind:
+        cta = signup_ctas(slug, p, "Get help" if kind == "trial" else "Join the Discord")
     return (f'<section class="p-band"><div class="wrap"><div class="kicker" style="display:inline-block;">'
             f'<span class="tick">//</span>&nbsp; {p["name"]}</div><h2>{h}</h2><p>{sub}</p>'
             f'<div class="p-cta-row">{cta}</div>{offline_note(p)}</div></section>')
@@ -655,7 +807,7 @@ def build_page(slug, p):
     </div>
     <p class="p-tagline">{p['tagline']}</p>
     {sale_banner}
-    <div class="p-cta-row">{hero_cta(p)}{manual_btn}</div>
+    <div class="p-cta-row">{hero_cta(p, slug)}{manual_btn}</div>
   </div>
 </section>
 
@@ -685,7 +837,7 @@ def build_page(slug, p):
 
 {whats_new(slug, p)}
 
-{band(p)}
+{band(p, slug)}{signup_dialog(slug, p)}
 
 {FOOTER}
 
@@ -693,7 +845,7 @@ def build_page(slug, p):
   {WHATS_NEW_JS}
   {C.SALE_GUARD_JS}
   {C.UTM_PASS_JS}
-  {GALLERY_JS}
+  {GALLERY_JS}{signup_js(slug, p)}
 </script>
 </body>
 </html>"""

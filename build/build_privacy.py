@@ -14,6 +14,14 @@ import build_404 as NF
 
 UPDATED = "1 December 2026"
 
+# Sign-ups: today's text (Lemon Squeezy) until the site's own form is switched
+# on (C.LIST_ENDPOINT); then the text below, dated C.LIST_SINCE. Keep it true
+# to what the licence service's /subscribe does (apps repo, src/list.js).
+SIGNUPS_LS = """      <li><strong>Free trials, free apps and Get notified</strong> go through Lemon Squeezy&rsquo;s store for now, with your email address. I use it to send the download, update news and launch news &mdash; never sold or shared &mdash; and you can unsubscribe from any email.</li>"""
+
+SIGNUPS_LIST = """      <li><strong>Free downloads, free trials and Get notified</strong> ask for your email address. It goes to my licence service (licence.dylanmaudio.com), which keeps your address, the app, the kind of sign-up, the page you were on and the exact wording you agreed to, with the time &mdash; that&rsquo;s my record of your consent, kept even if you later unsubscribe. Resend (resend.com) sends the email with your download link or confirmation.</li>
+      <li><strong>The news list</strong> is kept in Kit (kit.com), tagged with the app you asked about.__KIT_IF__ It&rsquo;s update and launch news, never sold or shared, and every email has an unsubscribe link. Sign-ups made through the old Lemon Squeezy store are moving to the same list. Paddle&rsquo;s checkout asks too: tick its box and you join with the app you bought.</li>"""
+
 BODY = r"""
 <main>
   <article class="pv">
@@ -36,7 +44,7 @@ BODY = r"""
     <ul>
       <li><strong>The new store:</strong> purchases are made through Paddle (paddle.com), the merchant of record, which works under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Its checkout opens on licence.dylanmaudio.com/checkout. What you type there goes straight to Paddle, including any cookies its checkout uses, and I receive only your name and email after the sale, to send your key.</li>
       <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record for purchases made in its store, which closes on 31 March 2027: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>.</li>
-      <li><strong>Free trials, free apps and Get notified</strong> go through Lemon Squeezy&rsquo;s store for now, with your email address. I use it to send the download, update news and launch news &mdash; never sold or shared &mdash; and you can unsubscribe from any email.</li>
+__SIGNUPS__
       <li><strong>Meta Pixel:</strong> Lemon Squeezy&rsquo;s store uses Meta&rsquo;s Pixel to count what my ads lead to and to show ads to people who&rsquo;ve visited it. It runs on that store and its checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
     </ul>
 
@@ -90,7 +98,11 @@ def build():
                          'no cookies on the site, Paddle and Lemon Squeezy run the stores, the apps send no usage data.">')
                 .replace("</style>", CSS + "</style>"))
     assert "<title>Privacy" in head and "noindex" not in head
-    out = (head + BODY.strip("\n").replace("__UPDATED__", UPDATED) + "\n" + tail)
+    on = bool(C.LIST_ENDPOINT)
+    signups = (SIGNUPS_LIST.replace("__KIT_IF__", " A free download or trial joins it only if you tick the box for news." if C.LIST_NEWS_BOX else "")
+               if on else SIGNUPS_LS)
+    body = BODY.strip("\n").replace("__UPDATED__", (C.LIST_SINCE or UPDATED) if on else UPDATED)
+    out = (head + body.replace("__SIGNUPS__", signups) + "\n" + tail)
     out = (out.replace("__DISCORD_URL__", C.DISCORD_URL)
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL)

@@ -28,6 +28,32 @@ STORE_URL   = "https://store.dylanmaudio.com"
 # Our licence service. Its GET /buy/<slug> 302s to that product's checkout, so
 # a Buy button that points here moves with the store (from Dec 2026).
 LICENCE_URL = "https://licence.dylanmaudio.com"
+
+# --- The email sign-up form (apps repo docs/brief-email-list.md) -----------
+# Free downloads, free trials and Get notified ask for an email address and
+# POST it to the licence service's /subscribe, which records the consent,
+# tags the address in Kit and emails the download (Resend). OFF while
+# LIST_ENDPOINT is empty: every page then builds byte-identical to before,
+# with today's Lemon Squeezy and Discord links. Switch it on only when the
+# Store thread says /subscribe is deployed, and set LIST_SINCE to that day
+# (it becomes the privacy page's "Updated" date, whose sign-up text changes
+# with the same switch).
+LIST_ENDPOINT = ""               # f"{LICENCE_URL}/subscribe" once it's live
+LIST_SINCE = ""                  # e.g. "8 December 2026"
+# A separate, unticked "and news" box on free and trial sign-ups. Off = the
+# brief's wording (the download, and update and launch news, together).
+# On = the download alone unless the box is ticked (sends news: false
+# unticked, so the address never reaches Kit). Get notified has no box: the
+# launch news is what was asked for.
+LIST_NEWS_BOX = False
+# Direct downloads, per slug: {"mac": url, "win": url}. Empty until the files
+# are hosted (D5); until then the email carries the way to the download and
+# the form just says "check your inbox".
+DOWNLOADS = {}
+# The products /subscribe accepts (its contract, 1 Dec 2026). A page whose
+# slug isn't here keeps its old links even with the form on.
+LIST_PRODUCTS = {"midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool",
+                 "console-control", "show-recorder", "mitrokicks", "companion"}
 CAL_EMBED   = ("https://calendar.google.com/calendar/appointments/schedules/"
                "AcZssZ0Prpa4yII9D6-eGZGCb-r9gg77xCxOY7JvN0Ds3sARHqH1IINad7mVj0CnI7B6Bieymq1_PFd-?gv=true")
 WEB3FORMS_KEY = "d869112c-0f00-4e71-99bb-8bcd1cfe9bf2"

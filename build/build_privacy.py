@@ -12,14 +12,14 @@ two standalone pages can't drift apart.
 import common as C
 import build_404 as NF
 
-UPDATED = "27 September 2026"
+UPDATED = "1 December 2026"
 
 BODY = r"""
 <main>
   <article class="pv">
     <div class="kicker"><span class="tick">//</span>&nbsp; Privacy</div>
     <h1>Privacy</h1>
-    <p class="lede">Short version: this website sets no cookies and runs no ad tags. The store, run by Lemon Squeezy, is where your details go when you buy or download, and it uses Meta&rsquo;s Pixel so I can measure and target my ads. The apps send nothing about how you use them.</p>
+    <p class="lede">Short version: this website sets no cookies and runs no ad tags. When you buy, the store that sells it to you takes your details and payment. The apps send nothing about how you use them.</p>
     <p class="upd">Updated __UPDATED__</p>
 
     <h2>This website</h2>
@@ -34,9 +34,10 @@ BODY = r"""
 
     <h2>The store</h2>
     <ul>
-      <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>.</li>
-      <li><strong>Free trials, free apps and Get notified</strong> go through the store too, with your email address. I use it to send the download, update news and launch news &mdash; never sold or shared &mdash; and you can unsubscribe from any email.</li>
-      <li><strong>Meta Pixel:</strong> the store uses Meta&rsquo;s Pixel to count what my ads lead to and to show ads to people who&rsquo;ve visited it. It runs on the store and checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
+      <li><strong>The new store:</strong> purchases are made through Paddle (paddle.com), the merchant of record, which works under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Its checkout opens on licence.dylanmaudio.com/checkout. What you type there goes straight to Paddle, including any cookies its checkout uses, and I receive only your name and email after the sale, to send your key.</li>
+      <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record for purchases made in its store, which closes on 31 March 2027: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>.</li>
+      <li><strong>Free trials, free apps and Get notified</strong> go through Lemon Squeezy&rsquo;s store for now, with your email address. I use it to send the download, update news and launch news &mdash; never sold or shared &mdash; and you can unsubscribe from any email.</li>
+      <li><strong>Meta Pixel:</strong> Lemon Squeezy&rsquo;s store uses Meta&rsquo;s Pixel to count what my ads lead to and to show ads to people who&rsquo;ve visited it. It runs on that store and its checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
     </ul>
 
     <h2>The apps</h2>
@@ -44,7 +45,7 @@ BODY = r"""
       <li><strong>No analytics and no usage data.</strong> The apps don&rsquo;t report what you do with them.</li>
       <li><strong>Licence:</strong> a paid app contacts Lemon Squeezy&rsquo;s licence service when you activate your key, and re-checks it at most every 14 days, at launch. That sends the key and a name for this Mac &mdash; nothing else.</li>
       <li><strong>Check for updates</strong> downloads a small file from dylanmaudio.com, only when you press the button.</li>
-      <li><strong>Logs stay on your Mac.</strong> Export log saves a zip for you to send me if something goes wrong; nothing is sent on its own.</li>
+      <li><strong>Logs stay on your computer.</strong> Export log saves a zip for you to send me if something goes wrong; nothing is sent on its own.</li>
       <li>Everything else the apps talk to is on your own network &mdash; the console, MIDI Bridge, Companion.</li>
     </ul>
 
@@ -54,7 +55,7 @@ BODY = r"""
     </ul>
 
     <h2>Questions, or deleting your details</h2>
-    <p>Email <a href="mailto:dylan@dylanmaudio.com">dylan@dylanmaudio.com</a>. I&rsquo;ll tell you what I hold and remove it; for anything the store holds, I&rsquo;ll ask Lemon Squeezy to do the same.</p>
+    <p>Email <a href="mailto:dylan@dylanmaudio.com">dylan@dylanmaudio.com</a>. I&rsquo;ll tell you what I hold and remove it. For anything a store holds, I&rsquo;ll ask it to do the same.</p>
   </article>
 </main>
 """
@@ -86,7 +87,7 @@ def build():
                 .replace("<title>Page not found — Dylan [M] Audio</title>",
                          '<title>Privacy — Dylan [M] Audio</title>\n'
                          '<meta name="description" content="What dylanmaudio.com, the store and the apps collect: '
-                         'no cookies on the site, Lemon Squeezy runs the store, the apps send no usage data.">')
+                         'no cookies on the site, Paddle and Lemon Squeezy run the stores, the apps send no usage data.">')
                 .replace("</style>", CSS + "</style>"))
     assert "<title>Privacy" in head and "noindex" not in head
     out = (head + BODY.strip("\n").replace("__UPDATED__", UPDATED) + "\n" + tail)

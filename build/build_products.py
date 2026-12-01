@@ -61,8 +61,7 @@ CSS = """
   .btn-discord{background:#5865F2;color:#fff;font-weight:600;} .btn-discord:hover{background:#6b76f0;}
   .btn.disabled{opacity:.55;pointer-events:none;}
   [hidden]{display:none!important;}
-  /* a product's accent (common.PRODUCTS accent="red"); the site chrome stays blue */
-  body.accent-red{--ac:var(--red);--ac-rgb:232,92,92;--ac-hi:#ef7d7d;}
+  /* a product's own hue: body.hue-<id>, from common.HUES (appended below); the site chrome stays blue */
   .sale-banner{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:22px 0 0;padding:12px 16px;
     border-radius:11px;border:1px solid color-mix(in srgb,var(--green) 40%,var(--border));background:rgba(98,210,122,0.08);}
   .sale-banner .s-hi{font-weight:640;color:var(--green);font-size:1.02rem;}
@@ -183,6 +182,12 @@ CSS = """
   @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;}}
 """
 
+# One rule per app hue: the accent, its rgb for tints, and a lighter hover.
+def _rgb(h): return ",".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+CSS += "".join(f"  body.hue-{k}{{--ac:{v};--ac-rgb:{_rgb(v)};--ac-hi:color-mix(in srgb,{v} 78%,#fff);}}\n"
+               for k, v in C.HUES.items())
+
+
 def nav(active="software"):
     def cls(k): return ' class="active"' if k == active else ""
     return f"""<header class="bar">
@@ -194,7 +199,7 @@ def nav(active="software"):
       <a href="/#book">Book</a>
       <a href="/#contact">Contact</a>
       <a href="{C.DISCORD_URL}" class="nav-icon" aria-label="Join the Discord" target="_blank" rel="noopener">{C.DISCORD_SVG}</a>
-      <a href="{C.STORE_URL}" class="store-btn">Store&nbsp;&#8599;</a>
+      <a href="/pricing/" class="store-btn">Store</a>
     </nav>
   </div>
 </header>"""
@@ -202,7 +207,7 @@ def nav(active="software"):
 FOOTER = f"""<footer class="site">
   <div class="foot-inner">
     <div class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
-    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="{C.DISCORD_URL}" target="_blank" rel="noopener">Discord</a><a href="{C.STORE_URL}">Store &#8599;</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
+    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="{C.DISCORD_URL}" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
   <div class="foot-legal">{C.NONAFFIL}</div>
@@ -635,7 +640,7 @@ def build_page(slug, p):
 {seo}
 <style>{CSS}</style>
 </head>
-<body class="product{' accent-red' if p.get('accent') == 'red' else ''}">
+<body class="product{(' hue-' + p['hue']) if p.get('hue') else ''}">
 {nav("software")}
 
 <section class="p-hero">

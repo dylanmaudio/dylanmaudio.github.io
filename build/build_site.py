@@ -119,7 +119,7 @@ __SEO__
   .flagship .fl-cta { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 10px; }
   @media (max-width: 720px) { .flagship .fl-cta { align-items: flex-start; } }
   .flagship .card-link { color: var(--fl); }
-  .flagship.fl-red { --fl: var(--red); --fl-rgb: 232,92,92; }   /* Show Recorder: red where Console Control is blue */
+  .flagship.fl-red { --fl: #ea3c43; --fl-rgb: 234,60,67; }   /* Show Recorder's app red (common.HUES sr), where Console Control is blue */
   .flagship + .flagship { margin-top: 18px; }
 
   .sub-head { margin-top: 48px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
@@ -284,7 +284,7 @@ __SEO__
       <a href="#book">Book</a>
       <a href="#contact">Contact</a>
       <a href="__DISCORD_URL__" class="nav-icon" aria-label="Join the Discord" target="_blank" rel="noopener">__DISCORD_SVG__</a>
-      <a href="https://store.dylanmaudio.com" class="store-btn">Store&nbsp;&#8599;</a>
+      <a href="/pricing/" class="store-btn">Store</a>
     </nav>
   </div>
 </header>
@@ -359,7 +359,7 @@ __SEO__
         </div>
         <p>Someone talks on the shout bus and your dLive&rsquo;s own surface lights flash, so you know to put the headphones on. A talkback, shout or call light with nothing to rig; one SoftKey to cancel.</p>
         <div class="specs"><span class="spec">signal &rarr; trigger</span><span class="spec">tally</span><span class="spec">menu bar</span></div>
-        <div class="card-foot"><span class="price sale-only" data-sale-until="2026-11-30" data-sale-from="2026-11-27" hidden><s>$19</s> <b style="color:var(--green)">$9.50</b></span><span class="price sale-reg">$19</span><a href="products/talk-light-trigger/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+        <div class="card-foot"><span class="price">$19</span><a href="products/talk-light-trigger/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
 
       <article class="card">
@@ -369,7 +369,7 @@ __SEO__
         </div>
         <p>A pilot tone drops — a playback machine, a Waves server, a plugin host — and your dLive switches to the backup you already built: main/backup playback or the "inserts out" scene, with no switching hardware.</p>
         <div class="specs"><span class="spec">tone detect</span><span class="spec">auto-failover</span><span class="spec">Waves failover</span></div>
-        <div class="card-foot"><span class="price sale-only" data-sale-until="2026-11-30" data-sale-from="2026-11-27" hidden><s>$59</s> <b style="color:var(--green)">$29.50</b></span><span class="price sale-reg">$59</span><a href="products/pilot-tone-trigger/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+        <div class="card-foot"><span class="price">$59</span><a href="products/pilot-tone-trigger/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
 
       <article class="card">
@@ -379,7 +379,7 @@ __SEO__
         </div>
         <p>Read incoming LTC or MTC and see how healthy it is; send it on clean as LTC, MTC or both, at any frame rate; or be the timecode master and render LTC to a WAV. A far steadier endpoint than piping LTC straight into a DAW. Works with any console.</p>
         <div class="specs"><span class="spec">LTC in</span><span class="spec">MTC out</span><span class="spec">LTC&rarr;WAV</span></div>
-        <div class="card-foot"><span class="price sale-only" data-sale-until="2026-11-30" data-sale-from="2026-11-27" hidden><s>$69</s> <b style="color:var(--green)">$34.50</b></span><span class="price sale-reg">$69</span><a href="products/time-code-tool/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+        <div class="card-foot"><span class="price">$69</span><a href="products/time-code-tool/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
     </div>
 
@@ -403,7 +403,7 @@ __SEO__
       <span class="card-link">Learn more <span class="arw">&rarr;</span></span>
     </a>
 
-    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Show Recorder: Mac first, Windows to follow &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
+    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Show Recorder: Mac first, Windows to follow &middot; prices in USD, tax added at checkout where it applies &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
   </div>
 </section>
 
@@ -502,7 +502,7 @@ __SEO__
 <footer class="site">
   <div class="foot-inner">
     <div class="wordmark"><img class="logo-mark" src="assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
-    <div class="fl"><a href="#software">Software</a><a href="about.html">About</a><a href="#book">Book</a><a href="#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="https://store.dylanmaudio.com">Store &#8599;</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
+    <div class="fl"><a href="#software">Software</a><a href="about.html">About</a><a href="#book">Book</a><a href="#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
   <div class="foot-legal">__NONAFFIL__</div>
@@ -576,7 +576,7 @@ HOME_LD = {"@context": "https://schema.org", "@graph": [
     {"@type": "Person", "@id": C.SITE_ROOT + "/#dylan", "name": "Dylan Mitrovich",
      "alternateName": "Dylan [M] Audio", "url": C.SITE_ROOT + "/",
      "jobTitle": "Front-of-House Engineer & Audio Educator",
-     "sameAs": ["https://store.dylanmaudio.com", C.DISCORD_URL]},
+     "sameAs": [C.DISCORD_URL]},
 ]}
 
 out = (HTML.replace("__TITLE__", TITLE)

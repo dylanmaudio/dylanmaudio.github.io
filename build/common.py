@@ -72,14 +72,6 @@ DISCORD_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="currentCol
 
 # --- Products (drives the per-product pages) --------------------------------
 # youtube = None until an intro video exists (then set the 11-char video id).
-# Black Friday 2026: the single paid utilities at half price, not the bundles
-# (operator, 20 Nov; dylanmaudio-marketing briefs/black-friday-2026.md). The
-# code must match the Lemon Squeezy discount. Shown 27-30 Nov in the visitor's
-# time zone by SALE_GUARD_JS, which shows the regular prices again afterwards
-# with no rebuild. Tidy-up after 30 Nov: the three sale= lines below, and the
-# three home cards' sale spans in build_site.py.
-BLACK_FRIDAY = {"label": "Black Friday", "code": "BF50", "from": "2026-11-27",
-                "until": "2026-11-30", "until_label": "30 November"}
 
 # status: "free" | "coming" | "buy". store = checkout URL or None.
 PRODUCTS = {
@@ -223,7 +215,7 @@ PRODUCTS = {
         # (briefs/show-recorder-reels.md §3) — change both together.
         # Get notified: CHECKOUT["show-recorder-notify"] once the $0 COMING SOON
         # product exists (copy/store-pages.md); until then the Discord.
-        name="Show Recorder", abbr="", tag="Coming in December", when="in December", accent="red",
+        name="Show Recorder", abbr="", tag="Coming in December", when="in December", accent="red", hue="sr",
         icon="show-recorder.png", affiliated=True, status="coming", store=None, youtube=None,
         video=False, gallery=False, manual=False, notify=CHECKOUT.get("show-recorder-notify"),
         seo_title="Show Recorder — the DAW for live sound: multitrack recording and mastering",
@@ -675,7 +667,6 @@ PRODUCTS = {
         name="Talk Light Trigger", abbr="TLT", tag="dLive", accent="blue",
         icon="talk-light-trigger.png", gallery=True, affiliated=True, status="buy", trial=True, price="$19",
         store=CHECKOUT["talk-light-trigger"], trial_store=CHECKOUT["talk-light-trigger-trial"], youtube="jP2Yyvd1uq4",
-        sale=dict(BLACK_FRIDAY, now="$9.50", was="$19"),
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC")],
         seo_title="Talk Light Trigger — talkback light for dLive, no hardware",
@@ -801,7 +792,6 @@ PRODUCTS = {
     "pilot-tone-trigger": dict(
         name="Pilot Tone Trigger", abbr="PTT", tag="dLive", accent="blue",
         icon="pilot-tone-trigger.png", gallery=True, affiliated=True, status="buy", trial=True, price="$59",
-        sale=dict(BLACK_FRIDAY, now="$29.50", was="$59"),
         store=CHECKOUT["pilot-tone-trigger"], trial_store=CHECKOUT["pilot-tone-trigger-trial"], youtube="GOfFZzGTEuA",
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC")],
@@ -949,7 +939,6 @@ PRODUCTS = {
     "time-code-tool": dict(
         name="Time Code Tool", abbr="TCT", tag="Universal", accent="blue",
         icon="time-code-tool.png", gallery=True, affiliated=False, status="buy", trial=True, price="$69",
-        sale=dict(BLACK_FRIDAY, now="$34.50", was="$69"),
         store=CHECKOUT["time-code-tool"], trial_store=CHECKOUT["time-code-tool-trial"], youtube="A6iKjxHxXA4",
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC")],
@@ -1072,6 +1061,22 @@ PRODUCTS = {
             ),
         ),
     ),
+}
+
+# Each app's own colour, from the apps repo's shared/brand.py (BRAND, the main
+# colour; on main since 17 Nov 2026). A product page takes its app's hue when
+# its PRODUCTS entry sets hue=<id>: app by app, as each app ships in its colours
+# (operator, 1 Dec 2026). The site's own blue (#4fa3f7) stays for everything
+# dylanmaudio: the wordmark, the nav, the home page. Buttons keep the site's dark
+# text on every hue: the apps' white text is under WCAG AA on teal, violet, blue
+# and red (about 4:1); the dark text is 4.7:1 or better on all six.
+HUES = {
+    "bridge": "#4db0ec",   # Console Bridge (MIDI Bridge), light blue
+    "tlt":    "#edd473",   # Talk Light Trigger, soft yellow
+    "ptt":    "#0b8ba2",   # Pilot Tone Trigger, teal
+    "tct":    "#9d5bf4",   # Time Code Tool, violet
+    "cxc":    "#2e80f2",   # Console Control, the family blue
+    "sr":     "#ea3c43",   # Show Recorder, record red
 }
 
 REQUIREMENTS = "macOS 11 or later &middot; Apple Silicon and Intel"

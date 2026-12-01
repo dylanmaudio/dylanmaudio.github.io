@@ -160,7 +160,7 @@ __SEO__
       <a href="index.html#book">Book</a>
       <a href="index.html#contact">Contact</a>
       <a href="__DISCORD_URL__" class="nav-icon" aria-label="Join the Discord" target="_blank" rel="noopener">__DISCORD_SVG__</a>
-      <a href="https://store.dylanmaudio.com" class="store-btn">Store&nbsp;&#8599;</a>
+      <a href="/pricing/" class="store-btn">Store</a>
     </nav>
   </div>
 </header>
@@ -280,7 +280,7 @@ __SEO__
 <footer class="site">
   <div class="foot-inner">
     <div class="wordmark"><img class="logo-mark" src="assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
-    <div class="fl"><a href="index.html#software">Software</a><a href="#top">About</a><a href="index.html#book">Book</a><a href="index.html#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="https://store.dylanmaudio.com">Store &#8599;</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
+    <div class="fl"><a href="index.html#software">Software</a><a href="#top">About</a><a href="index.html#book">Book</a><a href="index.html#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
   <div class="foot-legal">__NONAFFIL__</div>
@@ -297,7 +297,7 @@ ABOUT_LD = {"@context": "https://schema.org", "@type": "ProfilePage",
                            "jobTitle": "Front-of-House Engineer & Audio Educator",
                            "knowsAbout": ["Live sound", "Front-of-house mixing", "Allen & Heath dLive",
                                           "Dante", "Pro Tools", "Show control"],
-                           "sameAs": ["https://store.dylanmaudio.com", C.DISCORD_URL]}}
+                           "sameAs": [C.DISCORD_URL]}}
 
 out = (HTML.replace("__SEO__", C.seo_head("about.html", ABOUT_TITLE, ABOUT_DESC,
                                           og_type="profile", ld=ABOUT_LD))

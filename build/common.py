@@ -344,18 +344,20 @@ PRODUCTS = {
         # Coming in December at $10 (operator, 1 Dec 2026). Every claim is the
         # plugin README's (the livetrigger repo, 1.1.0); the headings are the
         # release post's (dylanmaudio-marketing store-assets/build_mitrokicks_assets.py,
-        # operator, 30 Nov). The name is written lower-case, as the plugin writes
-        # it. The moustache joke is said once, as the post does. Not a console
+        # operator, 30 Nov). The name (operator, 1 Dec): [M]itrokicks in everything
+        # people read; Mitrokicks (capital M, the file names' spelling) where search
+        # reads it, since brackets split the word: seo_title, seo_desc, seo_name. The
+        # slug, the buy URL and the bundle id stay mitrokicks. The moustache joke is said once, as the post does. Not a console
         # app: nothing here is dLive- or console-specific. No Windows claim: its
         # Windows VST3 is still a pull request.
-        name="mitrokicks", abbr="", tag="Coming in December", when="in December", accent="red", hue="mk",
+        name="[M]itrokicks", seo_name="Mitrokicks", abbr="", tag="Coming in December", when="in December", accent="red", hue="mk",
         icon="mitrokicks.png", affiliated=False, status="coming", store=None, youtube=None,
         video=False, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+",
-        seo_title="mitrokicks \u2014 a live drum trigger plugin (AU, VST3) with zero latency",
+        seo_title="Mitrokicks \u2014 a live drum trigger plugin (AU, VST3) with zero latency",
         seo_desc=("A live drum trigger for the Mac: AU, VST3 and a Standalone app. Zero added latency, "
                   "sidechain filters, velocity 1:1 in dB. $10, coming in December."),
         tagline="A live drum trigger. Zero latency, no fuss.",
-        lead=("My first plugin. A drum comes in, mitrokicks hears the hit and plays your sample &mdash; "
+        lead=("My first plugin. A drum comes in, [M]itrokicks hears the hit and plays your sample &mdash; "
               "starting on the exact input sample that crosses the threshold, mid-buffer included, so it "
               "reports 0&nbsp;samples of latency to your host. Drop a sample on it, drag the red line to where "
               "the drum sits, and it fires. One screen, one control for each job. AU, VST3 and a Standalone "
@@ -376,7 +378,7 @@ PRODUCTS = {
         longform=dict(
             what=dict(kicker="In detail", items=[
                 ("Zero latency. Actually zero.",
-                 "mitrokicks adds 0&nbsp;samples of latency and reports 0 to the host: the sample starts on the "
+                 "[M]itrokicks adds 0&nbsp;samples of latency and reports 0 to the host: the sample starts on the "
                  "exact input sample that crosses the threshold, including mid-buffer. A hit&rsquo;s peak "
                  "isn&rsquo;t known when it crosses the threshold, so the sample starts at the level seen so far "
                  "and rises to the right level over the next 2&nbsp;ms as the peak arrives &mdash; the way a "
@@ -416,7 +418,7 @@ PRODUCTS = {
                 ("Which formats, and which Macs?",
                  "AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel."),
                 ("Does it pass the mic through?",
-                 "No: the output is the sample only. Put mitrokicks on a duplicate of the drum channel, or on an "
+                 "No: the output is the sample only. Put [M]itrokicks on a duplicate of the drum channel, or on an "
                  "aux, and blend it with the mic."),
                 ("Can I try it first?",
                  "Yes. Everything works for 20 minutes each time it loads; the licence chip turns amber at "

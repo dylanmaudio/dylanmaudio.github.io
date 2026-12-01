@@ -594,7 +594,7 @@ def build_page(slug, p):
     p_title = p.get("seo_title") or f"{p['name']} — Dylan [M] Audio"
     p_desc = p.get("seo_desc") or f"{p['name']} — {p['tagline']}"      # <meta name=description>
     og_desc = p.get("seo_desc") or p["tagline"]                          # og / twitter description
-    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p["name"],
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p.get("seo_name", p["name"]),
           "operatingSystem": p.get("os", "macOS 11+"), "applicationCategory": "MultimediaApplication",
           "description": htmlmod.unescape(p["tagline"]), "url": C.abs_url(f"products/{slug}/"),
           "author": {"@type": "Person", "name": "Dylan Mitrovich", "url": C.SITE_ROOT + "/"}}

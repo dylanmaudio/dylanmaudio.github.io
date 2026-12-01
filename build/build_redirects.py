@@ -38,7 +38,7 @@ REDIRECTS = {
     # the long form that dylanmaudio-marketing briefs/show-recorder-reels.md names.
     "sr":            ("/products/show-recorder/", "Show Recorder"),
     "show-recorder": ("/products/show-recorder/", "Show Recorder"),
-    "mitrokicks":    ("/products/mitrokicks/", "mitrokicks"),
+    "mitrokicks":    ("/products/mitrokicks/", "[M]itrokicks"),
     "cc":       ("/products/console-control/", "Console Control"),
     # /cc-beta is no longer a redirect: it's the beta page itself (build_beta.py).
     # Your orders and downloads (operator, 16 Nov 2026, #587).

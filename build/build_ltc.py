@@ -138,7 +138,9 @@ def downloads():
 
 
 def tct_ctas():
-    return (f'<a href="{TCT["trial_store"]}" target="_blank" rel="noopener" class="btn btn-primary">'
+    href = C.download_page("time-code-tool") or TCT["trial_store"]
+    tgt = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    return (f'<a href="{href}"{tgt} class="btn btn-primary">'
             f'Try Time Code Tool free <span class="arw">&rarr;</span></a>'
             f'<a href="/products/time-code-tool/" class="btn btn-ghost">What it does</a>')
 

@@ -46,14 +46,34 @@ LIST_SINCE = "1 December 2026"                  # e.g. "8 December 2026"
 # unticked, so the address never reaches Kit). Get notified has no box: the
 # launch news is what was asked for.
 LIST_NEWS_BOX = False
-# Direct downloads, per slug: {"mac": url, "win": url}. Empty until the files
-# are hosted (D5); until then the email carries the way to the download and
-# the form just says "check your inbox".
+# The app files, on GitHub Releases in the public, files-only repo
+# github.com/dylanmaudio/downloads (apps repo docs/brief-distribution.md D5;
+# the operator to STRATEGY: Downloads, 1 Dec 2026: "Yes, set up GitHub
+# Releases for Time Code Tool"). Tags are <slug>-<version>; Downloads uploads
+# each release and sends the exact file URLs, which go here:
+#   "time-code-tool": {"version": "1.5.0", "mac": url, "win": url,
+#                      "earlier": [{"version": "1.4.2", "mac": url}]},   # newest first
+# A slug here gets its own download page, /download/<slug>/ (build_download.py),
+# the one address customers see: the product page's free-trial or free
+# Download button, its update page's Download button and the store's key
+# email all go to it. The sign-up form's done state links the files directly.
+# The privacy page gains its Downloads line. Empty = everything as before.
 DOWNLOADS = {}
+# The day the first app's files went up (e.g. "3 December 2026"): the privacy
+# page's "Updated" date once DOWNLOADS has an entry.
+DOWNLOADS_SINCE = ""
+DOWNLOADS_REPO = "https://github.com/dylanmaudio/downloads"
+
+
+def download_page(slug):
+    """/download/<slug>/ once that app's files are hosted, else None."""
+    return f"/download/{slug}/" if slug in DOWNLOADS else None
+
 # Which buttons the form takes over. Get notified first (operator, 1 Dec:
-# "Lets go option 2", for Show Recorder): it needs no file. Add "free" and
-# "trial" once DOWNLOADS has the hosted files, so those emails carry the
-# download; until then those buttons keep their Lemon Squeezy links.
+# "Lets go option 2", for Show Recorder): it needs no file. "free" and
+# "trial" take over an app's button only once DOWNLOADS has its files (so the
+# email carries the download); an app without them keeps its old link, or its
+# download page with neither kind here.
 LIST_KINDS = {"notify"}
 # The products /subscribe accepts (its contract, 1 Dec 2026). A page whose
 # slug isn't here keeps its old links even with the form on.

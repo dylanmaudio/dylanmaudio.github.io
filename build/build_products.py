@@ -384,7 +384,21 @@ def signup_kind(slug, p):
     kind = ("free" if p["status"] == "free" else
             "trial" if p["status"] == "buy" and p.get("trial") else
             "notify" if p["status"] == "coming" else None)
+    if kind in ("free", "trial") and slug not in C.DOWNLOADS:
+        return None   # no hosted files yet: its old link stays
     return kind if kind in C.LIST_KINDS else None
+
+
+def dl_href(slug, p):
+    """Where a free or free-trial Download button goes without the form: the
+    app's own download page once its files are hosted (C.DOWNLOADS), else the
+    Lemon Squeezy checkout as before."""
+    return C.download_page(slug) or p.get("trial_store") or p["store"]
+
+
+def tgt(href):
+    """New tab for the store, same tab for our own pages."""
+    return ' target="_blank" rel="noopener"' if href.startswith("http") else ""
 
 
 SIGNUP_BTN = {"free": "Download &mdash; Free", "trial": "Download the free trial", "notify": "Get notified &mdash; free"}
@@ -520,14 +534,16 @@ def hero_cta(p, slug=None):
     if p["status"] == "module":
         return module_ctas(p)
     if p["status"] == "free":
-        return (f'<a href="{p["store"]}" target="_blank" rel="noopener" class="btn btn-primary">Download &mdash; Free <span class="arw">&rarr;</span></a>'
+        href = dl_href(slug, p)
+        return (f'<a href="{href}"{tgt(href)} class="btn btn-primary">Download &mdash; Free <span class="arw">&rarr;</span></a>'
                 f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get help</a>')
     if p["status"] == "buy":
         # The store page carries the trial and the licence together; the trial
         # download is the conversion a search visitor is most likely to make.
         if p.get("trial"):
             price = f' &mdash; {btn_price(p)}' if p.get("price") else ""
-            return (f'<a href="{p.get("trial_store") or p["store"]}" target="_blank" rel="noopener" class="btn btn-primary">Download the free trial <span class="arw">&rarr;</span></a>'
+            href = dl_href(slug, p)
+            return (f'<a href="{href}"{tgt(href)} class="btn btn-primary">Download the free trial <span class="arw">&rarr;</span></a>'
                     f'<a href="{p["store"]}"{sale_code_attr(p)} target="_blank" rel="noopener" class="btn btn-ghost">Buy a licence{price}</a>'
                     f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get help</a>')
         return (f'<a href="{p["store"]}" target="_blank" rel="noopener" class="btn btn-primary">View in store <span class="arw">&rarr;</span></a>'
@@ -568,7 +584,8 @@ def band(p, slug=None):
         cta = module_ctas(p, "Join the Discord")
     elif p["status"] == "free":
         h, sub = f"{p['name']} is free.", "Download it, and drop into the Discord if you hit a snag or have a request."
-        cta = (f'<a href="{p["store"]}" target="_blank" rel="noopener" class="btn btn-primary">Download &mdash; Free <span class="arw">&rarr;</span></a>'
+        href = dl_href(slug, p)
+        cta = (f'<a href="{href}"{tgt(href)} class="btn btn-primary">Download &mdash; Free <span class="arw">&rarr;</span></a>'
                f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Join the Discord</a>')
     elif p["status"] == "buy":
         price = p.get("price", "")
@@ -584,7 +601,8 @@ def band(p, slug=None):
         else:
             sub = reg_sub
         if p.get("trial_store"):
-            cta = (f'<a href="{p["trial_store"]}" target="_blank" rel="noopener" class="btn btn-primary">Download the free trial <span class="arw">&rarr;</span></a>'
+            href = dl_href(slug, p)
+            cta = (f'<a href="{href}"{tgt(href)} class="btn btn-primary">Download the free trial <span class="arw">&rarr;</span></a>'
                    f'<a href="{p["store"]}"{sale_code_attr(p)} target="_blank" rel="noopener" class="btn btn-ghost">Buy a licence{(" &mdash; " + btn_price(p)) if price else ""}</a>'
                    f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} Get help</a>')
         else:

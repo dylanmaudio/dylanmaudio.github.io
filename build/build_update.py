@@ -139,20 +139,18 @@ __SEO__
     </div>
     <p class="lede">__LEDE__</p>
     <div class="cta-row">
-      <a href="__ORDERS__" class="btn btn-primary">Download from your order <span class="arw">&rarr;</span></a>
+      <a href="__ORDERS__" class="btn btn-primary">__CTA__ <span class="arw">&rarr;</span></a>
       <a href="#whats-new" class="btn btn-ghost" id="up-wn-btn" hidden>What&rsquo;s new</a>
     </div>
     <div class="how">
       <ol>
-        <li>Sign in with <b>the email you ordered with</b>. The store emails you a sign-in link, so there&rsquo;s no password.</li>
-        <li>Open your __NAME__ order. It always has the newest version: the <b>.dmg</b> for a Mac, the <b>Setup.exe</b> for Windows.__KEY_LINE__</li>
+__STEPS__
         <li>Quit __NAME__, then install the new one over it. Your settings stay as they are.</li>
       </ol>
     </div>
 __WHATS_NEW__
     <div class="small">
-      <p>Can&rsquo;t find your order, or ordered with another email? Write to <a href="mailto:__SUPPORT__?subject=__SUBJECT__">__SUPPORT__</a> and I&rsquo;ll find it.</p>
-      <p>Don&rsquo;t have __NAME__ yet? Get it from <a href="/products/__SLUG__/">its page</a>.</p>
+__HELP__      <p>Don&rsquo;t have __NAME__ yet? Get it from <a href="/products/__SLUG__/">its page</a>.</p>
     </div>
   </div>
 </main>
@@ -206,11 +204,32 @@ def whats_new(slug, p):
             f'    </section>')
 
 
+# The order route (Lemon Squeezy's My Orders), until the app's files are hosted.
+ORDER_STEPS = (
+    "        <li>Sign in with <b>the email you ordered with</b>. The store emails you a sign-in link, "
+    "so there&rsquo;s no password.</li>\n"
+    "        <li>Open your __NAME__ order. It always has the newest version: the <b>.dmg</b> for a Mac, "
+    "the <b>Setup.exe</b> for Windows.__KEY_LINE__</li>")
+ORDER_HELP = ('      <p>Can&rsquo;t find your order, or ordered with another email? Write to '
+              '<a href="mailto:__SUPPORT__?subject=__SUBJECT__">__SUPPORT__</a> and I&rsquo;ll find it.</p>\n')
+# Once the files are hosted (C.DOWNLOADS): straight to the app's download page.
+DL_STEPS = ("        <li>Download the new version: the <b>.dmg</b> for a Mac, "
+            "the <b>Setup.exe</b> for Windows.</li>")
+DL_HELP = ('      <p>Lost your licence key? Write to '
+           '<a href="mailto:__SUPPORT__?subject=__SUBJECT__">__SUPPORT__</a> and I&rsquo;ll find it.</p>\n')
+
+
 def page(slug):
     p = C.PRODUCTS[slug]
     name = p["name"]
     free = p.get("status") == "free"
-    if free:
+    hosted = C.download_page(slug)
+    if hosted:
+        lede = (f"{name} is free, so just download the new version." if free else
+                "The new version is a free download, whether you bought a licence or are on the free trial. "
+                "<b>There&rsquo;s no need to order again.</b>")
+        key_line = ""
+    elif free:
         lede = (f"The new version is in the order you already have. <b>{name} is free, "
                 f"so there&rsquo;s no need to order it again.</b>")
         key_line = ""
@@ -228,7 +247,10 @@ def page(slug):
                .replace("__ICON__", p["icon"])
                .replace("__H1__", h1)
                .replace("__LEDE__", lede)
-               .replace("__ORDERS__", ORDERS)
+               .replace("__ORDERS__", hosted or ORDERS)
+               .replace("__CTA__", "Download" if hosted else "Download from your order")
+               .replace("__STEPS__", DL_STEPS if hosted else ORDER_STEPS)
+               .replace("__HELP__", ("" if free else DL_HELP) if hosted else ORDER_HELP)
                .replace("__KEY_LINE__", key_line)
                .replace("__WHATS_NEW__", whats_new(slug, p))
                .replace("__SUPPORT__", SUPPORT)

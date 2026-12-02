@@ -22,6 +22,10 @@ SIGNUPS_LS = """      <li><strong>Free trials, free apps and Get notified</stron
 SIGNUPS_LIST = """      <li><strong>__LIST_WHAT__</strong> ask__LIST_S__ for your email address. It goes to my licence service (licence.dylanmaudio.com), which keeps your address, the app, the kind of sign-up, the page you were on and the exact wording you agreed to, with the time &mdash; that&rsquo;s my record of your consent, kept even if you later unsubscribe. Resend (resend.com) sends the email__LIST_MAIL__.</li>
       <li><strong>The news list</strong> is kept in Kit (kit.com), tagged with the app you asked about.__KIT_IF__ It&rsquo;s update and launch news, never sold or shared, and every email has an unsubscribe link. Sign-ups made through the old Lemon Squeezy store are moving to the same list. Paddle&rsquo;s checkout asks too: tick its box and you join with the app you bought.</li>"""
 
+# The app files (C.DOWNLOADS): STRATEGY: Downloads' wording, 2 Dec 2026.
+DOWNLOADS_LI = """      <li><strong>Downloads:</strong> the app files are served from GitHub (github.com/dylanmaudio/downloads), which sees your IP address when you download, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s own privacy statement</a>.</li>
+"""
+
 BODY = r"""
 <main>
   <article class="pv">
@@ -35,7 +39,7 @@ BODY = r"""
       <li><strong>No cookies, no ad or tracking tags,</strong> and nothing stored in your browser to follow you around.</li>
       <li><strong>Visitor counts</strong> come from Cloudflare Web Analytics, which is cookieless and doesn&rsquo;t identify you.</li>
       <li><strong>Hosting:</strong> the site is served by GitHub Pages; GitHub keeps standard server logs, including IP addresses, for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>).</li>
-      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, so the order records which post or ad worked. Nothing is saved on your device.</li>
+__DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, so the order records which post or ad worked. Nothing is saved on your device.</li>
       <li><strong>Videos</strong> are embedded in YouTube&rsquo;s privacy-enhanced mode (youtube-nocookie.com), which doesn&rsquo;t set cookies until you press play.</li>
       <li><strong>The contact form</strong> sends your name, email and message to me through Web3Forms. I use them to reply, and for nothing else.</li>
     </ul>
@@ -87,19 +91,45 @@ CSS = r"""
 
 
 
+def form_kinds():
+    """Which sign-ups the form really takes, from the product pages' own rule
+    (build_products.signup_kind), and whether any free app or trial is still
+    on Lemon Squeezy's checkout."""
+    import build_products as P
+    kinds, left, moved = set(), False, False
+    for slug, p in C.PRODUCTS.items():
+        if slug not in C.LIST_PRODUCTS:
+            continue
+        k = P.signup_kind(slug, p)
+        if k:
+            kinds.add(k)
+        elif p["status"] == "free" or (p["status"] == "buy" and p.get("trial")):
+            if slug in C.DOWNLOADS:
+                moved = True   # its own download page, no sign-up
+            else:
+                left = True
+    return kinds, left, moved
+
+
 def signup_text():
-    """The sign-up bullets with the form on: only the kinds it has taken over
-    (C.LIST_KINDS); free apps and trials keep the Lemon Squeezy line until then."""
-    dl = {"free", "trial"} <= C.LIST_KINDS
+    """The sign-up bullets with the form on: only the kinds it has taken over;
+    free apps and trials not yet on it keep the Lemon Squeezy line."""
+    kinds, left, moved = form_kinds()
+    kinds.add("notify")
+    what = [w for k, w in (("free", "Free downloads"), ("trial", "free trials"), ("notify", "Get notified"))
+            if k in kinds]
+    what[0] = what[0][0].upper() + what[0][1:]
+    dl = bool(kinds & {"free", "trial"})
     txt = (SIGNUPS_LIST
-           .replace("__LIST_WHAT__", "Free downloads, free trials and Get notified" if dl else "Get notified")
-           .replace("__LIST_S__", "" if dl else "s")
+           .replace("__LIST_WHAT__", (", ".join(what[:-1]) + " and " + what[-1]) if len(what) > 1 else what[0])
+           .replace("__LIST_S__", "" if len(what) > 1 else "s")
            .replace("__LIST_MAIL__", " with your download link or confirmation" if dl else " confirming it")
            .replace("__KIT_IF__", " A free download or trial joins it only if you tick the box for news."
                     if C.LIST_NEWS_BOX and dl else ""))
-    if not dl:
+    if left:
+        lead = "Other free trials and free apps" if dl or moved else "Free trials and free apps"
         txt = SIGNUPS_LS.replace("Free trials, free apps and Get notified</strong> go",
-                                 "Free trials and free apps</strong> go") + "\n" + txt
+                                 f"{lead}</strong> go") + "\n" + txt
     return txt
 
 def build():
@@ -116,7 +146,11 @@ def build():
     assert "<title>Privacy" in head and "noindex" not in head
     on = bool(C.LIST_ENDPOINT)
     signups = signup_text() if on else SIGNUPS_LS
-    body = BODY.strip("\n").replace("__UPDATED__", (C.LIST_SINCE or UPDATED) if on else UPDATED)
+    updated = (C.LIST_SINCE or UPDATED) if on else UPDATED
+    if C.DOWNLOADS and C.DOWNLOADS_SINCE:
+        updated = C.DOWNLOADS_SINCE
+    body = (BODY.strip("\n").replace("__UPDATED__", updated)
+                .replace("__DOWNLOADS__", DOWNLOADS_LI if C.DOWNLOADS else ""))
     out = (head + body.replace("__SIGNUPS__", signups) + "\n" + tail)
     out = (out.replace("__DISCORD_URL__", C.DISCORD_URL)
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)

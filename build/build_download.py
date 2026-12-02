@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Generate the download pages -> download/<slug>/index.html.
+
+One page per app whose files are hosted (C.DOWNLOADS), on GitHub Releases in
+the public, files-only repo github.com/dylanmaudio/downloads (apps repo
+docs/brief-distribution.md D5; STRATEGY: Downloads' request of 2 Dec 2026).
+It is the one address customers are given for the files: the product page's
+free or free-trial Download button, the update page's Download button and
+the store's key email all go here, so a customer never sees a bare
+github.com link from us, and a new release only changes C.DOWNLOADS.
+
+- **The current version:** a Mac and a Windows button, the visitor's own
+  system first (a small script swaps them on Windows; without it, Mac first).
+- **Earlier versions:** one line, newest first, from DOWNLOADS' "earlier".
+- **Unlisted:** noindex and kept out of sitemap.xml, as the update pages are;
+  the product page is the one to find. No analytics beacon: it's a step in a
+  download, not a page to measure.
+
+The toolbar, footer and styles are the update page's (build_update.HTML).
+Empty C.DOWNLOADS = no pages, and nothing else on the site changes.
+"""
+import html as htmlmod
+
+import common as C
+import build_products as P
+import build_update as U
+
+CSS = """
+  .dl-row { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
+  .dl-row .btn small { font-weight:400; opacity:.75; font-size:13px; }
+  .dl-meta { margin:14px 0 0; font-size:0.92rem; color:var(--dim); }
+  .dl-also { margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; }
+  .earlier { margin-top:34px; font-size:0.92rem; color:var(--dim); }
+  .earlier a { color:var(--blue); }
+"""
+
+# Windows visitors get the Windows button first and primary.
+JS = (
+    "(function(){if(!/Windows/i.test(navigator.userAgent))return;"
+    "var r=document.getElementById('dl-row'),w=r&&r.querySelector('[data-os=win]'),"
+    "m=r&&r.querySelector('[data-os=mac]');if(!w||!m)return;"
+    "r.insertBefore(w,m);w.className='btn btn-primary';m.className='btn btn-ghost';})();"
+)
+
+OS_LABEL = (("mac", "Mac", ".dmg"), ("win", "Windows", "Setup.exe"))
+
+
+def main_html(slug, p, d):
+    name = htmlmod.escape(p["name"])
+    free = p.get("status") == "free"
+    btns = []
+    for k, lbl, ext in OS_LABEL:
+        if d.get(k):
+            cls = "btn btn-primary" if not btns else "btn btn-ghost"
+            btns.append(f'<a href="{d[k]}" class="{cls}" data-os="{k}">Download for {lbl} '
+                        f'<small>{ext}</small></a>')
+    if not btns:
+        raise SystemExit(f"download page for {slug}: C.DOWNLOADS has no mac or win file")
+    if free:
+        lede = f"{name} is free. No sign-up and no key: download it and go."
+    else:
+        lede = ("It&rsquo;s the same download for the free trial and the full app. Without a key it runs in full "
+                "for 20 minutes each launch; your licence key unlocks it for good.")
+    also = ""
+    if p.get("status") == "buy":
+        price = f" &mdash; {P.btn_price(p)}" if p.get("price") else ""
+        also = (f'    <div class="dl-also"><a href="{p["store"]}"{P.tgt(p["store"])} class="btn btn-ghost">'
+                f'Buy a licence{price}</a>'
+                f'<a href="/products/{slug}/" class="btn btn-ghost">What it does</a></div>\n')
+    earlier = ""
+    if d.get("earlier"):
+        items = []
+        for e in d["earlier"]:
+            links = " &middot; ".join(f'<a href="{e[k]}">{lbl}</a>' for k, lbl, _ in OS_LABEL if e.get(k))
+            items.append(f"{htmlmod.escape(e['version'])} ({links})")
+        earlier = f'    <p class="earlier">Earlier versions: {"; ".join(items)}.</p>\n'
+    help_line = ("" if free else
+                 f'<p>Lost your licence key? Write to <a href="mailto:{U.SUPPORT}?subject={p["name"]}%20key">'
+                 f'{U.SUPPORT}</a> and I&rsquo;ll find it.</p>')
+    return (f'<main>\n  <div class="up">\n'
+            f'    <div class="kicker"><span class="tick">//</span>&nbsp; Download</div>\n'
+            f'    <div class="app-id">\n      <img src="/assets/{p["icon"]}" alt="" width="56" height="56" />\n'
+            f'      <h1>{name} {htmlmod.escape(d["version"])}</h1>\n    </div>\n'
+            f'    <p class="lede">{lede}</p>\n'
+            f'    <div class="dl-row" id="dl-row">{"".join(btns)}</div>\n'
+            f'    <p class="dl-meta">{p.get("os", "")}</p>\n'
+            f'{also}{earlier}'
+            f'    <div class="small">{help_line}'
+            f'<p>Already have it? Install the new one over it: your settings stay as they are.</p></div>\n'
+            f'  </div>\n</main>')
+
+
+def page(slug):
+    p = C.PRODUCTS[slug]
+    d = C.DOWNLOADS[slug]
+    title = f"Download {p['name']} — Dylan [M] Audio"
+    desc = f"Download {p['name']} {d['version']} for Mac and Windows."
+    seo = C.seo_head(f"download/{slug}/", title, desc, image=f"assets/{p['icon']}", noindex=True)
+    head, rest = U.HTML.split("<main>", 1)
+    tail = rest.split("</main>", 1)[1]
+    head = (head.replace("__TITLE__", title).replace("__DESC__", desc).replace("__SEO__", seo)
+                .replace("</style>", CSS + "</style>"))
+    tail = tail.replace("__NONAFFIL__", C.NONAFFIL).replace("__JS__", JS)
+    return head + main_html(slug, p, d) + tail
+
+
+def build():
+    for slug in C.DOWNLOADS:
+        if slug not in C.PRODUCTS:
+            raise SystemExit(f"download page for {slug}: not in common.PRODUCTS")
+        C.write(f"download/{slug}/index.html", page(slug))
+
+
+if __name__ == "__main__":
+    build()

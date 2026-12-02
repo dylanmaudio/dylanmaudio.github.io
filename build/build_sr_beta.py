@@ -73,10 +73,10 @@ NEW = [  # 0.3.2 against 0.2.17 (what testers held): the CHANGELOGs of 0.2.18 to
      "the limiter, Tape, Clipper and the Chain. Drag an EQ band&rsquo;s point on its curve, with an analyser behind "
      "it. A channel&rsquo;s compressor can listen to the L/R Mix (<b>Key: L/R Mix</b>). Auto release is now the last "
      "Release choice: choosing a time turns it off. (0.3.2)"),
-    ("Fades, and one clip at a time.",
-     "Drag the square at a clip&rsquo;s top corner to fade it in or out; a fade-in over another clip crossfades. "
+    ("One clip at a time.",
      "Where takes overlap, only the top clip plays now. Double-click a clip to select its span; "
-     "<b>Loop Clip</b> is on its right-click menu. (0.3.0)"),
+     "<b>Loop Clip</b> is on its right-click menu. (0.3.0) Fades on clips can&rsquo;t be made in this beta: "
+     "they come in the next one."),
     ("Console Control&rsquo;s songs on your takes.",
      "With Console Control 0.4.1 or later open on the same Mac, a take on timecode gets the regions and markers of "
      "its open show, each at its frame. Choose which in <b>Settings &rarr; Markers</b>. (0.3.1)"),

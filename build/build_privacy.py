@@ -39,7 +39,7 @@ BODY = r"""
       <li><strong>No cookies, no ad or tracking tags,</strong> and nothing stored in your browser to follow you around.</li>
       <li><strong>Visitor counts</strong> come from Cloudflare Web Analytics, which is cookieless and doesn&rsquo;t identify you.</li>
       <li><strong>Hosting:</strong> the site is served by GitHub Pages; GitHub keeps standard server logs, including IP addresses, for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>).</li>
-__DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, so the order records which post or ad worked. Nothing is saved on your device.</li>
+__DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, or with the sign-up you send, so the order or sign-up records which post or ad worked. Nothing is saved on your device.</li>
       <li><strong>Videos</strong> are embedded in YouTube&rsquo;s privacy-enhanced mode (youtube-nocookie.com), which doesn&rsquo;t set cookies until you press play.</li>
       <li><strong>The contact form</strong> sends your name, email and message to me through Web3Forms. I use them to reply, and for nothing else.</li>
     </ul>

@@ -346,7 +346,11 @@ document.querySelectorAll('[data-gallery]').forEach(function(g){
       var email=f.email.value.trim(), go=f.querySelector('[type=submit]');
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ st.textContent='That email address doesn’t look right.'; f.email.focus(); return; }
       var consent=[].map.call(d.querySelectorAll('[data-consent]'),function(n){ return n.textContent.replace(/\s+/g,' ').trim(); }).join(' ');
-      var body={email:email,product:d.dataset.product,kind:d.dataset.kind,page:location.pathname.slice(0,200),consent:consent,hp:f.hp.value};
+      // The page's campaign tags ride on page, so a sign-up records which ad or post sent it (privacy page, "Where you came from").
+      var q=new URLSearchParams(location.search),t=new URLSearchParams();
+      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){ var v=q.get(k); if(v) t.set(k,v.slice(0,100)); });
+      var tags=t.toString(), page=(location.pathname+(tags?'?'+tags:'')).slice(0,200);
+      var body={email:email,product:d.dataset.product,kind:d.dataset.kind,page:page,consent:consent,hp:f.hp.value};
       if(f.news) body.news=f.news.checked;
       go.disabled=true; st.textContent='Sending…';
       fetch('https://licence.dylanmaudio.com/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})

@@ -58,10 +58,19 @@ LIST_NEWS_BOX = False
 # Download button, its update page's Download button and the store's key
 # email all go to it. The sign-up form's done state links the files directly.
 # The privacy page gains its Downloads line. Empty = everything as before.
-DOWNLOADS = {}
+DOWNLOADS = {
+    # Time Code Tool 1.5.0, Mac and Windows (operator, 4 Dec 2026: "upload the new
+    # version v1.5"). 1.4.2's release has the Mac file only.
+    "time-code-tool": {
+        "version": "1.5.0",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/time-code-tool-1.5.0/Time-Code-Tool-1.5.0-Mac.dmg",
+        "win": "https://github.com/dylanmaudio/downloads/releases/download/time-code-tool-1.5.0/Time-Code-Tool-1.5.0-Windows.exe",
+        "earlier": [{"version": "1.4.2", "mac": "https://github.com/dylanmaudio/downloads/releases/download/time-code-tool-1.4.2/Time-Code-Tool-1.4.2-Mac.dmg"}],
+    },
+}
 # The day the first app's files went up (e.g. "3 December 2026"): the privacy
 # page's "Updated" date once DOWNLOADS has an entry.
-DOWNLOADS_SINCE = ""
+DOWNLOADS_SINCE = "4 December 2026"
 DOWNLOADS_REPO = "https://github.com/dylanmaudio/downloads"
 
 
@@ -1091,7 +1100,7 @@ PRODUCTS = {
         ),
     ),
     "time-code-tool": dict(
-        name="Time Code Tool", abbr="TCT", tag="Universal", accent="blue",
+        name="Time Code Tool", abbr="TCT", tag="Universal", accent="blue", hue="tct",   # violet from 1.5.0 (4 Dec)
         icon="time-code-tool.png", gallery=True, affiliated=False, status="buy", trial=True, price="$69",
         store=CHECKOUT["time-code-tool"], trial_store=CHECKOUT["time-code-tool-trial"], youtube="A6iKjxHxXA4",
         os="macOS 11+, Windows 10 and 11",

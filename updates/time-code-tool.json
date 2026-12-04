@@ -2,7 +2,7 @@
   "version": "1.5.0",
   "url": "https://dylanmaudio.com/update/time-code-tool/",
   "released": "2026-12-04",
-  "notes": "The next minor release features bug fixes and stability improvements, as well as a refreshed UI.",
+  "notes": "This release brings bug fixes and stability improvements, as well as a refreshed UI.",
   "app": "Time Code Tool",
   "slug": "time-code-tool"
 }

@@ -14,6 +14,7 @@ Note: the public launch was v1.1.5. Everything before it was internal —
 those entries are kept below as the history of what launched.
 
 v1.5.0
+- The next minor release features bug fixes and stability improvements, as well as a refreshed UI.
 - Changed: Send feedback is refused while Time Code Tool is reading or
   generating timecode, as Check for updates is. Its box says it's sent
   through Web3Forms.

@@ -2,7 +2,7 @@
   "version": "1.5.0",
   "url": "https://dylanmaudio.com/update/time-code-tool/",
   "released": "2026-12-04",
-  "notes": "Changed: Send feedback is refused while Time Code Tool is reading or generating timecode, as Check for updates is. Its box says it's sent through Web3Forms.",
+  "notes": "The next minor release features bug fixes and stability improvements, as well as a refreshed UI.",
   "app": "Time Code Tool",
   "slug": "time-code-tool"
 }

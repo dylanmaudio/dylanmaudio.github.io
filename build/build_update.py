@@ -188,6 +188,17 @@ JS = (
 )
 
 
+def hue_css(p):
+    """The app's own colour (common.HUES) for the page's accents, as its product
+    page has; the toolbar and footer keep the site's blue."""
+    h = C.HUES.get(p.get("hue") or "")
+    if not h:
+        return ""
+    return (f"  .up {{ --blue:{h}; }}\n"
+            f"  .up .btn-primary:hover {{ background:color-mix(in srgb,{h} 78%,#fff); }}\n"
+            f"  main::after {{ background:radial-gradient(90% 60% at 15% 0%, rgba({P._rgb(h)},0.10), transparent 55%); }}\n")
+
+
 def whats_new(slug, p):
     """The changelog's top entry, hidden until the manifest names its version."""
     top = P.changelog_top(slug)
@@ -241,7 +252,8 @@ def page(slug):
     desc = f"Get the newest {name} from the order you already have."
     seo = C.seo_head(f"update/{slug}/", title, desc, image=f"assets/{p['icon']}", noindex=True)
     h1 = f"Get the newest {htmlmod.escape(name)}"
-    out = (HTML.replace("__TITLE__", title)
+    out = (HTML.replace("</style>", hue_css(p) + "</style>", 1)
+               .replace("__TITLE__", title)
                .replace("__DESC__", desc)
                .replace("__SEO__", seo)
                .replace("__ICON__", p["icon"])

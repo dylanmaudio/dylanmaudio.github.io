@@ -1102,7 +1102,7 @@ PRODUCTS = {
     "time-code-tool": dict(
         name="Time Code Tool", abbr="TCT", tag="Universal", accent="blue", hue="tct",   # violet from 1.5.0 (4 Dec)
         icon="time-code-tool.png", gallery=True, affiliated=False, status="buy", trial=True, price="$69",
-        store=CHECKOUT["time-code-tool"], trial_store=CHECKOUT["time-code-tool-trial"], youtube="A6iKjxHxXA4",
+        store=CHECKOUT["time-code-tool"], trial_store=CHECKOUT["time-code-tool-trial"], youtube="jzz60YskJdg",
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC")],
         # Search-facing title/description (the page <title> and meta description).

@@ -498,6 +498,8 @@ SIGNUP_JS = r"""(function(){
     document.querySelectorAll('[data-signup]').forEach(function(b){
       b.addEventListener('click',function(){ d.showModal(); if(!f.hidden) f.email.focus(); });
     });
+    // #signup opens it on arrival: other pages' trial links (the LTC page) come here, not to the files.
+    if(location.hash==='#signup'&&document.querySelector('[data-signup]')){ d.showModal(); if(!f.hidden) f.email.focus(); }
     d.querySelector('.su-x').addEventListener('click',function(){ d.close(); });
     d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
     f.addEventListener('submit',function(e){

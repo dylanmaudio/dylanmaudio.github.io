@@ -138,7 +138,10 @@ def downloads():
 
 
 def tct_ctas():
-    href = C.download_page("time-code-tool") or TCT["trial_store"]
+    # With the sign-up form on for the trial, the product page's form (#signup
+    # opens it on arrival): email first, then the download (operator, 3 Dec).
+    href = ("/products/time-code-tool/#signup" if P.signup_kind("time-code-tool", TCT) else
+            C.download_page("time-code-tool") or TCT["trial_store"])
     tgt = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
     return (f'<a href="{href}"{tgt} class="btn btn-primary">'
             f'Try Time Code Tool free <span class="arw">&rarr;</span></a>'

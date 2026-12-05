@@ -83,7 +83,7 @@ def download_page(slug):
 # "trial" take over an app's button only once DOWNLOADS has its files (so the
 # email carries the download); an app without them keeps its old link, or its
 # download page with neither kind here.
-LIST_KINDS = {"notify"}
+LIST_KINDS = {"notify", "trial"}   # trial from TCT 1.5.0 (operator, 3 Dec: "email form first - prior to download")
 # The products /subscribe accepts (its contract, 1 Dec 2026). A page whose
 # slug isn't here keeps its old links even with the form on.
 LIST_PRODUCTS = {"midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool",

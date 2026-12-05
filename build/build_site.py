@@ -142,6 +142,8 @@ __SEO__
   .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
     padding: 3px 8px; border-radius: 999px; margin-top: 6px; display: inline-block;
     border: 1px solid color-mix(in srgb, var(--blue) 32%, var(--border)); color: var(--blue); background: rgba(79,163,247,0.08); }
+  /* A release note beside an app's tag, in its hue (TCT 1.5.0's violet, operator 5 Dec). */
+  .tag.nv { margin-left: 6px; border-color: color-mix(in srgb, #9d5bf4 45%, var(--border)); color: #b58af7; background: rgba(157,91,244,0.12); }
   .tag.free { border-color: color-mix(in srgb, var(--green) 38%, var(--border)); color: var(--green); background: rgba(98,210,122,0.08); }
   .card p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.58; }
   .specs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -375,7 +377,7 @@ __SEO__
       <article class="card">
         <div class="card-top">
           <img class="app-icon" src="assets/time-code-tool.png" alt="Time Code Tool app icon" width="56" height="56" />
-          <div><h3>Time Code Tool<span class="abbr">TCT</span></h3><span class="tag">Universal</span></div>
+          <div><h3>Time Code Tool<span class="abbr">TCT</span></h3><span class="tag">Universal</span><span class="tag nv">New v1.5</span></div>
         </div>
         <p>Read incoming LTC or MTC and see how healthy it is; send it on clean as LTC, MTC or both, at any frame rate; or be the timecode master and render LTC to a WAV. A far steadier endpoint than piping LTC straight into a DAW. Works with any console.</p>
         <div class="specs"><span class="spec">LTC in</span><span class="spec">MTC out</span><span class="spec">LTC&rarr;WAV</span></div>

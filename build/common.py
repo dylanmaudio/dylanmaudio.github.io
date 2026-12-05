@@ -66,6 +66,8 @@ DOWNLOADS = {
         "mac": "https://github.com/dylanmaudio/downloads/releases/download/time-code-tool-1.5.0/Time-Code-Tool-1.5.0-Mac.dmg",
         "win": "https://github.com/dylanmaudio/downloads/releases/download/time-code-tool-1.5.0/Time-Code-Tool-1.5.0-Windows.exe",
         "earlier": [{"version": "1.4.2", "mac": "https://github.com/dylanmaudio/downloads/releases/download/time-code-tool-1.4.2/Time-Code-Tool-1.4.2-Mac.dmg"}],
+        # Paddle keys from 5 Dec (Store thread); 1.4.2 checks keys with Lemon Squeezy only.
+        "earlier_note": "Keys bought from 5 December 2026 need 1.5.0 or later.",
     },
 }
 # The day the first app's files went up (e.g. "3 December 2026"): the privacy

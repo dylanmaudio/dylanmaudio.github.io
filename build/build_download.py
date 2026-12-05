@@ -11,7 +11,8 @@ github.com link from us, and a new release only changes C.DOWNLOADS.
 
 - **The current version:** a Mac and a Windows button, the visitor's own
   system first (a small script swaps them on Windows; without it, Mac first).
-- **Earlier versions:** one line, newest first, from DOWNLOADS' "earlier".
+- **Earlier versions:** one line, newest first, from DOWNLOADS' "earlier",
+  then its "earlier_note" if it has one.
 - **Unlisted:** noindex and kept out of sitemap.xml, as the update pages are;
   the product page is the one to find. No analytics beacon: it's a step in a
   download, not a page to measure.
@@ -73,7 +74,8 @@ def main_html(slug, p, d):
         for e in d["earlier"]:
             links = " &middot; ".join(f'<a href="{e[k]}">{lbl}</a>' for k, lbl, _ in OS_LABEL if e.get(k))
             items.append(f"{htmlmod.escape(e['version'])} ({links})")
-        earlier = f'    <p class="earlier">Earlier versions: {"; ".join(items)}.</p>\n'
+        note = f' {d["earlier_note"]}' if d.get("earlier_note") else ""
+        earlier = f'    <p class="earlier">Earlier versions: {"; ".join(items)}.{note}</p>\n'
     help_line = ("" if free else
                  f'<p>Lost your licence key? Write to <a href="mailto:{U.SUPPORT}?subject={p["name"]}%20key">'
                  f'{U.SUPPORT}</a> and I&rsquo;ll find it.</p>')

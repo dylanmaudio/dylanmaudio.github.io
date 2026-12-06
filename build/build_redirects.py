@@ -45,6 +45,11 @@ REDIRECTS = {
     "cb":             ("/products/midi-bridge/", "Console Bridge"),
     "console-bridge": ("/products/midi-bridge/", "Console Bridge"),
     "cc":       ("/products/console-control/", "Console Control"),
+    # The tips Reels' end cards (operator, 6 Dec 2026): the product's initials, like
+    # /cc, /sr and /cb.
+    "tlt":      ("/products/talk-light-trigger/", "Talk Light Trigger"),
+    "ptt":      ("/products/pilot-tone-trigger/", "Pilot Tone Trigger"),
+    "tct":      ("/products/time-code-tool/", "Time Code Tool"),
     # /cc-beta is no longer a redirect: it's the beta page itself (build_beta.py).
     # Your orders and downloads (operator, 16 Nov 2026, #587).
     "orders":   (ORDERS_URL, "your orders on the store"),

@@ -24,6 +24,12 @@ BUILD = ["console-control", "midi-bridge", "talk-light-trigger", "pilot-tone-tri
 INDEXED = {"console-control", "talk-light-trigger", "midi-bridge", "pilot-tone-trigger", "time-code-tool", "companion",
            "show-recorder", "mitrokicks"}
 
+# An app's old name, shown beside the new one in its page's heading during a
+# switchover (brief website-release-day-dec-2026 §5: "Console Bridge (formerly
+# MIDI Bridge)" on the product page, its title and description, and the home
+# page's software list). Drop the entry when the switchover ends.
+FORMERLY = {"midi-bridge": "MIDI Bridge"}
+
 CSS = """
   :root{--bg:#0b0e12;--surface:#12171d;--surface-2:#161b21;--border:#232b34;--hairline:#1a212a;
     --text:#e6edf3;--muted:#8b949e;--dim:#5a6573;--blue:#4fa3f7;--ac:var(--blue);--ac-rgb:79,163,247;--ac-hi:#6cb4fa;--green:#62d27a;--amber:#e89e3c;--red:#e85c5c;
@@ -772,6 +778,8 @@ def faq_ld(p):
 def build_page(slug, p):
     tagcls = " free" if p["tag"] == "Free" else ""
     abbr = f'<span class="abbr">{p["abbr"]}</span>' if p["abbr"] else ""
+    formerly = (f'<span class="formerly" style="color:var(--muted);font-weight:500;font-size:0.45em;margin-left:10px;'
+                f'letter-spacing:0;white-space:nowrap;">(formerly {FORMERLY[slug]})</span>') if slug in FORMERLY else ""
     features = "".join(f'<li>{CK}<span>{f}</span></li>' for f in p["features"])
     chips = "".join(f'<span class="spec">{s}</span>' for s in p["specs"])
     trial = ('<div class="srow"><span class="k">Trial</span><span class="v">20-min sessions</span></div>'
@@ -836,7 +844,7 @@ def build_page(slug, p):
     <div class="p-id">
       <img src="/assets/{p['icon']}" alt="{p['name']} app icon" width="72" height="72" />
       <div>
-        <h1>{p['name']}{abbr}</h1>
+        <h1>{p['name']}{formerly}{abbr}</h1>
         <div class="p-badges"><span class="tag{tagcls}">{p['tag']}</span></div>
       </div>
     </div>

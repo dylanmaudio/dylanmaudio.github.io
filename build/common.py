@@ -222,7 +222,7 @@ PRODUCTS = {
             "A tempo map from your click in seconds; snap cues to the beat",
             "Chase: locate anywhere and the console conforms",
             "Preflight before doors, Show Mode during, Panic always",
-            "Works with MIDI Bridge, Time Code Tool and your Stream Deck",
+            "Works with Console Bridge, Time Code Tool and your Stream Deck",
         ],
         specs=["timeline", "timecode", "show automation", "chase", "dLive first"],
         glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "dLive first"),
@@ -284,7 +284,7 @@ PRODUCTS = {
                  "Import a Reaper project or a MIDI show as a starting point, and export audio &mdash; with "
                  "generated timecode in the render &mdash; for any rig that chases."),
                 ("Works with the apps you already have.",
-                 "Every cue reaches the console through the free <a href=\"/products/console-bridge/\">MIDI Bridge</a>, "
+                 "Every cue reaches the console through the free <a href=\"/products/console-bridge/\">Console Bridge</a>, "
                  "which holds the one connection to the desk and names each cue in its monitor. Console Control "
                  "chases <a href=\"/products/time-code-tool/\">Time Code Tool</a> over LTC or MTC &mdash; no cables on "
                  "the same Mac &mdash; and every keyboard shortcut is a Stream Deck key through the free "
@@ -315,8 +315,8 @@ PRODUCTS = {
                  "No &mdash; it fires them, and does the small moves you&rsquo;d otherwise build a Scene for. When you "
                  "locate, it recalls one Scene per track, not every Scene in between."),
                 ("How does it talk to the console?",
-                 "Through the free MIDI Bridge, which holds the one network connection to the desk. Your DAW, the other "
-                 "dylanmaudio apps and Companion share it, and MIDI Bridge&rsquo;s monitor shows every cue Console "
+                 "Through the free Console Bridge, which holds the one network connection to the desk. Your DAW, the other "
+                 "dylanmaudio apps and Companion share it, and Console Bridge&rsquo;s monitor shows every cue Console "
                  "Control sends under its own name."),
                 ("Can I bring my Reaper sessions in?",
                  "Yes: import a Reaper project (RPP) or a MIDI show as a starting point."),
@@ -430,7 +430,7 @@ PRODUCTS = {
                  "On a dLive, New Session from the console builds the session from the desk: every channel named "
                  "and coloured, stereo pairs joined, the desk&rsquo;s mixes ready to record as their own rows. Every "
                  "scene recalled during a take becomes a named marker, and Recall scenes in playback puts the desk "
-                 "back in each song&rsquo;s scene. All through the free <a href=\"/products/console-bridge/\">MIDI "
+                 "back in each song&rsquo;s scene. All through the free <a href=\"/products/console-bridge/\">Console "
                  "Bridge</a>. The dLive is the first console; more manufacturers are on the way."),
                 ("Bring work in, take it anywhere.",
                  "Import Audio brings in WAV and FLAC, and Import Mix Settings is there too. Every recording opens in "
@@ -451,7 +451,7 @@ PRODUCTS = {
                 ("Which consoles does it work with?",
                  "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, SoundGrid, USB &mdash; "
                  "whatever the desk. Reading the desk&rsquo;s names, colours and scenes goes console by console: the "
-                 "dLive first, through the free MIDI Bridge, with more manufacturers on the way."),
+                 "dLive first, through the free Console Bridge, with more manufacturers on the way."),
                 ("Will upgrades cost extra?",
                  "No. One licence covers two Macs and every future version, with no upgrade fees."),
                 ("What if it crashes, or the power goes, mid-show?",
@@ -464,7 +464,7 @@ PRODUCTS = {
                  "It&rsquo;s a DAW built around the live show: record, edit, mix, master and export. It doesn&rsquo;t "
                  "host plugins: the EQ, compressor, tape, clipper and limiter are built in, and the stems export to "
                  "any other DAW when you want one."),
-                ("Does it need MIDI Bridge?",
+                ("Does it need Console Bridge?",
                  "Only for the console features: names and colours, scene markers and recalling scenes in playback. "
                  "Recording, the mix and timecode need nothing else."),
                 ("Windows? Intel Macs?",
@@ -573,7 +573,7 @@ PRODUCTS = {
         # For Companion's "Import module package" on a show machine with no internet: the module's
         # `yarn package` output, built from the release tag. Linked from the foot of the page
         # (build_products.band) and from the install steps. Replace it with each module release.
-        offline_pkg="downloads/companion/dylanmaudio-apps-1.0.3.tgz",
+        offline_pkg="downloads/companion/dylanmaudio-apps-1.1.2.tgz",
         os="Windows, macOS, Linux (Bitfocus Companion 5.0+)",
         glance=[("Needs", "Companion 5.0+"), ("Surface", "Stream Deck, web, tablet"),
                 ("Apps", "on the same Mac"), ("Licence", "MIT, open source")],
@@ -581,13 +581,13 @@ PRODUCTS = {
         seo_desc=("Free Bitfocus Companion module for Allen &amp; Heath dLive and the dylanmaudio apps: Stream "
                   "Deck keys with live state — mutes, faders, scenes, talkback, failover."),
         tagline="Stream Deck control for your dLive and every dylanmaudio app — with the state back on the keys.",
-        lead=("A free module for Bitfocus Companion. Through MIDI Bridge it runs your dLive from a Stream Deck "
+        lead=("A free module for Bitfocus Companion. Through Console Bridge it runs your dLive from a Stream Deck "
               "&mdash; mutes, faders with timed fades, Scenes and Actions &mdash; and the desk&rsquo;s own state "
               "comes back on the keys: names, colours, levels, the current Scene. Talk Light Trigger, Pilot Tone "
               "Trigger and Time Code Tool each get their controls on keys too, lit by what the app is doing. One "
               "module, installed from inside Companion in a minute."),
         features=[
-            "dLive through MIDI Bridge: mutes, faders with timed fades, Scenes, Actions, sends and more",
+            "dLive through Console Bridge: mutes, faders with timed fades, Scenes, Actions, sends and more",
             "State back on the keys — channel names, colours, levels, mutes and the current Scene",
             "Scene and Action names from your show file",
             "Talk Light Trigger: a Talk flash page that blinks your Stream Deck when someone talks",
@@ -607,7 +607,7 @@ PRODUCTS = {
                     "Companion</a> is free, open-source software that turns a Stream Deck &mdash; or a web page on a "
                     "phone or tablet &mdash; into a control surface for almost anything in a show: consoles, video "
                     "switchers, playback, lighting. Each thing it controls comes from a <em>module</em>. This is "
-                    "mine: one module that controls the dLive through MIDI Bridge and every dylanmaudio app on the "
+                    "mine: one module that controls the dLive through Console Bridge and every dylanmaudio app on the "
                     "same Mac.",
                     "What makes it worth having is the feedback. A key doesn&rsquo;t just send a mute; it shows the "
                     "channel&rsquo;s name and colour off the desk and goes red when it&rsquo;s muted &mdash; whoever "
@@ -631,15 +631,16 @@ PRODUCTS = {
                      "the module package</a> and use <strong>Import module package</strong> in the same tab.)"),
                     ("Switch on Companion control in the app.",
                      "In each dylanmaudio app you want on keys, open its menu-bar popover and turn on "
-                     "<strong>Allow Companion control</strong>. For the dLive, have MIDI Bridge running and "
+                     "<strong>Allow Companion control</strong>. For the dLive, have Console Bridge running and "
                      "connected to the console first."),
                     ("Add a connection for each app.",
                      "In the <strong>Connections</strong> tab, search <code>dylanmaudio</code>, click it, and pick "
-                     "the app under <strong>App</strong>. Give each connection a short label &mdash; "
+                     "the app under <strong>App</strong> (the module in Companion&rsquo;s store still lists Console "
+                     "Bridge by its old name, MIDI Bridge). Give each connection a short label &mdash; "
                      "<code>dlive</code>, <code>tlt</code>, <code>ptt</code>, <code>tct</code> &mdash; because "
                      "the label becomes the variable prefix. Leave the port at 0 and the address at "
                      "<code>127.0.0.1</code>; the module knows each app&rsquo;s standard port. The connection "
-                     "goes green when it&rsquo;s talking to the app (for MIDI Bridge: when the bridge <em>and</em> "
+                     "goes green when it&rsquo;s talking to the app (for Console Bridge: when the bridge <em>and</em> "
                      "the console are both up)."),
                     ("Drag presets onto keys.",
                      "Open the <strong>Buttons</strong> tab, then <strong>Presets</strong> on the right. Each "
@@ -649,13 +650,13 @@ PRODUCTS = {
                      "<strong>Emulator</strong> and web buttons work the same way."),
                     ("For the dLive: load your show file.",
                      "Scene names only exist in the show file &mdash; the console can&rsquo;t send them over MIDI. "
-                     "The MIDI Bridge connection&rsquo;s settings have a link to its own upload page: choose the "
+                     "The Console Bridge connection&rsquo;s settings have a link to its own upload page: choose the "
                      "<code>.tar.gz</code> the console writes to USB, or a Director export, and the Scene names and "
                      "named Actions arrive. Only those names are kept; the show itself isn&rsquo;t stored."),
                 ],
                 outro=["On the console, MIDI must be on: <strong>Utility &rarr; Control &rarr; MIDI</strong>, mode "
                        "<strong>On</strong> (not Secure), Global MIDI Send and Receive enabled &mdash; the same "
-                       "setup MIDI Bridge already needs. The module&rsquo;s full help, with every action, feedback "
+                       "setup Console Bridge already needs. The module&rsquo;s full help, with every action, feedback "
                        "and variable, is one click away in Companion (the <strong>?</strong> next to the "
                        "connection) and <a href=\"https://github.com/bitfocus/companion-module-dylanmaudio-apps/blob/main/companion/HELP.md\" target=\"_blank\" "
                        "rel=\"noopener\">on GitHub</a>."],
@@ -664,13 +665,13 @@ PRODUCTS = {
                 kicker="In detail",
                 items=[
                     ("The dLive, with its state on the keys.",
-                     "Through MIDI Bridge: mute, fader (set, nudge, or fade over a time you choose), send level, "
+                     "Through Console Bridge: mute, fader (set, nudge, or fade over a time you choose), send level, "
                      "main / DCA / mute-group assign, preamp gain, pad and 48 V, PEQ and HPF, names and colours, "
                      "Scene recall, and named console Actions. Mutes and Scene changes "
                      "come back the moment the desk makes them; fader levels as soon as a move settles; names and "
                      "colours on connect and whenever a strip is renamed."),
                     ("One connection to the console, shared.",
-                     "The module never opens its own connection to the desk. It joins MIDI Bridge alongside your "
+                     "The module never opens its own connection to the desk. It joins Console Bridge alongside your "
                      "DAW and the other apps, and shows up by name in the bridge&rsquo;s MIDI Monitor &mdash; so "
                      "you can see exactly which key sent what. It can also start, stop and restart the bridge "
                      "itself."),
@@ -725,21 +726,21 @@ PRODUCTS = {
                     ("Does it cost anything?",
                      "No. Companion is free and open source, and so is this module (MIT). It controls the "
                      "dylanmaudio apps, so the paid apps still need their own licence to do their job &mdash; "
-                     "MIDI Bridge is free."),
+                     "Console Bridge is free."),
                     ("Which versions of the apps does it need?",
-                     "It connects to MIDI Bridge 1.1.9 or later, Talk Light Trigger 1.0.7 or later, Pilot Tone "
+                     "It connects to Console Bridge (MIDI Bridge from 1.1.9 on), Talk Light Trigger 1.0.7 or later, Pilot Tone "
                      "Trigger 1.0.5 or later and Time Code Tool 1.1.5 or later &mdash; but the newest keys come with "
                      "the newest apps: Pilot Tone&rsquo;s Flip A/B and Signal Integrity need 1.2.0, for example. "
-                     "Update to the current version of each (MIDI Bridge 1.4.5, Talk Light Trigger 1.3.0, Pilot Tone "
-                     "Trigger 1.3.0, Time Code Tool 1.4.2) and everything is there. If an app and the module ever "
+                     "Update to the current version of each (Console Bridge 1.5.0, Talk Light Trigger 1.4.0, Pilot Tone "
+                     "Trigger 1.4.0, Time Code Tool 1.5.0) and everything is there. If an app and the module ever "
                      "disagree, the connection&rsquo;s status says so &mdash; update whichever is older."),
                     ("Does Companion have to run on the same Mac?",
-                     "Yes. The module talks to MIDI Bridge and the other apps on the Mac they run on, so "
+                     "Yes. The module talks to Console Bridge and the other apps on the Mac they run on, so "
                      "Companion runs on that Mac too. A Stream Deck somewhere else can still join it over the "
                      "network with Bitfocus&rsquo;s Companion Satellite."),
                     ("There&rsquo;s already a dLive module in Companion. Why this one?",
                      "The existing Allen &amp; Heath dLive module talks to the console directly, and it&rsquo;s "
-                     "good at what it does. This one goes through MIDI Bridge instead, which is what gives it the "
+                     "good at what it does. This one goes through Console Bridge instead, which is what gives it the "
                      "state feedback &mdash; names, colours, levels and mutes back on the keys, whoever changed "
                      "them &mdash; and lets it share one console connection with your DAW and the other apps. "
                      "Several of its value tables were derived from that module&rsquo;s work, and are credited in "
@@ -750,10 +751,10 @@ PRODUCTS = {
                      "can&rsquo;t be pressed over MIDI; use a console Action instead. And sends, assigns, preamps "
                      "and HPF show changes made from Companion, but not changes made on the surface &mdash; the "
                      "module lists those in a variable so it&rsquo;s never a surprise."),
-                    ("Does it work with Avantis?",
-                     "It&rsquo;s built and tested on dLive. Users report MIDI Bridge works on Avantis, but I "
-                     "haven&rsquo;t tested the module there myself &mdash; <a href=\"/#contact\">tell me</a> how "
-                     "it goes."),
+                    ("Does it work with Avantis, SQ or other consoles?",
+                     "Not yet. Console Bridge works with more consoles than the dLive, but the module in "
+                     "Companion&rsquo;s store (1.1.2) drives the dLive only: with another console it says so and "
+                     "sends it nothing."),
                     ("Is it made by Bitfocus?",
                      "No &mdash; the module is mine. Bitfocus reviewed it and publishes it in Companion&rsquo;s "
                      "module store. Companion is Bitfocus&rsquo;s software, and Stream Deck is Elgato&rsquo;s; "
@@ -763,31 +764,46 @@ PRODUCTS = {
         ),
     ),
     "midi-bridge": dict(
-        name="MIDI Bridge", abbr="FREE", tag="Free", accent="green",
+        # Console Bridge, formerly MIDI Bridge, from 1.5.0 (release day, probably 9 Dec 2026). The slug stays
+        # midi-bridge everywhere in code; its pages live at /products/console-bridge/ (PAGE_SLUG). During the
+        # switchover the product page, its title and description and the home page's software list say
+        # "Console Bridge (formerly MIDI Bridge)" (brief website-release-day-dec-2026 §5). Copy: the copy bank's
+        # "Coming with 1.5.0: Console Bridge", checked against CHANGELOG 1.5.0 (beta.9). Rules (brief §6): the
+        # eight consoles, the Qu as the current range; Stream Deck on the dLive only (Companion module 1.1.2);
+        # the DAW on the Allen & Heath desks only; Mac (Apple Silicon and Intel) and Windows 10 and 11 (64-bit).
+        name="Console Bridge", abbr="FREE", tag="Free", accent="green",
         icon="midi-bridge.png", gallery=True, affiliated=True, status="free",
         os="macOS 11+, Windows 10 and 11",
-        glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC")],
+        glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
+                ("Consoles", "Eight, from four makers")],
         store=CHECKOUT["midi-bridge"], youtube="2M57Z-v7fs0",
-        seo_title="MIDI Bridge — free dLive MIDI bridge with a decoded monitor",
-        seo_desc=("Free MIDI between your Mac or Windows PC and the dLive, with real connection status, plain-language "
-                  "errors and a live MIDI Monitor that decodes what's on the wire."),
-        tagline="Free MIDI between your Mac or PC and the dLive, monitored — and with full Stream Deck control.",
-        lead=("Real connection status, plain-language errors, and a monitor that reads every fader, mute, "
-              "Scene, EQ and send in console language instead of hex. One connection your DAW, the other "
-              "dylanmaudio apps and Bitfocus Companion all share. The bridging half of Allen &amp; Heath's "
-              "MIDI Control app, with the parts it leaves out."),
+        seo_title="Console Bridge (formerly MIDI Bridge) — a free control link for your console",
+        seo_desc=("Console Bridge (formerly MIDI Bridge): one free control link between your show computer and your "
+                  "console. Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves "
+                  "LV1. Mac and Windows."),
+        tagline="Console Bridge: one control link between your show computer and your console.",
+        lead=("Console Bridge (formerly MIDI Bridge) is the free link between your show computer and your console. "
+              "It holds one connection to the desk and shares it: the dylanmaudio apps and, on the Allen &amp; Heath "
+              "consoles, your DAW all reach the console through it instead of each opening their own &mdash; and on "
+              "the dLive, so does your Stream Deck, through Bitfocus Companion. Pick your console from the list and "
+              "the Connection section shows the settings that desk needs, kept for each console, with a Find button "
+              "where the desk can be found on the network. &ldquo;Connected&rdquo; means the console is answering, "
+              "and when something&rsquo;s wrong it says so in plain language. It carries control, not audio."),
         features=[
+            "Eight consoles from four makers: Allen &amp; Heath dLive, Avantis, SQ/SQ+ and Qu; Behringer WING; DiGiCo SD and Quantum; Waves LV1",
+            "One connection to the console for everything: your DAW and the dylanmaudio apps share it — and Bitfocus Companion, on the dLive",
+            "The settings each console needs, kept per console, with a Find button for desks on the network",
             "\"Connected\" means the console is answering — checked every few seconds, reconnects by itself",
-            "Errors in words — base-channel mismatch named with the fix, port clashes named with the program",
-            "Live MIDI Monitor in console language, not hex — faders, mutes, Scenes, EQ, HPF, sends, preamp",
-            "Colour-coded by the program that sent it; copy any row's raw MIDI",
-            "MIDI ports for any DAW (on Windows, two free loopMIDI ports); complete fader moves back through the Return port",
-            "One shared console connection for your DAW and the other apps",
+            "Errors in words and a session log — every refused request logged with the app, what it asked and why",
+            "Safer with more than one console: an app that knows only the dLive is refused on another desk",
+            "Live Monitor in console language on the dLive — faders, mutes, Scenes, EQ, HPF, sends, preamp",
+            "Carries control, not audio: MIDI, OSC and each console's own protocol",
+            "Mac and Windows: macOS 11 or later (Apple Silicon and Intel); Windows 10 and 11 (64-bit)",
             "Free — no licence, no trial timer",
         ],
-        specs=["MIDI over TCP", "MIDI monitor", "connection status", "shared connection", "NRPN decoded", "free"],
-        # Long-form page copy. Source: dylanmaudio-marketing,
-        # briefs/done/midi-bridge-copy-draft.md §3 (written against 1.2.1).
+        specs=["control link", "8 consoles", "live monitor", "connection status", "shared connection", "free"],
+        # Long-form page copy. Source: dylanmaudio-marketing, briefs/done/midi-bridge-copy-draft.md §3
+        # (written against 1.2.1), rewritten for 1.5.0 from the copy bank's Console Bridge block.
         longform=dict(
             story=dict(
                 kicker="Why I built it",
@@ -803,61 +819,92 @@ PRODUCTS = {
                     "console language, tags every message with the program that sent it, tells you the moment "
                     "the connection drops and why, and reconnects on its own. Then, as I built the other apps, "
                     "it made sense for all of them to share this one connection and report through it.",
+                    "From 1.5.0 it&rsquo;s Console Bridge, because it had outgrown the name: it talks to eight "
+                    "consoles now, and not only over MIDI. Same bridge, new name, more desks &mdash; and your "
+                    "settings carry over.",
                 ],
             ),
             what=dict(
                 kicker="In detail",
                 items=[
+                    ("Eight consoles, four makers.",
+                     "The Allen &amp; Heath dLive, Avantis, SQ and SQ+, and Qu (the current range, not the Qu-16, "
+                     "-24 or -32); the Behringer WING; the DiGiCo SD and Quantum; and the Waves LV1. Pick yours from "
+                     "the list and the Connection section shows the settings that desk needs. Each console keeps its "
+                     "own, so switching back restores them, and a desk that can be found on the network has a Find "
+                     "button beside its address."),
                     ("Connection status that means something.",
                      "The menu-bar disc (a tray icon on Windows) shows stopped, connecting, connected or error, with a flash for activity "
                      "&mdash; and &ldquo;Connected&rdquo; only once the console is actually answering. The bridge "
                      "checks straight away and every few seconds, shows &ldquo;Waiting for a reply from &hellip;&rdquo; "
                      "until it does, notices within about 20 seconds if the console stops, and reconnects by itself."),
                     ("Errors in words.",
-                     "A base-channel mismatch is named, with the channel to switch to. A port clash names the "
-                     "program holding it and how to fix it. The panel says so if the running bridge is on a "
-                     "different address from the one in the fields."),
-                    ("A MIDI Monitor that speaks console.",
-                     "Every fader, mute, Scene and Action crossing the wire in plain language, colour-coded by the "
-                     "program that sent it, with a filter to show just one. Parametric EQ, HPF, aux, FX and matrix "
-                     "sends, preamp gain, pad and 48V, names, colours and assignments each read as what they are "
+                     "Something wrong is named, with the fix: a base-channel mismatch with the channel to switch to, a "
+                     "port clash with the program holding it. The panel says so if the running bridge is on a "
+                     "different address from the one in the fields, and every request it refuses is logged with the "
+                     "app, what it asked and why."),
+                    ("Safer with more than one console.",
+                     "An app that knows only the dLive is refused on another desk. On the dLive setting it spots an "
+                     "Avantis answering the dLive&rsquo;s port, and on an SQ it names the app holding the desk&rsquo;s "
+                     "only MIDI connection."),
+                    ("A Live Monitor that speaks console.",
+                     "On a dLive, every fader, mute, Scene and Action crossing the wire in plain language, colour-coded "
+                     "by the program that sent it, with a filter to show just one. Parametric EQ, HPF, aux, FX and "
+                     "matrix sends, preamp gain, pad and 48V, names, colours and assignments each read as what they are "
                      "&mdash; &ldquo;Input 3 HPF &rarr; ~85 Hz&rdquo; &mdash; with their own filter. Advanced mode "
                      "shows the full detail, and any row&rsquo;s raw MIDI is one Cmd-click to copy."),
                     ("One connection for everything.",
-                     "Your DAW, the other dylanmaudio apps and Bitfocus Companion share MIDI Bridge&rsquo;s "
-                     "connection to the console instead of each opening their own, so there&rsquo;s one thing to "
-                     "check when something goes quiet. The log names every app that connects, when it leaves, and "
-                     "any message refused after its connection closed."),
-                    ("Works with any DAW.",
-                     "On the Mac, &ldquo;MIDI Bridge&rdquo; MIDI ports that Reaper, Logic, Ableton Live or any MIDI "
-                     "app can use straight away, no drivers (if you&rsquo;ve used it before, they keep their "
-                     "&ldquo;dLive Bridge&rdquo; names). On Windows, two ports made in the free loopMIDI do the "
-                     "same job. Fader moves made on the desk come back complete through the Return port, so "
-                     "automation records what the engineer actually did."),
+                     "The dylanmaudio apps and your DAW share Console Bridge&rsquo;s connection to the console instead "
+                     "of each opening their own &mdash; and on the dLive, so does Bitfocus Companion &mdash; so "
+                     "there&rsquo;s one thing to check when something goes quiet. The log names every app that "
+                     "connects, when it leaves, and any message refused after its connection closed."),
+                    ("Your DAW, on the Allen &amp; Heath desks.",
+                     "On the Mac, MIDI ports that Reaper, Logic, Ableton Live or any MIDI app can use straight away, "
+                     "no drivers. A new install names them &ldquo;Console Bridge&rdquo; and &ldquo;Console Bridge "
+                     "Return&rdquo;; a setup from before keeps &ldquo;MIDI Bridge&rdquo; (or &ldquo;dLive "
+                     "Bridge&rdquo;), so your DAW sessions still find them. On Windows, two ports made in the free "
+                     "loopMIDI do the same job. On a dLive, fader moves made on the desk come back complete through "
+                     "the Return port, so automation records what the engineer actually did. The Avantis, SQ and Qu "
+                     "take your DAW&rsquo;s MIDI as it is, unmapped, so a session built for a dLive won&rsquo;t carry "
+                     "across; the WING, DiGiCo and LV1 don&rsquo;t take it."),
                     ("A log for afterwards.",
                      "Every session is logged; Export log puts a copy on your Desktop, so &ldquo;it stopped working "
                      "after a couple of minutes&rdquo; has something to show."),
                     ("Set it and forget it.",
                      "Starts at login, an optional Dock icon, Check for updates only when you press it, and the "
                      "Quick Reference installed with the app."),
-                    ("Stream Deck control.",
+                    ("Stream Deck control, on the dLive.",
                      "Run the dLive from a Stream Deck through Bitfocus Companion &mdash; mutes, faders with timed "
                      "fades, Scenes and Actions &mdash; with names, colours, levels and the current Scene back on "
                      "the keys, and the bridge itself started, stopped and watched from a key. With the "
-                     "<a href=\"/products/companion/\">free dylanmaudio Companion module</a>."),
+                     "<a href=\"/products/companion/\">free dylanmaudio Companion module</a>; the version in "
+                     "Companion&rsquo;s store drives the dLive only."),
                 ],
             ),
             who=dict(
                 kicker="Who uses it",
                 paras=[
-                    "Anyone with a dLive and a Mac or a Windows PC: engineers recording console automation into a DAW, show-control "
-                    "operators, anyone trying to work out why a MIDI setup has gone quiet &mdash; and everyone "
-                    "running the other dylanmaudio apps, which connect through it.",
+                    "Anyone with one of those eight consoles and a Mac or a Windows PC: engineers recording console "
+                    "automation into a DAW, show-control operators, anyone trying to work out why a setup has gone "
+                    "quiet &mdash; and everyone running the other dylanmaudio apps, which reach the console through it.",
                 ],
             ),
             faq=dict(
                 kicker="Questions",
                 items=[
+                    ("Which consoles does it work with?",
+                     "Eight, from four makers: the Allen &amp; Heath dLive, Avantis, SQ and SQ+, and Qu &mdash; the "
+                     "current Qu range, not the older Qu-16, Qu-24 or Qu-32 &mdash; the Behringer WING, the DiGiCo SD "
+                     "and Quantum, and the Waves LV1. Pick yours from the Console list. <a href=\"/#contact\">Tell "
+                     "me</a> which desk you&rsquo;d like next."),
+                    ("I use MIDI Bridge. What changes?",
+                     "The name, and more consoles. Update to Console Bridge 1.5.0 and your settings and Start at login "
+                     "carry over, and your MIDI ports keep their names, so your DAW sessions still find them. On "
+                     "Windows, update Talk Light Trigger and Pilot Tone Trigger to 1.4.0 too: 1.3.0 looks for the "
+                     "bridge under its old name."),
+                    ("Does it carry audio?",
+                     "No. Console Bridge carries control (MIDI, OSC and the console&rsquo;s own protocol), not audio. "
+                     "Your audio stays on your interface or Dante."),
                     ("Is this a replacement for Allen &amp; Heath MIDI Control?",
                      "For getting MIDI between a computer and the console, yes &mdash; with connection status, error "
                      "reporting and a decoded monitor that MIDI Control doesn&rsquo;t have. It does not do MIDI "
@@ -869,14 +916,10 @@ PRODUCTS = {
                      "them."),
                     ("Does it work with the other dylanmaudio apps?",
                      "They connect through it, share its console connection and show up by name in the monitor "
-                     "and the log."),
-                    ("Does it work with other consoles?",
-                     "The dLive is the first console, not the only one &mdash; more consoles, from more "
-                     "manufacturers, are on the way. Users already report it works on Allen &amp; Heath "
-                     "Avantis (I haven&rsquo;t tested that myself yet). <a href=\"/#contact\">Register your "
-                     "interest</a> and say which desk you&rsquo;d like next."),
+                     "and the log. Through it, Talk Light Trigger and Pilot Tone Trigger 1.4.0 work on the dLive, "
+                     "Avantis, SQ, WING and DiGiCo SD and Quantum."),
                     ("Windows? Intel Macs?",
-                     "Both. MIDI Bridge runs on Windows 10 and 11 (64-bit), and on Apple Silicon and Intel Macs "
+                     "Both. Console Bridge runs on Windows 10 and 11 (64-bit), and on Apple Silicon and Intel Macs "
                      "with macOS 11 or later &mdash; one free download for each. On Windows, a DAW connects "
                      "through two ports you make in the free <a href=\"https://www.tobias-erichsen.de/software/"
                      "loopmidi.html\" target=\"_blank\" rel=\"noopener\">loopMIDI</a> (the Quick Reference "
@@ -890,33 +933,38 @@ PRODUCTS = {
         ),
     ),
     "talk-light-trigger": dict(
-        name="Talk Light Trigger", abbr="TLT", tag="dLive", accent="blue",
+        # 1.4.0 (release day): the copy bank's "Coming with 1.4.0" for Talk Light, checked against CHANGELOG
+        # 1.4.0. Consoles (brief §6): the dLive, Avantis, SQ, WING and DiGiCo SD and Quantum; never the Qu or LV1.
+        name="Talk Light Trigger", abbr="TLT", tag="Multi-console", accent="blue",
         icon="talk-light-trigger.png", gallery=True, affiliated=True, status="buy", trial=True, price="$19",
         store=CHECKOUT["talk-light-trigger"], trial_store=CHECKOUT["talk-light-trigger-trial"], youtube="jP2Yyvd1uq4",
         os="macOS 11+, Windows 10 and 11",
-        glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC")],
-        seo_title="Talk Light Trigger — talkback light for dLive, no hardware",
-        seo_desc=("Turn your dLive's own surface lights into a talkback or shout light: someone talks on the "
-                  "shout bus, the desk flashes. Cancel from a SoftKey. Free trial."),
-        tagline="A call light for your dLive, from the console's surface.",
-        lead=("Someone talks on the shout bus, the surface flashes, you put the headphones on. Nothing to rig; "
-              "one SoftKey to cancel. Talk Light Trigger watches a talkback mic or the shout bus and flashes "
-              "the dLive's own surface lights while someone is talking &mdash; a talkback light, shout light "
-              "or call light for the FOH engineer who can't hear the stage until the headphones go on, and "
-              "for anyone who talks on cue."),
+        glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
+                ("Consoles", "dLive, Avantis, SQ, WING, DiGiCo SD &amp; Quantum")],
+        seo_title="Talk Light Trigger — a talkback light from your console, no hardware",
+        seo_desc=("Turn your console's own lights into a talkback or shout light: someone talks on the shout bus, "
+                  "the desk flashes. dLive, Avantis, SQ, WING, DiGiCo SD and Quantum. Mac and Windows. Free trial."),
+        tagline="A call light that illuminates your console&rsquo;s surface.",
+        lead=("Someone talks on the shout bus, the console flashes &mdash; so you know to put the headphones on. No "
+              "extra hardware. Talk Light Trigger watches a talkback mic or the shout bus and flashes your "
+              "console&rsquo;s own lights while someone is talking: the Surface Illumination of a dLive or an "
+              "Avantis, the SQ&rsquo;s light bar, the WING&rsquo;s LEDs and strip displays, or a DiGiCo&rsquo;s "
+              "macros. A talkback, shout or call light with nothing to rig, cancelled from the desk. For the FOH "
+              "engineer who can&rsquo;t hear the stage until the headphones go on, and for anyone who talks on cue."),
         features=[
-            "The console's own lights flash when someone talks on the talkback mic or shout bus — no extra hardware",
+            "Your console's own lights flash when someone talks: the surface of a dLive or Avantis, the SQ's light bar, the WING's LEDs and strip displays, a DiGiCo's macros",
             "Flash Rate and Flash Hold — the lights actually flash, and keep going for a few seconds after a pause",
-            "Cancel SoftKey — one press on the desk stops the flash; it resumes if they're still talking",
+            "Cancel from the desk — a dLive, Avantis or SQ SoftKey, a WING user key or a DiGiCo macro. It resumes after a cooldown if they're still talking",
+            "Test Flash and Check level: see it work before doors",
             "Threshold trigger on any audio input — Dante, SoundGrid, MADI, USB, Thunderbolt, PCIe",
             "Tunable sensitivity — no chattering on breaths and pauses",
-            "Recall Filter to illumination only, so nothing else on the console changes",
-            "Mac and Windows, through the free MIDI Bridge — one connection to the console for every app",
+            "Nothing else on the console changes, and the lights are put right when it stops or quits",
+            "Mac and Windows, through the free Console Bridge — one connection to the console for every app",
             "Full-featured 20-minute trial",
         ],
         specs=["talkback light", "shout light", "signal → trigger", "tally", "menu bar"],
         # Long-form page copy. Source: dylanmaudio-marketing,
-        # briefs/done/talk-light-trigger-copy-draft.md §3 (written against 1.1.2).
+        # briefs/done/talk-light-trigger-copy-draft.md §3 (written against 1.1.2), rewritten for 1.4.0.
         longform=dict(
             story=dict(
                 kicker="Why I built it",
@@ -938,30 +986,49 @@ PRODUCTS = {
                      "Any talkback mic, or a bus carrying all of them, on any input of any interface the Mac "
                      "or PC can see &mdash; Dante, SoundGrid, MADI, USB, Thunderbolt, PCIe."),
                     ("Flashes the console&rsquo;s own lights.",
-                     "When signal crosses your threshold it recalls a &ldquo;talk&rdquo; Scene; when it stops, a "
-                     "&ldquo;quiet&rdquo; Scene. Each Scene carries a different Surface Illumination, and its "
-                     "Recall Filter is set to illumination only, so nothing else on the desk changes. Flash "
-                     "Rate alternates the two so the lights really flash; Flash Hold keeps them going for a "
-                     "few seconds after a pause."),
-                    ("Cancel from a SoftKey.",
-                     "Assign a SoftKey to Custom MIDI &mdash; the panel shows you the exact string to type "
-                     "&mdash; and one press stops the flash the instant you&rsquo;ve seen it. If they&rsquo;re "
-                     "still talking after the cooldown, it comes back."),
+                     "When signal crosses your threshold the console&rsquo;s lights flash, and when it stops they go "
+                     "back. Flash Rate sets how fast; Flash Hold keeps them going for a few seconds after a pause."),
+                    ("On a dLive or an Avantis: two Scenes.",
+                     "It recalls a &ldquo;talk&rdquo; Scene and a &ldquo;quiet&rdquo; Scene in turn, each with a "
+                     "different Surface Illumination and its Recall Filter set to illumination only, so nothing else "
+                     "on the desk changes, and it ends on the quiet one."),
+                    ("On an SQ: the light bar.",
+                     "It flashes the light bar between your own level and the far end &mdash; dark if yours is "
+                     "bright, full if it&rsquo;s dim &mdash; and puts it back where you had it when talk ends. No "
+                     "Scenes to set up. Keep the Flash Rate at 5&nbsp;Hz or below there."),
+                    ("On a Behringer WING: the whole surface.",
+                     "The colour LEDs and strip displays flash, and the screens and keys brighten in time with them, "
+                     "so the page you&rsquo;re mixing on stays readable. When talk ends every light goes back to how "
+                     "you had it. An external lamp on the WING can flash too, if you choose."),
+                    ("On a DiGiCo SD or Quantum: three macros.",
+                     "Build three macros on the desk that set the surface&rsquo;s brightness &mdash; bright, dim and "
+                     "your show level &mdash; and choose them by name. Talk Light fires bright and dim in turn and "
+                     "ends on your show level. Start checks the desk&rsquo;s macro list first."),
+                    ("Cancel from the desk.",
+                     "One press stops the flash the instant you&rsquo;ve seen it: a SoftKey set to Custom MIDI on a "
+                     "dLive or an Avantis (the panel shows you the exact string), a SoftKey sending a MIDI note on an "
+                     "SQ, a WING user key over the network, or a macro on a DiGiCo. Talk Light remembers the choice "
+                     "for each console, and on a WING, Start won&rsquo;t arm while the Cancel key is off. If "
+                     "they&rsquo;re still talking after the cooldown, it comes back."),
+                    ("See it work before doors.",
+                     "Test Flash sends one flash and back, so you see on the console what Talk Light will do before "
+                     "you arm it. Check level puts the chosen input on the meter for 10 seconds. And Start refuses a "
+                     "console it can&rsquo;t light, so nothing is sent to the wrong desk."),
                     ("Doesn&rsquo;t chatter.",
                      "Threshold, attack, release and a minimum retrigger time, tuned to the voice and the room, "
                      "so breaths and pauses don&rsquo;t set it off."),
                     ("Tells you if the lights stop.",
-                     "If MIDI Bridge or the console goes away, the panel turns red and says which, and the "
-                     "menu-bar icon pulses amber. When the connection is back, the Scene for the current state is "
-                     "sent again, so the lights are right. The session log records every Scene sent, every "
-                     "failure and every Cancel press, so an exported log shows what happened."),
+                     "If Console Bridge or the console goes away, the panel turns red and says which, and the "
+                     "menu-bar icon pulses amber; a lost audio input pulses amber too. When the connection is back, "
+                     "the lights for the current state are sent again, so they&rsquo;re right. Quit, log out or shut "
+                     "down mid-flash and the lights are put right first. The session log records every flash sent, "
+                     "every failure and every Cancel press, so an exported log shows what happened."),
                     ("Gentle on the show interface.",
                      "One input channel, a large buffer, and it never changes the sample rate."),
-                    ("Reaches the console through MIDI Bridge.",
-                     "The free <a href=\"/products/console-bridge/\">MIDI Bridge</a> holds the one connection to the "
-                     "console for all your dylanmaudio apps; the console&rsquo;s IP address and MIDI channel are set "
-                     "once, there. The Cancel SoftKey works through it too. Start doesn&rsquo;t wait for the "
-                     "console: Talk Light arms and listens, and the lights follow as soon as MIDI Bridge connects."),
+                    ("Reaches the console through Console Bridge.",
+                     "The free <a href=\"/products/console-bridge/\">Console Bridge</a> holds the one connection to "
+                     "the console for all your dylanmaudio apps; the console and its address are set once, there. "
+                     "The Cancel key works through it too."),
                     ("Stream Deck control &mdash; and a Stream Deck that flashes too.",
                      "Run and Threshold on Bitfocus Companion keys with the talk state fed back, and a Talk flash "
                      "page: when someone talks your Stream Deck jumps to a page of blinking keys, and goes back when "
@@ -982,30 +1049,31 @@ PRODUCTS = {
                 items=[
                     ("Does it need a shout box?",
                      "No &mdash; that&rsquo;s the point. It needs a talkback mic (or the bus they&rsquo;re all on) "
-                     "reaching an input the Mac or PC can see, and a dLive on the network."),
+                     "reaching an input the Mac or PC can see, and the console on the network."),
+                    ("Which consoles does it work with?",
+                     "The Allen &amp; Heath dLive, Avantis and SQ, the Behringer WING, and the DiGiCo SD and Quantum, "
+                     "through Console Bridge 1.5.0 or later. On a console it can&rsquo;t light, Start says so and "
+                     "doesn&rsquo;t arm. <a href=\"/#contact\">Tell me</a> which desk you&rsquo;d like next."),
                     ("Will it change anything else on the console?",
-                     "Not if the two Scenes&rsquo; Recall Filters are set to Surface Illumination only, which is "
-                     "the setup the Quick Reference walks through. The Scenes then touch the lights and nothing "
-                     "else."),
+                     "No. On a dLive or an Avantis, the two Scenes&rsquo; Recall Filters are set to Surface "
+                     "Illumination only, the setup the Quick Reference walks through, so they touch the lights and "
+                     "nothing else. On an SQ or a WING it changes the lights only and puts them back as you had them; "
+                     "on a DiGiCo it fires only the macros you built."),
                     ("How do I stop it flashing once I&rsquo;ve seen it?",
-                     "A SoftKey. Set it to Custom MIDI with the string the panel shows and one press cancels the "
-                     "flash; it resumes after the cooldown if they&rsquo;re still talking."),
+                     "From the desk: a SoftKey on a dLive, an Avantis or an SQ, a user key on a WING, or a macro on a "
+                     "DiGiCo. The panel shows you how to set it up. It resumes after the cooldown if they&rsquo;re "
+                     "still talking."),
                     ("Can I use it as a cue light or a call light?",
                      "Yes. It doesn&rsquo;t know what the signal is &mdash; any input crossing the threshold "
                      "lights the desk."),
                     ("What does it need?",
-                     "A dLive; a Mac or a Windows PC on the console&rsquo;s network, with the free MIDI Bridge "
-                     "(1.4.5 or later); the talkback signal on any audio input; and two Scenes on the console with "
-                     "different Surface Illumination."),
-                    ("Does it work with other consoles?",
-                     "The dLive is the first console, not the only one &mdash; more consoles, from more "
-                     "manufacturers, are on the way. Users already report it works on Allen &amp; Heath "
-                     "Avantis (I haven&rsquo;t tested that myself yet). <a href=\"/#contact\">Register your "
-                     "interest</a> and say which desk you&rsquo;d like next."),
+                     "One of those consoles; a Mac or a Windows PC on the console&rsquo;s network, with the free "
+                     "Console Bridge (1.5.0 or later); the talkback signal on any audio input; and, on a dLive or an "
+                     "Avantis, two Scenes with different Surface Illumination (on a DiGiCo, three macros)."),
                     ("Windows? Intel Macs?",
                      "Both. Talk Light Trigger runs on Windows 10 and 11 (64-bit), in the system tray, and on Apple "
                      "Silicon and Intel Macs with macOS 11 or later. On Windows it reaches the console through "
-                     "MIDI Bridge for Windows, and a Dante Virtual Soundcard channel shows as DVS Receive. A "
+                     "Console Bridge for Windows, and a Dante Virtual Soundcard channel shows as DVS Receive. A "
                      "licence&rsquo;s two activations can be on a Mac or a PC."),
                     ("Does it phone home?",
                      "No analytics, no telemetry. Activating the licence is the only network call; Check for "
@@ -1016,34 +1084,39 @@ PRODUCTS = {
         ),
     ),
     "pilot-tone-trigger": dict(
-        name="Pilot Tone Trigger", abbr="PTT", tag="dLive", accent="blue",
+        # 1.4.0 (release day): the copy bank's "Coming with 1.4.0" for Pilot Tone, checked against CHANGELOG
+        # 1.4.0. Consoles (brief §6): the dLive, Avantis, SQ, WING and DiGiCo SD and Quantum; never the Qu or LV1.
+        name="Pilot Tone Trigger", abbr="PTT", tag="Multi-console", accent="blue",
         icon="pilot-tone-trigger.png", gallery=True, affiliated=True, status="buy", trial=True, price="$59",
         store=CHECKOUT["pilot-tone-trigger"], trial_store=CHECKOUT["pilot-tone-trigger-trial"], youtube="GOfFZzGTEuA",
         os="macOS 11+, Windows 10 and 11",
-        glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC")],
-        seo_title="Pilot Tone Trigger — playback &amp; Waves failover for dLive",
-        seo_desc=("Automatic failover for Allen & Heath dLive. A pilot tone drops and the console switches to "
-                  "your backup rig or pulls the inserts-out scene. Free trial."),
-        tagline="Automatic failover for your dLive, in software.",
-        lead=("A pilot tone drops — a playback machine, a Waves server, a plugin host — and the console "
-              "switches to the backup you already built. No switching hardware. Pilot Tone Trigger listens "
-              "for a pilot tone on the path you can't afford to lose and the instant it drops recalls a "
-              "Scene, fires an Action, or both: main/backup playback switched at the console, or the "
-              "\"inserts out\" scene for a dead Waves server, pulled automatically."),
+        glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
+                ("Consoles", "dLive, Avantis, SQ, WING, DiGiCo SD &amp; Quantum")],
+        seo_title="Pilot Tone Trigger — playback &amp; Waves failover for your console",
+        seo_desc=("Automatic failover in software. A pilot tone drops and the console switches to your backup rig "
+                  "or pulls the inserts. dLive, Avantis, SQ, WING, DiGiCo SD and Quantum. Mac and Windows. Free trial."),
+        tagline="Automatic failover for your console, in software.",
+        lead=("Software failover &mdash; playback rigs, Waves servers, plugin hosts &mdash; instead of a rack of "
+              "switching hardware. Pilot Tone Trigger listens for a pilot tone on the path you can&rsquo;t afford to "
+              "lose, and switches the console to your backup the instant it drops: a Scene or an Action on a dLive; "
+              "a mute swap on an Avantis; a mute swap or inserts out on an SQ; Main/Alt and inserts on a WING; a "
+              "macro and a snapshot on a DiGiCo SD or Quantum. Main/backup playback with no switching hardware, and "
+              "the &ldquo;inserts out&rdquo; scene for a dead Waves server, pulled automatically."),
         features=[
             "Detects loss of a pilot tone on any critical path — playback, Waves / SoundGrid, plugin hosts, outboard",
-            "Switches the console to your backup in milliseconds — a Scene, an Action, or both",
-            "Main / backup playback with no switching hardware — an Action moves the input source from Preamp A to B",
+            "Switches the console to your backup in milliseconds — a Scene or Action on a dLive, a mute swap on an Avantis or SQ, Main/Alt and inserts on a WING, a macro and snapshot on a DiGiCo",
+            "Main / backup playback with no switching hardware — Preamp A to B on a dLive, Main/Alt on a WING, a mute swap on an Avantis or SQ",
             "Pulls the \"inserts out\" scene when SuperRack, LiveProfessor, Gig Performer or MainStage dies",
             "Signal Integrity — catches a tone that's present but damaged, and warns or fails over",
+            "Check level before doors; armed with no tone, it fails over at once",
             "Automatic failback, latch until you reset, or Flip A/B by hand",
             "Fails safe — stopping the app never fires a failover",
-            "Mac and Windows, through the free MIDI Bridge — one connection to the console for every app",
+            "Mac and Windows, through the free Console Bridge — one connection to the console for every app",
             "Full-featured 20-minute trial",
         ],
         specs=["auto-failover", "redundant playback", "Waves failover", "pilot tone", "signal integrity"],
         # Long-form page copy. Source: dylanmaudio-marketing,
-        # briefs/done/pilot-tone-trigger-copy-draft.md §3 (written against 1.1.1).
+        # briefs/done/pilot-tone-trigger-copy-draft.md §3 (written against 1.1.1), rewritten for 1.4.0.
         longform=dict(
             story=dict(
                 kicker="Why I built it",
@@ -1067,17 +1140,31 @@ PRODUCTS = {
                      "generator or your own. Any input on any interface the Mac or PC can see (Dante, SoundGrid, "
                      "MADI, Thunderbolt, USB, PCIe), on any channel."),
                     ("Fires your backup when it drops.",
-                     "A Scene recall, a console Action, or both, sent to the dLive in milliseconds. You build the "
-                     "backup once, on the console, the way you&rsquo;d build it anyway."),
+                     "Sent to the console in milliseconds, the way that desk does it. On a dLive, a Scene recall, a "
+                     "console Action, or both. On an Avantis, a mute swap &mdash; the A inputs muted and the B inputs "
+                     "unmuted, sent together &mdash; with a Scene first if you choose one. On an SQ, a mute swap, "
+                     "inserts out, or a Scene. On a WING, a Scene first, then inserts out and Main/Alt. On a DiGiCo "
+                     "SD or Quantum, a macro you build, then a snapshot by number. You build the backup once, on the "
+                     "console, the way you&rsquo;d build it anyway."),
                     ("Main and backup playback, no switching hardware.",
                      "Both playback machines feed the console directly &mdash; over Dante Virtual Soundcard, the "
-                     "SoundGrid driver, or any interface. The Action switches each channel&rsquo;s input source "
-                     "from Preamp A to B. Whatever the tracks run in &mdash; Ableton Live, Reaper, Logic, Cubase "
-                     "&mdash; makes no difference."),
+                     "SoundGrid driver, or any interface. On a dLive an Action switches each channel&rsquo;s input "
+                     "source from Preamp A to B; on a WING the inputs switch to their alt source; on an Avantis or an "
+                     "SQ the A inputs mute as the B inputs open. Whatever the tracks run in &mdash; Ableton Live, "
+                     "Reaper, Logic, Cubase &mdash; makes no difference."),
                     ("The &ldquo;inserts out&rdquo; scene, automated.",
                      "If you mix through SuperRack, SuperRack Performer, LiveProfessor, Gig Performer, MainStage "
                      "or another plugin host, you already have the Scene that bypasses every insert. Pilot Tone "
-                     "Trigger pulls it the instant the server stops passing the tone."),
+                     "Trigger pulls it the instant the server stops passing the tone. On an SQ or a WING it can take "
+                     "the inserts out itself, and put them back in on Signal OK."),
+                    ("Holds through a Scene recall.",
+                     "On an Avantis, an SQ or a WING, a Scene recall can put mutes, inserts and Main/Alt back as the "
+                     "Scene stored them, so Pilot Tone sends its side again after every recall Console Bridge hears. "
+                     "On a WING it reads each switch back and sends again any the desk didn&rsquo;t take; if it still "
+                     "isn&rsquo;t applied, the tile says &ldquo;Not applied on the desk&rdquo; in red."),
+                    ("Each console keeps its own outputs.",
+                     "Switch Console Bridge between consoles and each one stays set up. Start is refused, saying why, "
+                     "until the outputs are set up for the console it&rsquo;s on, so nothing is sent to the wrong desk."),
                     ("Checks the tone is clean, not just present.",
                      "Signal Integrity watches how much of the incoming audio actually sits at the tone&rsquo;s "
                      "frequency, so clicks, dropouts, noise, clipping and a garbled tone all show up &mdash; the "
@@ -1088,18 +1175,20 @@ PRODUCTS = {
                      "the desk never flips back onto a source that just failed. Reset won&rsquo;t fire while the "
                      "tone is still missing. Flip A/B switches by hand any time, whatever the detector thinks."),
                     ("Catches a feed that&rsquo;s already dead.",
-                     "Press Start on a path that&rsquo;s already down and it fails over immediately."),
+                     "Check level puts the chosen input on the meter for 10 seconds, so you see the tone arriving "
+                     "before you press Start. Press Start on a path that&rsquo;s already down and it fails over "
+                     "immediately."),
                     ("Fails safe.",
                      "Stopping the app, or the trial ending, sends nothing to the console. If the computer running "
                      "it dies, nothing is sent either &mdash; the show stays exactly where it was."),
                     ("Never switches late on its own.",
-                     "If MIDI Bridge or the console is briefly away, a failover goes the moment the connection is "
+                     "If Console Bridge or the console is briefly away, a failover goes the moment the connection is "
                      "back, within 10 seconds. After that it&rsquo;s held: the tile reads Failover not delivered "
                      "and the bar becomes Send failover now, so you decide whether the console should still "
                      "switch. A side the console already has is never sent again."),
                     ("Know it works before doors.",
                      "The Connection line says whether the console is reached, through the free "
-                     "<a href=\"/products/console-bridge/\">MIDI Bridge</a>. The menu-bar icon (a tray icon on "
+                     "<a href=\"/products/console-bridge/\">Console Bridge</a>. The menu-bar icon (a tray icon on "
                      "Windows) shows tone present, tone lost, degraded, and restored but still on the backup, and "
                      "pulses amber while the console can&rsquo;t be reached."),
                     ("Gentle on the show interface.",
@@ -1113,26 +1202,34 @@ PRODUCTS = {
             who=dict(
                 kicker="Who uses it",
                 paras=[
-                    "Playback engineers and techs running tracks into a dLive; FOH and monitor engineers mixing "
-                    "through Waves or a native plugin host; theatre and worship productions with a backup machine "
-                    "and nobody spare to watch it. It needs a dLive, a Mac or a Windows PC on the network with "
-                    "the free MIDI Bridge, and the backup path already patched to the console.",
+                    "Playback engineers and techs running tracks into a dLive, an Avantis, an SQ, a WING or a "
+                    "DiGiCo; FOH and monitor engineers mixing through Waves or a native plugin host; theatre and "
+                    "worship productions with a backup machine and nobody spare to watch it. It needs one of those "
+                    "consoles, a Mac or a Windows PC on the network with the free Console Bridge, and the backup "
+                    "path already patched to the console.",
                 ],
             ),
             faq=dict(
                 kicker="Questions",
                 items=[
                     ("Does this replace a Radial SW8 or an iConnectivity PlayAUDIO?",
-                     "For a dLive, yes &mdash; that&rsquo;s what it&rsquo;s for. Those boxes switch analog outputs "
-                     "upstream of any console, and if that&rsquo;s what you need, they&rsquo;re the right tool. "
-                     "Pilot Tone Trigger switches at the console instead, so it costs nothing in hardware, works "
-                     "with digital sources, and needs the backup path patched to spare inputs."),
+                     "On a console it works with, yes &mdash; that&rsquo;s what it&rsquo;s for. Those boxes switch "
+                     "analog outputs upstream of any console, and if that&rsquo;s what you need, they&rsquo;re the "
+                     "right tool. Pilot Tone Trigger switches at the console instead, so it costs nothing in "
+                     "hardware, works with digital sources, and needs the backup path patched to spare inputs."),
+                    ("Which consoles does it work with?",
+                     "The Allen &amp; Heath dLive, Avantis and SQ, the Behringer WING, and the DiGiCo SD and Quantum, "
+                     "through Console Bridge 1.5.0 or later. The Avantis and the SQ have no Actions, so there a "
+                     "failover is a mute swap (on the SQ, inserts out too), with a Scene if you choose one. "
+                     "<a href=\"/#contact\">Tell me</a> which desk you&rsquo;d like next. (Time Code Tool already "
+                     "works with anything.)"),
                     ("My playback comes in over Dante Virtual Soundcard. Can hardware switchers handle that?",
                      "Not the analog ones. This can: the tone is just another channel, and the switch happens on "
                      "the console."),
                     ("What happens when the Waves server crashes mid-show?",
-                     "If it stops passing the tone, Pilot Tone Trigger fires the Scene you&rsquo;ve built with every "
-                     "insert out. Audio carries on through the console; nobody has to find the panic button."),
+                     "If it stops passing the tone, Pilot Tone Trigger pulls the backup you built: the Scene with "
+                     "every insert out, the inserts themselves on an SQ or a WING, or your macro on a DiGiCo. Audio "
+                     "carries on through the console; nobody has to find the panic button."),
                     ("Isn&rsquo;t another computer just another thing that can fail?",
                      "If Pilot Tone Trigger stops &mdash; or the computer does &mdash; nothing is sent, and the console "
                      "stays on the main rig exactly as it was. It can only ever fire the backup you built."),
@@ -1140,19 +1237,13 @@ PRODUCTS = {
                      "The detector&rsquo;s defaults are a 50 ms dropout hold and a 30 ms envelope release, so the "
                      "switch is sent in milliseconds. A measured end-to-end figure on a console is coming."),
                     ("What does it need?",
-                     "A dLive, a Mac or a Windows PC on the console&rsquo;s network with the free MIDI Bridge "
-                     "(1.4.5 or later), a pilot-tone feed into any audio input, and the backup &mdash; a Scene, an "
-                     "Action, or both &mdash; built on the console."),
-                    ("Does it work with other consoles?",
-                     "The dLive is the first console, not the only one &mdash; more consoles, from more "
-                     "manufacturers, are on the way. Users already report it works on Allen &amp; Heath "
-                     "Avantis with Scene recall &mdash; Actions are a dLive feature &mdash; though I "
-                     "haven&rsquo;t tested that myself yet. <a href=\"/#contact\">Register your interest</a> "
-                     "and say which desk you&rsquo;d like next. (Time Code Tool already works with anything.)"),
+                     "One of those consoles, a Mac or a Windows PC on the console&rsquo;s network with the free "
+                     "Console Bridge (1.5.0 or later), a pilot-tone feed into any audio input, and the backup built "
+                     "on the console."),
                     ("Windows? Intel Macs?",
                      "Both. Pilot Tone Trigger runs on Windows 10 and 11 (64-bit), in the system tray, and on Apple "
                      "Silicon and Intel Macs with macOS 11 or later. On Windows it reaches the console through "
-                     "MIDI Bridge for Windows, and Dante Virtual Soundcard channels show as DVS Receive and DVS "
+                     "Console Bridge for Windows, and Dante Virtual Soundcard channels show as DVS Receive and DVS "
                      "Transmit. A licence&rsquo;s two activations can be on a Mac or a PC."),
                     ("Does it phone home?",
                      "No analytics, no telemetry. Activating the licence is the only network call; Check for updates "

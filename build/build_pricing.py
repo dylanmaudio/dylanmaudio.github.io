@@ -9,8 +9,9 @@ it here in the same commit.
 
 Console Control and Show Recorder are "coming" with no price until the
 operator publishes one (their launch adds the price here and on the cards).
-The dLive Menubar Utilities bundle is renamed Console Menubar Utilities on
-8 Dec, with Console Bridge: not before.
+The dLive Menubar Utilities bundle became Console Menubar Utilities on
+Console Bridge's release day (brief website-release-day-dec-2026 §5), same
+price; its buy slug stays dlive-menubar.
 """
 import common as C
 import build_404 as NF
@@ -24,12 +25,12 @@ COMING = ("console-control", "show-recorder", "mitrokicks")
 
 # The homepage's two bundle cards (build_site.py), same names, prices and words.
 BUNDLES = [
-    ("dLive Menubar Utilities", "$69", "$78",
-     "Talk Light Trigger + Pilot Tone Trigger, plus MIDI Bridge &mdash; the dLive menu-bar set, on Mac and Windows. "
-     "One key unlocks both paid apps.", "dlive-menubar"),
+    ("Console Menubar Utilities", "$69", "$78",
+     "Talk Light Trigger + Pilot Tone Trigger, with the free Console Bridge connecting them to your console &mdash; "
+     "on Mac and Windows. One key unlocks both paid apps.", "dlive-menubar"),
     ("All Menubar Utilities", "$109", "$147",
      "Every menu-bar app &mdash; Talk Light Trigger, Pilot Tone Trigger and Time Code Tool &mdash; in one licence, "
-     "on Mac and Windows. One key unlocks all three paid apps; MIDI Bridge is free for everyone.", "all-menubar"),
+     "on Mac and Windows. One key unlocks all three paid apps; Console Bridge is free for everyone.", "all-menubar"),
 ]
 
 CSS = r"""

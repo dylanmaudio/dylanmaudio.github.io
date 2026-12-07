@@ -346,20 +346,20 @@ __SEO__
     <div class="apps">
       <article class="card">
         <div class="card-top">
-          <img class="app-icon" src="assets/midi-bridge.png" alt="MIDI Bridge app icon" width="56" height="56" />
-          <div><h3>MIDI Bridge<span class="abbr">FREE</span></h3><span class="tag free">Free</span></div>
+          <img class="app-icon" src="assets/midi-bridge.png" alt="Console Bridge app icon" width="56" height="56" />
+          <div><h3>Console Bridge<span class="abbr">FREE</span></h3><span class="tag free">Free</span></div>
         </div>
-        <p>Free MIDI between your Mac or PC and the dLive, with real connection status, errors in words, and a live MIDI Monitor that reads every fader, mute, Scene, EQ and send in console language instead of hex. One connection the other apps share &mdash; and full Stream Deck control of the dLive, with the console&rsquo;s state on the keys.</p>
-        <div class="specs"><span class="spec">MIDI over TCP</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
+        <p><strong>Console Bridge (formerly MIDI Bridge): one control link between your show computer and your console.</strong> Eight consoles from four makers &mdash; Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves LV1 &mdash; with real connection status and errors in words. One connection the other apps share &mdash; and on the dLive, full Stream Deck control, with the console&rsquo;s state on the keys.</p>
+        <div class="specs"><span class="spec">8 consoles</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
         <div class="card-foot"><span class="price free">Free</span><a href="products/console-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
 
       <article class="card">
         <div class="card-top">
           <img class="app-icon" src="assets/talk-light-trigger.png" alt="Talk Light Trigger app icon" width="56" height="56" />
-          <div><h3>Talk Light Trigger<span class="abbr">TLT</span></h3><span class="tag">dLive</span></div>
+          <div><h3>Talk Light Trigger<span class="abbr">TLT</span></h3><span class="tag">Multi-console</span></div>
         </div>
-        <p>Someone talks on the shout bus and your dLive&rsquo;s own surface lights flash, so you know to put the headphones on. A talkback, shout or call light with nothing to rig; one SoftKey to cancel.</p>
+        <p>Someone talks on the shout bus and your console&rsquo;s own lights flash, so you know to put the headphones on: the dLive or Avantis surface, the SQ&rsquo;s light bar, the WING&rsquo;s LEDs, a DiGiCo&rsquo;s macros. A talkback, shout or call light with nothing to rig, cancelled from the desk.</p>
         <div class="specs"><span class="spec">signal &rarr; trigger</span><span class="spec">tally</span><span class="spec">menu bar</span></div>
         <div class="card-foot"><span class="price">$19</span><a href="products/talk-light-trigger/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
@@ -367,9 +367,9 @@ __SEO__
       <article class="card">
         <div class="card-top">
           <img class="app-icon" src="assets/pilot-tone-trigger.png" alt="Pilot Tone Trigger app icon" width="56" height="56" />
-          <div><h3>Pilot Tone Trigger<span class="abbr">PTT</span></h3><span class="tag">dLive</span></div>
+          <div><h3>Pilot Tone Trigger<span class="abbr">PTT</span></h3><span class="tag">Multi-console</span></div>
         </div>
-        <p>A pilot tone drops — a playback machine, a Waves server, a plugin host — and your dLive switches to the backup you already built: main/backup playback or the "inserts out" scene, with no switching hardware.</p>
+        <p>A pilot tone drops — a playback machine, a Waves server, a plugin host — and your console switches to the backup you already built: main/backup playback or the "inserts out" scene, with no switching hardware. On the dLive, Avantis, SQ, WING and DiGiCo SD and Quantum.</p>
         <div class="specs"><span class="spec">tone detect</span><span class="spec">auto-failover</span><span class="spec">Waves failover</span></div>
         <div class="card-foot"><span class="price">$59</span><a href="products/pilot-tone-trigger/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
@@ -387,11 +387,11 @@ __SEO__
 
     <div class="bundles">
       <div class="bundle">
-        <div class="b-main"><h4>dLive Menubar Utilities <span class="save">Save $9</span></h4><p>Talk Light Trigger + Pilot Tone Trigger, plus MIDI Bridge &mdash; the dLive menu-bar set, on Mac and Windows. One key unlocks both paid apps.</p></div>
+        <div class="b-main"><h4>Console Menubar Utilities <span class="save">Save $9</span></h4><p>Talk Light Trigger + Pilot Tone Trigger, with the free Console Bridge connecting them to your console &mdash; on Mac and Windows. One key unlocks both paid apps.</p></div>
         <div class="b-buy"><div class="b-price"><span class="was">$78</span> $69</div><a href="__BUY_DLIVE_MENUBAR__" class="card-link">Get bundle <span class="arw">&rarr;</span></a></div>
       </div>
       <div class="bundle best">
-        <div class="b-main"><h4>All Menubar Utilities <span class="save">Best value &middot; save $38</span></h4><p>Every menu-bar app &mdash; TLT, PTT and Time Code Tool &mdash; in one licence, on Mac and Windows. One key unlocks all three paid apps; MIDI Bridge is free for everyone.</p></div>
+        <div class="b-main"><h4>All Menubar Utilities <span class="save">Best value &middot; save $38</span></h4><p>Every menu-bar app &mdash; TLT, PTT and Time Code Tool &mdash; in one licence, on Mac and Windows. One key unlocks all three paid apps; Console Bridge is free for everyone.</p></div>
         <div class="b-buy"><div class="b-price"><span class="was">$147</span> $109</div><a href="__BUY_ALL_MENUBAR__" class="card-link" style="color: var(--green);">Get bundle <span class="arw">&rarr;</span></a></div>
       </div>
     </div>

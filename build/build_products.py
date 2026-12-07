@@ -432,10 +432,11 @@ def console_select():
             f'<option value="" selected>Your console (optional)</option>{opts}</select>')
 
 
-def signup_dialog(slug, p):
+def signup_dialog(slug, p, kind=None, dl=None):
     """The one sign-up dialog a page's [data-signup] buttons open. Its consent
-    text ([data-consent], verbatim) is what /subscribe records as consent."""
-    kind = signup_kind(slug, p)
+    text ([data-consent], verbatim) is what /subscribe records as consent.
+    The beta pages pass kind="beta" and the beta's files (C.BETAS)."""
+    kind = kind or signup_kind(slug, p)
     if not kind:
         return ""
     n = p["name"]
@@ -447,13 +448,13 @@ def signup_dialog(slug, p):
         consent = "I&rsquo;ll email you launch news. Unsubscribe any time."
         done = (f"You&rsquo;re on the list. A confirmation is on its way to <b></b>.")
     else:
-        what = "the download" if kind == "free" else "the free trial"
-        h = f"Download {n}" if kind == "free" else f"Try {n} free"
+        what = {"free": "the download", "trial": "the free trial", "beta": "the beta"}[kind]
+        h = {"free": f"Download {n}", "trial": f"Try {n} free", "beta": f"Download the {n} beta"}[kind]
         lede = f"Where should I send {what}?"
-        go = "Send me the download" if kind == "free" else "Send me the trial"
+        go = {"free": "Send me the download", "trial": "Send me the trial", "beta": "Send me the beta"}[kind]
         consent = ("I&rsquo;ll email you the download." if box else
                    "I&rsquo;ll email you the download, and update and launch news. Unsubscribe any time.")
-        dl = C.DOWNLOADS.get(slug) or {}
+        dl = dl or C.DOWNLOADS.get(slug) or {}
         links = "".join(f'<a class="btn btn-ghost" data-os="{k}" href="{dl[k]}">Download for {lbl}</a>'
                         for k, lbl in (("mac", "Mac"), ("win", "Windows")) if dl.get(k))
         done = ((f"Your download should start now. The link is in your inbox too, at <b></b>."

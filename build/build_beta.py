@@ -34,9 +34,12 @@ import build_products as P
 
 SLUG = "cc-beta"
 PRODUCT = C.PRODUCTS["console-control"]
-VERSION = "0.4.2 BETA"           # with Console Bridge 1.5.0-beta.8, a second file on the store page (0.4.2 to testers 30 Nov 2026)
-BETA_UNTIL = "1 January 2027"     # from 0.3.15 (#499); setup.py BETA_UNTIL 2027-01-01 for 0.4.2 too
-DOWNLOAD = C.CHECKOUT["console-control-beta"]
+# The build, its files and its second download: C.BETAS (GitHub Releases, from
+# 8 Dec 2026, in place of the Lemon Squeezy checkout).
+BETA = C.BETAS["console-control"]
+VERSION = BETA["version"] + " BETA"   # 0.4.4, built 7 Dec 2026 from apps main 44158d48
+BETA_UNTIL = BETA["until"]            # from 0.3.15 (#499); setup.py BETA_UNTIL 2027-01-01
+BRIDGE, BRIDGE_HREF = C.beta_bridge("console-control")   # "Console Bridge 1.5.0", its download page
 # The carousel: the beta product's own store set, in assets/cards/console-control-beta/,
 # copied there by dylanmaudio-marketing store-assets/publish_site_cards.py.
 CARDS = "console-control-beta"
@@ -48,15 +51,18 @@ QUICK_REF = "/guides/console-control-quick-reference.pdf"
 # ---------------------------------------------------------------- the guide
 # (heading, detail) - detail may carry HTML.
 
-NEW = [  # Since 0.3.15, the testers' build until 30 Nov: the CHANGELOG entries v0.3.18 (0.3.16 and 0.3.17
-         # folded in), v0.4.0, v0.4.1 and v0.4.2 as built (apps repo origin/main bde6f1ba), in this thread's
-         # selection (30 Nov). No 1.0 date, no price.
+NEW = [  # Since 0.3.15: the CHANGELOG entries v0.3.18 (0.3.16 and 0.3.17 folded in) to v0.4.4 as built
+         # (apps main 44158d48, 7 Dec). Left out: 0.4.3's monthly licence (no price on this page) and 0.4.4's
+         # Companion dialog keys (module 1.2.0, not in Companion's store yet). No 1.0 date, no price.
     ("MIDI Bridge is now Console Bridge.",
-     "Install Console Bridge 1.5.0-beta.8, the second download with this one. Your settings and Start at login "
+     "Install " + BRIDGE + ", a separate download. Your settings and Start at login "
      "carry over, and its MIDI ports keep their names. On a dLive it reads the desk&rsquo;s scene names and MIDI "
      "Actions each time it connects, so Sync from Console (<kbd>⌃⌥R</kbd>) now brings them in with the channel "
      "names and colours, and no show file needs importing. Import Console Show File&hellip; has moved to the "
      "Console menu, for preparing away from the desk. (0.3.18, 0.4.0, 0.4.1)"),
+    ("Each cue goes out once.",
+     "A cue placed between two frames, such as one snapped to a beat, could be sent two or three times as it "
+     "played. A Scene or a fader set twice did no harm, but an Action or an Aux MIDI GO could act twice. (0.4.3)"),
     ("A cue right after a fade fires.",
      "With the console lead above 0, a fader cue just after a fade on the same track could be undone as it was "
      "sent, so it seemed not to fire. A holding cue you added to get round it can stay. A take recorded while "
@@ -99,15 +105,16 @@ NEW = [  # Since 0.3.15, the testers' build until 30 Nov: the CHANGELOG entries 
      "size it. Reference out (<kbd>⌘⇧M</kbd>, or REF on the transport) mutes every reference track in one press. "
      "(0.3.18, 0.4.1)"),
     ("And smaller things.",
-     "Show Recorder 0.3.1 or later, open beside it, can print this show&rsquo;s markers and regions on its takes. "
+     "Show Recorder 0.3.3 or later, open beside it, prints this show&rsquo;s markers and regions on its takes, "
+     "placed from Console Control&rsquo;s playhead, so the recording needs no timecode. "
      "Export Audio&hellip; can write the Mix, the LTC and the Click as three files. A track&rsquo;s Colour&hellip; "
      "offers the console&rsquo;s own strip colours. <kbd>⌥</kbd>-drag erases cues, and <kbd>⌥</kbd>-click "
-     "deletes one. (0.4.0, 0.4.1)"),
+     "deletes one. (0.4.0, 0.4.1, 0.4.3)"),
 ]
 
 FIRST_SESSION = [
     ("Start Console Bridge",
-     "1.5.0-beta.8, a second download with this one, set to your console. Console Control talks to the console through it. Wait "
+     BRIDGE.replace("Console Bridge ", "") + ", a separate download, set to your console. Console Control talks to the console through it. Wait "
      "for the green line at the bottom of the window."),
     ("Choose the console",
      "Settings (<kbd>⌘,</kbd>) &rarr; MIDI &rarr; Console: the desk Console Bridge is set to. On a dLive, match the "
@@ -230,7 +237,7 @@ THE_BETA = [
     ("A show is never interrupted.",
      "The date is only checked when the app starts, so a show that runs past midnight carries on."),
     ("You need Console Bridge and a current Mac.",
-     "Console Bridge 1.5.0-beta.8, a second download with this one. macOS 11 or later, Apple Silicon or Intel. Companion and a "
+     BRIDGE + ", a separate download. macOS 11 or later, Apple Silicon or Intel. Companion and a "
      "Stream Deck if you want keys. No analytics, no telemetry."),
 ]
 
@@ -288,10 +295,39 @@ def keys(rows):
     return f'<div class="keys">{body}</div>'
 
 
+def form_on():
+    """The beta's Download button opens the sign-up form (kind "beta") when
+    LIST_KINDS has "beta" (the operator's call, 8 Dec); else it links the
+    beta's download page."""
+    return bool(C.LIST_ENDPOINT) and "beta" in C.LIST_KINDS
+
+
+def download_btn(slug, label="Download the beta &mdash; free"):
+    if form_on():
+        return f'<button type="button" class="btn btn-primary" data-signup>{label} <span class="arw">&rarr;</span></button>'
+    return f'<a href="{C.beta_download_page(slug)}" class="btn btn-primary">{label} <span class="arw">&rarr;</span></a>'
+
+
+def signup_bits(slug, p):
+    """(css, dialog, js) for the beta's sign-up form, or empty strings."""
+    if not form_on():
+        return "", "", ""
+    return (P.SIGNUP_CSS, P.signup_dialog(slug, p, kind="beta", dl=C.BETAS[slug]),
+            "\n  " + P.SIGNUP_JS.replace("__LIST_ENDPOINT__", C.LIST_ENDPOINT))
+
+
+def get_line(slug, name):
+    """How the download works, for the beta note."""
+    if form_on():
+        return (f"Leave your email and the download starts; the link comes by email too, and it always gets you "
+                f"the current beta. <b>Check for Updates</b> in the app tells you when a new one is out.")
+    return (f"The download is free, with no sign-up, and <b>Check for Updates</b> in the app tells you when a new "
+            f"beta is out.")
+
+
 def ctas(discord_label="Beta feedback"):
-    return (f'<a href="{DOWNLOAD}" target="_blank" rel="noopener" class="btn btn-primary">Download the beta &mdash; free '
-            f'<span class="arw">&rarr;</span></a>'
-            f'<a href="{QUICK_REF}" class="btn btn-ghost" target="_blank" rel="noopener">Quick Reference (PDF) &#8599;</a>'
+    return (download_btn("console-control")
+            + f'<a href="{QUICK_REF}" class="btn btn-ghost" target="_blank" rel="noopener">Quick Reference (PDF) &#8599;</a>'
             f'<a href="{MANUAL}" class="btn btn-ghost" target="_blank" rel="noopener">Reference Manual (PDF) &#8599;</a>'
             f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} '
             f'{discord_label}</a>')
@@ -304,17 +340,18 @@ def build():
     desc = (f"The {name} beta: timecode show automation for your console, free until {BETA_UNTIL}. "
             "What it does, what's new, how to get it, and your first session.")
     seo = C.seo_head(f"{SLUG}/", title, desc, image=f"assets/{p['icon']}", noindex=True)
+    su_css, su_dialog, su_js = signup_bits("console-control", p)
     features = "".join(f"<li>{P.CK}<span>{f}</span></li>" for f in p["features"])
     glance = [("Version", VERSION), ("Beta until", BETA_UNTIL), ("Price", "Free during the beta"),
               ("Platform", "macOS 11+"), ("Chip", "Apple Silicon &amp; Intel"), ("Console", "dLive &middot; SQ &middot; Avantis &middot; Qu &middot; Wing &middot; DiGiCo SD &middot; LV1"),
-              ("Needs", "Console Bridge 1.5.0-beta.8, a second download with this one"),
+              ("Needs", f'<a href="{BRIDGE_HREF}" style="color:var(--blue)">{BRIDGE}</a>, a separate download'),
               ("Stream Deck", '<a href="/products/companion/" style="color:var(--blue)">via Companion</a>')]
     glance_rows = "".join(f'<div class="srow"><span class="k">{k}</span><span class="v">{v}</span></div>'
                           for k, v in glance)
 
     guide = "".join([
         block(kick("New since 0.3.15")
-              + "<p>0.3.18 to 0.4.2: MIDI Bridge becomes Console Bridge, the reference tracks get Show "
+              + "<p>0.3.18 to 0.4.4: MIDI Bridge becomes Console Bridge, the reference tracks get Show "
                 "Recorder&rsquo;s editing, Processing is redrawn, and a run of fixes found at shows makes it "
                 "safer. The full list comes with the download.</p>"
               + items(NEW), "new"),
@@ -356,7 +393,7 @@ def build():
 <title>{title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {seo}
-<style>{P.CSS}{CSS}</style>
+<style>{P.CSS}{CSS}{su_css}</style>
 </head>
 <body class="product">
 {P.nav("software")}
@@ -373,10 +410,9 @@ def build():
     </div>
     <p class="p-tagline">{p['tagline']} Free to try until {BETA_UNTIL}.</p>
     <div class="p-cta-row">{ctas()}</div>
-    <p class="beta-note">The download is a free checkout on the store: the links come by email, and I&rsquo;ll email
-      you when a new beta is out. <b>Already a tester?</b> The newest beta is in <a href="/orders/">your order</a>:
-      sign in with the email you used, with no second checkout. <b>Console Bridge 1.5.0-beta.8 (formerly MIDI Bridge) comes with it, as a second download</b>: every cue
-      reaches the console through it, so install that too.
+    <p class="beta-note">{get_line("console-control", name)} <b>Already a tester?</b> Install the new one over
+      it: your settings and shows stay as they are. <b>Install <a href="{BRIDGE_HREF}">{BRIDGE}</a> (formerly MIDI
+      Bridge) too</b>: every cue reaches the console through it.
       Then see <a href="#new">what&rsquo;s new</a>, or start with <a href="#start">your first session</a>. The full
       <a href="{MANUAL}" target="_blank" rel="noopener">Reference Manual</a> and the
       <a href="{QUICK_REF}" target="_blank" rel="noopener">Quick Reference</a> are PDFs, also in the disk image.</p>
@@ -410,10 +446,10 @@ def build():
 </div></section>
 
 {P.FOOTER}
-
+{su_dialog}
 <script>
   {C.UTM_PASS_JS}
-  {P.GALLERY_JS}
+  {P.GALLERY_JS}{su_js}
 </script>
 </body>
 </html>"""

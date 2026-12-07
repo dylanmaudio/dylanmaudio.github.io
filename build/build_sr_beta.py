@@ -33,9 +33,12 @@ import build_beta as B          # the guide's building blocks and styles, shared
 SLUG = "sr-beta"
 NAME = "Show Recorder"
 ICON = "show-recorder.png"
-VERSION = "0.3.2 BETA"           # with Console Bridge 1.5.0-beta.8, a second file on the store page (to testers 30 Nov 2026)
-BETA_UNTIL = "1 January 2027"    # from 0.2.17 (its CHANGELOG); 0.3.2 keeps it (setup.py BETA_UNTIL 2027-01-01)
-DOWNLOAD = C.CHECKOUT["show-recorder-beta"]
+# The build, its files and its second download: C.BETAS (GitHub Releases, from
+# 8 Dec 2026, in place of the Lemon Squeezy checkout).
+BETA = C.BETAS["show-recorder"]
+VERSION = BETA["version"] + " BETA"   # 0.3.4, built 7 Dec 2026 from apps main 44158d48
+BETA_UNTIL = BETA["until"]            # from 0.2.17 (its CHANGELOG); setup.py BETA_UNTIL 2027-01-01
+BRIDGE, BRIDGE_HREF = C.beta_bridge("show-recorder")   # "Console Bridge 1.5.0", its download page
 CARDS = "show-recorder-beta"
 FEEDBACK = "mailto:dylan@dylanmaudio.com?subject=Show%20Recorder%20beta"
 MANUAL = "/guides/show-recorder-reference-manual.pdf"
@@ -58,8 +61,24 @@ FEATURES = [
 # ---------------------------------------------------------------- the guide
 # The beta slides' copy (dylanmaudio-marketing store-assets/build_sr_beta_slides.py).
 
-NEW = [  # 0.3.2 against 0.2.17 (what testers held): the CHANGELOGs of 0.2.18 to 0.3.2 as built (origin/main
-         # bde6f1ba), cut down for testers, 30 Nov 2026. Matches the beta slides' "New since 0.2.17".
+NEW = [  # Since 0.2.17: the CHANGELOGs of 0.2.18 to 0.3.4 as built (apps main 44158d48, 7 Dec), cut down
+         # for testers. 0.3.3 and 0.3.4 added 8 Dec; the beta slides' "New since 0.2.17" stops at 0.3.2.
+    ("Clip fades.",
+     "Select a clip, or hover over it, and drag the square at a top corner to fade it in or out. On a stereo "
+     "clip the fade is heard on both sides, and moving or trimming one while it plays moves both. (0.3.3, 0.3.4)"),
+    ("The Mixer&rsquo;s changes are saved again.",
+     "Since 0.3.2, a change to a channel&rsquo;s EQ or compressor in the Mixer didn&rsquo;t count as unsaved, so "
+     "autosave skipped it and it was lost unless you saved with <kbd>⌘S</kbd>. Now it&rsquo;s saved, quitting "
+     "warns, and it can be undone. The channel EQ&rsquo;s curve is drawn again. (0.3.4)"),
+    ("Keys that work with a window open.",
+     "The marker key, Play / Stop, Record and Go to start work while an EQ or compressor window is open. Escape "
+     "that clears a selection no longer leaves full screen. With a time selection, <kbd>&larr;</kbd> and "
+     "<kbd>&rarr;</kbd> put the playhead on its start and end. (0.3.3, 0.3.4)"),
+    ("Sub-Mixer and Sync, simpler.",
+     "Any track can move into Sub-Mixer and Sync from its right-click menu, and back, keeping its patch and clips. "
+     "A new interface there (AirPods, say) starts the Master on its outputs 1 and 2, and AirPods Pro can be chosen "
+     "and stay chosen. Turning it off no longer moves the mix, click and LTC onto the multitrack interface&rsquo;s "
+     "outputs, where they could play into the desk: they wait to be patched. (0.3.3, 0.3.4)"),
     ("Before you update.",
      "Show Recorder no longer makes a MIDI port when it opens. If another app sends it MTC or MMC, turn on "
      "<b>Settings &rarr; MIDI &rarr; Make Show Recorder MIDI In</b>; hearing the desk through Console Bridge "
@@ -75,11 +94,11 @@ NEW = [  # 0.3.2 against 0.2.17 (what testers held): the CHANGELOGs of 0.2.18 to
      "Release choice: choosing a time turns it off. (0.3.2)"),
     ("One clip at a time.",
      "Where takes overlap, only the top clip plays now. Double-click a clip to select its span; "
-     "<b>Loop Clip</b> is on its right-click menu. (0.3.0) Fades on clips can&rsquo;t be made in this beta: "
-     "they come in the next one."),
+     "<b>Loop Clip</b> is on its right-click menu. (0.3.0)"),
     ("Console Control&rsquo;s songs on your takes.",
-     "With Console Control 0.4.1 or later open on the same Mac, a take on timecode gets the regions and markers of "
-     "its open show, each at its frame. Choose which in <b>Settings &rarr; Markers</b>. (0.3.1)"),
+     "With Console Control open on the same Mac, a take gets the regions and markers of its open show, each at "
+     "its frame. With Console Control 0.4.3 or later they&rsquo;re placed from its playhead, so the take needs no "
+     "timecode. Choose which in <b>Settings &rarr; Markers</b>. (0.3.1, 0.3.3)"),
     ("When the disk or the interface misbehaves.",
      "A failing or full disk leaves silence where audio was lost, with a marker and Stop naming what and how long. "
      "If the interface&rsquo;s sample rate changes mid-take, the take ends there and a new one carries on. After "
@@ -97,7 +116,8 @@ NEW = [  # 0.3.2 against 0.2.17 (what testers held): the CHANGELOGs of 0.2.18 to
      "still records and plays. <kbd>&#8997;</kbd>-drag across the marker strip to erase markers. (0.3.1, 0.3.2)"),
     ("More ways out.",
      "Export each selected clip as its own file. Add an LTC reference file beside the mix. Solo tracks in the "
-     "export mix with the Mixer&rsquo;s S, and see roughly how long an export has left. (0.3.1, 0.3.2)"),
+     "export mix with the Mixer&rsquo;s S, and see roughly how long an export has left. The Export window opens "
+     "on what you used last time, its folder included. (0.3.1, 0.3.2, 0.3.4)"),
     ("From the console and the deck.",
      "In New Session from the console, make any channel stereo with the next, and drag down the list to tick many "
      "at once. Much more from a Companion deck or an OSC controller: the pages, the side panel, Arm all, Find "
@@ -128,7 +148,7 @@ FIRST_SESSION = [
      "console."),
     ("Bring in the console&rsquo;s names",
      "<b>Sync from Console</b> (<kbd>⌃⌥R</kbd>) reads every channel&rsquo;s name and colour from a dLive, an SQ, "
-     "a Wing or a DiGiCo SD, through the Console Bridge 1.5 beta (a second download with this one), and shows what would change first."),
+     "a Wing or a DiGiCo SD, through " + BRIDGE + " (a separate download), and shows what would change first."),
     ("Patch",
      "Select tracks, type the first channel, then <b>Inputs</b> to cascade them, or click and drag in the Patch "
      "Matrix."),
@@ -244,15 +264,14 @@ THE_BETA = [
     ("A show is never interrupted.",
      "The date is checked once, at launch: a session that runs past midnight on the last day keeps recording."),
     ("You need a Mac and an audio interface.",
-     "macOS 11 or later, Apple Silicon or Intel. Any interface the Mac sees: Dante, MADI, USB. Console Bridge "
-     "1.5.0-beta.8, a second download with this one, for the console features. No analytics, no telemetry."),
+     "macOS 11 or later, Apple Silicon. Any interface the Mac sees: Dante, MADI, USB. " + BRIDGE + ", a "
+     "separate download, for the console features. No analytics, no telemetry."),
 ]
 
 
 def ctas(discord_label="Beta feedback"):
-    return (f'<a href="{DOWNLOAD}" target="_blank" rel="noopener" class="btn btn-primary">Download the beta &mdash; free '
-            f'<span class="arw">&rarr;</span></a>'
-            f'<a href="{QUICK_REF}" class="btn btn-ghost" target="_blank" rel="noopener">Quick Reference (PDF) &#8599;</a>'
+    return (B.download_btn("show-recorder")
+            + f'<a href="{QUICK_REF}" class="btn btn-ghost" target="_blank" rel="noopener">Quick Reference (PDF) &#8599;</a>'
             f'<a href="{MANUAL}" class="btn btn-ghost" target="_blank" rel="noopener">Reference Manual (PDF) &#8599;</a>'
             f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} '
             f'{discord_label}</a>')
@@ -264,18 +283,19 @@ def build():
     desc = (f"The {NAME} beta: multitrack recording for live shows, free until {BETA_UNTIL}. "
             "What it does, how to get it, and your first session.")
     seo = C.seo_head(f"{SLUG}/", title, desc, image=f"assets/{ICON}", noindex=True)
+    su_css, su_dialog, su_js = B.signup_bits("show-recorder", p)
     features = "".join(f"<li>{P.CK}<span>{f}</span></li>" for f in FEATURES)
     glance = [("Version", VERSION), ("Beta until", BETA_UNTIL), ("Price", "Free during the beta"),
-              ("Platform", "macOS 11+"), ("Chip", "Apple Silicon and Intel"),
+              ("Platform", "macOS 11+"), ("Chip", "Apple Silicon"),
               ("Interfaces", "Any the Mac sees: Dante, MADI, USB"),
               ("Console", "Any; names and scenes from the dLive, SQ, Wing and DiGiCo SD"),
-              ("Needs", "Console Bridge 1.5.0-beta.8, a second download, for the console features")]
+              ("Needs", f'<a href="{BRIDGE_HREF}" style="color:var(--blue)">{BRIDGE}</a>, a separate download, for the console features')]
     glance_rows = "".join(f'<div class="srow"><span class="k">{k}</span><span class="v">{v}</span></div>'
                           for k, v in glance)
 
     guide = "".join([
         B.block(B.kick("New since 0.2.17")
-                + "<p>In 0.2.18 to 0.3.2. The full list comes with the download.</p>" + B.items(NEW), "new"),
+                + "<p>In 0.2.18 to 0.3.4. The full list comes with the download.</p>" + B.items(NEW), "new"),
         B.block(B.kick("What it is")
                 + "<p>A multitrack recorder for front of house, from any console through any audio interface. Built "
                   "to be left running for a whole show and trusted, with the after-show work in the same window.</p>"
@@ -319,7 +339,7 @@ def build():
 <title>{title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {seo}
-<style>{P.CSS}{B.CSS}</style>
+<style>{P.CSS}{B.CSS}{su_css}</style>
 </head>
 <body class="product">
 {P.nav("software")}
@@ -335,11 +355,9 @@ def build():
     </div>
     <p class="p-tagline">{TAGLINE} Free to try until {BETA_UNTIL}.</p>
     <div class="p-cta-row">{ctas()}</div>
-    <p class="beta-note">The download is a free checkout on the store: the links come by email, and <b>Check for
-      Updates</b> in the app tells you when a new beta is out. <b>Already a tester?</b> The newest beta is in
-      <a href="/orders/">your order</a>: sign in with the email you used, with no second checkout. For the console features &mdash; names, colours
-      and scenes from the desk &mdash; <b>Console Bridge 1.5.0-beta.8 (formerly MIDI Bridge) comes with it, as a
-      second download</b>: install that too.
+    <p class="beta-note">{B.get_line("show-recorder", NAME)} <b>Already a tester?</b> Install the new one over it:
+      your settings and sessions stay as they are. For the console features &mdash; names, colours and scenes from
+      the desk &mdash; <b>install <a href="{BRIDGE_HREF}">{BRIDGE}</a> (formerly MIDI Bridge) too</b>.
       Then see <a href="#new">what&rsquo;s new</a>, or start with <a href="#start">your first session</a>. The
       <a href="{QUICK_REF}" target="_blank" rel="noopener">Quick Reference</a> and the full
       <a href="{MANUAL}" target="_blank" rel="noopener">Reference Manual</a> are PDFs, also in the disk image.</p>
@@ -373,10 +391,10 @@ def build():
 </div></section>
 
 {P.FOOTER}
-
+{su_dialog}
 <script>
   {C.UTM_PASS_JS}
-  {P.GALLERY_JS}
+  {P.GALLERY_JS}{su_js}
 </script>
 </body>
 </html>"""

@@ -110,7 +110,53 @@ def page(slug):
     return head + main_html(slug, p, d) + tail
 
 
+def beta_main_html(slug, p, b):
+    """/download/<slug>-beta/: the beta's files and its second download."""
+    name = htmlmod.escape(p["name"])
+    btns = []
+    for k, lbl, ext in OS_LABEL:
+        if b.get(k):
+            cls = "btn btn-primary" if not btns else "btn btn-ghost"
+            btns.append(f'<a href="{b[k]}" class="{cls}" data-os="{k}">Download for {lbl} '
+                        f'<small>{ext}</small></a>')
+    if not btns:
+        raise SystemExit(f"beta download page for {slug}: C.BETAS has no mac or win file")
+    blabel, bhref = C.beta_bridge(slug)
+    return (f'<main>\n  <div class="up">\n'
+            f'    <div class="kicker"><span class="tick">//</span>&nbsp; Beta download</div>\n'
+            f'    <div class="app-id">\n      <img src="/assets/{p["icon"]}" alt="" width="56" height="56" />\n'
+            f'      <h1>{name} {htmlmod.escape(b["version"])} beta</h1>\n    </div>\n'
+            f'    <p class="lede">The {name} beta, free until {b["until"]}. Everything is switched on.</p>\n'
+            f'    <div class="dl-row" id="dl-row">{"".join(btns)}</div>\n'
+            f'    <p class="dl-meta">{b.get("os", "")}</p>\n'
+            f'    <p class="dl-win">Install <b>{blabel}</b> too: {b["bridge_why"]}. '
+            f'If you have MIDI Bridge, it replaces it, and your settings carry over.</p>\n'
+            f'    <div class="dl-also"><a href="{bhref}" class="btn btn-ghost">Download {blabel}</a>'
+            f'<a href="{b["page"]}#new" class="btn btn-ghost">What&rsquo;s new, and getting started</a></div>\n'
+            f'    <div class="small"><p>Already testing? Install the new one over it: your settings and shows stay '
+            f'as they are. Bookmark this page: it always has the current beta.</p>'
+            f'<p>Feedback and problems: Send feedback in the app, the <a href="{C.DISCORD_URL}" target="_blank" rel="noopener">Discord</a>, or '
+            f'<a href="mailto:{U.SUPPORT}?subject={p["name"]}%20beta">{U.SUPPORT}</a>.</p></div>\n'
+            f'  </div>\n</main>')
+
+
+def beta_page(slug):
+    p = C.PRODUCTS[slug]
+    b = C.BETAS[slug]
+    title = f"Download the {p['name']} beta — Dylan [M] Audio"
+    desc = f"Download the {p['name']} {b['version']} beta."
+    seo = C.seo_head(C.beta_download_page(slug).lstrip("/"), title, desc, image=f"assets/{p['icon']}", noindex=True)
+    head, rest = U.HTML.split("<main>", 1)
+    tail = rest.split("</main>", 1)[1]
+    head = (head.replace("__TITLE__", title).replace("__DESC__", desc).replace("__SEO__", seo)
+                .replace("</style>", CSS + U.hue_css(p) + "</style>"))
+    tail = tail.replace("__NONAFFIL__", C.NONAFFIL).replace("__JS__", JS)
+    return head + beta_main_html(slug, p, b) + tail
+
+
 def build():
+    for slug in C.BETAS:
+        C.write(C.beta_download_page(slug).lstrip("/") + "index.html", beta_page(slug))
     for slug in C.DOWNLOADS:
         if slug not in C.PRODUCTS:
             raise SystemExit(f"download page for {slug}: not in common.PRODUCTS")

@@ -99,6 +99,48 @@ DOWNLOADS = {
 DOWNLOADS_SINCE = "4 December 2026"
 DOWNLOADS_REPO = "https://github.com/dylanmaudio/downloads"
 
+# The betas' files, on GitHub Releases like DOWNLOADS, in place of the $0 Lemon
+# Squeezy checkouts (operator, 8 Dec 2026: "depends if we can update the betas
+# to be hosted on the new site. I wont bother if its Lemon Squeezy"; ROADMAP and
+# MARKETING MANAGER, 8 Dec). Each gets an unlisted page, /download/<slug>-beta/
+# (build_download.py): the one address testers are given. The beta page's
+# Download button goes there, or opens the sign-up form (kind "beta") when
+# LIST_KINDS has "beta"; the licence service's beta email links the same page
+# (Store, 82fbfc7a), so a new build only changes this dict. "bridge": the
+# second download, either a DOWNLOADS slug (its download page) or its own files.
+# URLs from STRATEGY: Downloads (8 Dec, drafts, Mac only; tags are the version as
+# the app reports it). Console Bridge: 1.5.0's download page, since this goes up
+# after release day; beta.9 (midi-bridge-1.5.0-beta.9/Console-Bridge-1.5.0-beta.9-Mac.dmg)
+# is the same code with a beta label (ROADMAP, 8 Dec), for use only before 1.5.0 is live.
+BETAS = {
+    "console-control": {
+        "version": "0.4.4", "released": "2026-12-07", "page": "/cc-beta",
+        "until": "1 January 2027", "os": "macOS 11 or later &middot; Apple Silicon and Intel",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/console-control-0.4.4-BETA/Console-Control-0.4.4-BETA-Mac.dmg",
+        "bridge": "midi-bridge", "bridge_why": "every cue reaches the console through it",
+    },
+    "show-recorder": {
+        "version": "0.3.4", "released": "2026-12-07", "page": "/sr-beta",
+        "until": "1 January 2027", "os": "macOS 11 or later &middot; Apple Silicon",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/show-recorder-0.3.4-BETA/Show-Recorder-0.3.4-BETA-Mac.dmg",
+        "bridge": "midi-bridge", "bridge_why": "the console&rsquo;s names, colours and scenes come through it",
+    },
+}
+
+
+def beta_download_page(slug):
+    """/download/<slug>-beta/: where a beta's Download button and its email go."""
+    return f"/download/{slug}-beta/" if slug in BETAS else None
+
+
+def beta_bridge(slug):
+    """The beta's second download as (label, href): a DOWNLOADS app's own
+    download page, or the bridge build's file."""
+    b = BETAS[slug]["bridge"]
+    if isinstance(b, str):
+        return f"{PRODUCTS[b]['name']} {DOWNLOADS[b]['version']}", download_page(b)
+    return f"{b['name']} {b['version']}", b.get("mac") or b.get("win")
+
 
 # The address an app's pages live at, where it differs from its slug. The slug
 # stays the app's id everywhere else: PRODUCTS, CHECKOUT, the update manifest
@@ -128,7 +170,9 @@ def download_page(slug):
 # "trial" take over an app's button only once DOWNLOADS has its files (so the
 # email carries the download); an app without them keeps its old link, or its
 # download page with neither kind here.
-LIST_KINDS = {"notify", "trial", "free"}   # trial from TCT 1.5.0 (operator, 3 Dec: "email form first - prior to download"); free from Console Bridge 1.5.0 (operator, 5 Dec: "Any trial or free download requires an email address")
+LIST_KINDS = {"notify", "trial", "free"}
+# "beta" (in LIST_KINDS or not): the beta pages' Download button opens the sign-up
+# form for the beta, or (without it) links its download page. The operator's call (8 Dec).   # trial from TCT 1.5.0 (operator, 3 Dec: "email form first - prior to download"); free from Console Bridge 1.5.0 (operator, 5 Dec: "Any trial or free download requires an email address")
 # The sign-up form's optional "Your console" question (operator OK'd, 6 Dec 2026;
 # brief website-release-day-dec-2026 §4): sent as `console`, the slug only, never
 # the label; /subscribe ignores a value it doesn't know. On every sign-up kind.

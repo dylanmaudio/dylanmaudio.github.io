@@ -69,6 +69,30 @@ DOWNLOADS = {
         # Paddle keys from 5 Dec (Store thread); 1.4.2 checks keys with Lemon Squeezy only.
         "earlier_note": "Keys bought from 5 December 2026 need 1.5.0 or later.",
     },
+    # Release day (probably 9 Dec 2026): Console Bridge 1.5.0, Talk Light and Pilot Tone
+    # 1.4.0, Mac and Windows. Tags and file names from STRATEGY: Downloads (6 Dec);
+    # take the final names from it on the day (brief website-release-day-dec-2026 §1).
+    # Console Bridge keeps the midi-bridge slug, so its tag does too.
+    "midi-bridge": {
+        "version": "1.5.0",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/midi-bridge-1.5.0/Console-Bridge-1.5.0-Mac.dmg",
+        "win": "https://github.com/dylanmaudio/downloads/releases/download/midi-bridge-1.5.0/Console-Bridge-1.5.0-Windows.exe",
+        # DEV: ROADMAP, matched to the CHANGELOG (brief §1).
+        "win_note": ("Using Talk Light Trigger or Pilot Tone Trigger on Windows? Update them to 1.4.0 too. "
+                     "Version 1.3.0 looks for the bridge under its old name: it connects as usual while Console "
+                     "Bridge is running, but when it isn&rsquo;t, it says the bridge isn&rsquo;t installed and offers "
+                     "the download instead of Open."),
+    },
+    "talk-light-trigger": {
+        "version": "1.4.0",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/talk-light-trigger-1.4.0/Talk-Light-Trigger-1.4.0-Mac.dmg",
+        "win": "https://github.com/dylanmaudio/downloads/releases/download/talk-light-trigger-1.4.0/Talk-Light-Trigger-1.4.0-Windows.exe",
+    },
+    "pilot-tone-trigger": {
+        "version": "1.4.0",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/pilot-tone-trigger-1.4.0/Pilot-Tone-Trigger-1.4.0-Mac.dmg",
+        "win": "https://github.com/dylanmaudio/downloads/releases/download/pilot-tone-trigger-1.4.0/Pilot-Tone-Trigger-1.4.0-Windows.exe",
+    },
 }
 # The day the first app's files went up (e.g. "3 December 2026"): the privacy
 # page's "Updated" date once DOWNLOADS has an entry.
@@ -104,7 +128,25 @@ def download_page(slug):
 # "trial" take over an app's button only once DOWNLOADS has its files (so the
 # email carries the download); an app without them keeps its old link, or its
 # download page with neither kind here.
-LIST_KINDS = {"notify", "trial"}   # trial from TCT 1.5.0 (operator, 3 Dec: "email form first - prior to download")
+LIST_KINDS = {"notify", "trial", "free"}   # trial from TCT 1.5.0 (operator, 3 Dec: "email form first - prior to download"); free from Console Bridge 1.5.0 (operator, 5 Dec: "Any trial or free download requires an email address")
+# The sign-up form's optional "Your console" question (operator OK'd, 6 Dec 2026;
+# brief website-release-day-dec-2026 §4): sent as `console`, the slug only, never
+# the label; /subscribe ignores a value it doesn't know. On every sign-up kind.
+# Empty = the form doesn't ask. The service side deploys on 8 Dec: if it doesn't,
+# set this to () before the push.
+LIST_CONSOLES = (
+    ("dlive", "Allen &amp; Heath dLive"),
+    ("avantis", "Allen &amp; Heath Avantis"),
+    ("sq", "Allen &amp; Heath SQ / SQ+"),
+    ("qu", "Allen &amp; Heath Qu"),
+    ("wing", "Behringer WING"),
+    ("digico", "DiGiCo SD / Quantum"),
+    ("lv1", "Waves LV1"),
+    ("yamaha", "Yamaha"),
+    ("midas-x32", "Midas M32 / Behringer X32"),
+    ("other", "Another console"),
+    ("none", "I don&rsquo;t mix on a console"),
+)
 # The products /subscribe accepts (its contract, 1 Dec 2026). A page whose
 # slug isn't here keeps its old links even with the form on.
 LIST_PRODUCTS = {"midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool",

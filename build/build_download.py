@@ -33,6 +33,7 @@ CSS = """
   .dl-also { margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; }
   .earlier { margin-top:34px; font-size:0.92rem; color:var(--dim); }
   .earlier a { color:var(--blue); }
+  .dl-win { margin:18px 0 0; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:0.95rem; color:var(--muted); }
 """
 
 # Windows visitors get the Windows button first and primary.
@@ -40,7 +41,8 @@ JS = (
     "(function(){if(!/Windows/i.test(navigator.userAgent))return;"
     "var r=document.getElementById('dl-row'),w=r&&r.querySelector('[data-os=win]'),"
     "m=r&&r.querySelector('[data-os=mac]');if(!w||!m)return;"
-    "r.insertBefore(w,m);w.className='btn btn-primary';m.className='btn btn-ghost';})();"
+    "r.insertBefore(w,m);w.className='btn btn-primary';m.className='btn btn-ghost';"
+    "var n=document.getElementById('dl-win');if(n)n.hidden=false;})();"
 )
 
 OS_LABEL = (("mac", "Mac", ".dmg"), ("win", "Windows", "Setup.exe"))
@@ -58,7 +60,7 @@ def main_html(slug, p, d):
     if not btns:
         raise SystemExit(f"download page for {slug}: C.DOWNLOADS has no mac or win file")
     if free:
-        lede = f"{name} is free. No sign-up and no key: download it and go."
+        lede = f"{name} is free: no key, nothing to unlock. Download it and go."
     else:
         lede = ("It&rsquo;s the same download for the free trial and the full app. Without a key it runs in full "
                 "for 20 minutes each launch; your licence key unlocks it for good.")
@@ -77,8 +79,10 @@ def main_html(slug, p, d):
         note = f' {d["earlier_note"]}' if d.get("earlier_note") else ""
         earlier = f'    <p class="earlier">Earlier versions: {"; ".join(items)}.{note}</p>\n'
     help_line = ("" if free else
-                 f'<p>Lost your licence key? Write to <a href="mailto:{U.SUPPORT}?subject={p["name"]}%20key">'
-                 f'{U.SUPPORT}</a> and I&rsquo;ll find it.</p>')
+                 f'<p>Lost your licence key? <a href="/find-my-key/">Find my key</a> emails it to you, or write to '
+                 f'<a href="mailto:{U.SUPPORT}?subject={p["name"]}%20key">{U.SUPPORT}</a>.</p>')
+    # A note for Windows visitors only (DOWNLOADS' "win_note"), shown by JS.
+    win_note = (f'    <p class="dl-win" id="dl-win" hidden>{d["win_note"]}</p>\n' if d.get("win_note") else "")
     return (f'<main>\n  <div class="up">\n'
             f'    <div class="kicker"><span class="tick">//</span>&nbsp; Download</div>\n'
             f'    <div class="app-id">\n      <img src="/assets/{p["icon"]}" alt="" width="56" height="56" />\n'
@@ -86,7 +90,7 @@ def main_html(slug, p, d):
             f'    <p class="lede">{lede}</p>\n'
             f'    <div class="dl-row" id="dl-row">{"".join(btns)}</div>\n'
             f'    <p class="dl-meta">{p.get("os", "")}</p>\n'
-            f'{also}{earlier}'
+            f'{win_note}{also}{earlier}'
             f'    <div class="small">{help_line}'
             f'<p>Already have it? Install the new one over it: your settings stay as they are.</p></div>\n'
             f'  </div>\n</main>')

@@ -101,6 +101,7 @@
   .dl-also { margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; }
   .earlier { margin-top:34px; font-size:0.92rem; color:var(--dim); }
   .earlier a { color:var(--blue); }
+  .dl-win { margin:18px 0 0; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:0.95rem; color:var(--muted); }
   .up { --blue:#9d5bf4; }
   .up .btn-primary:hover { background:color-mix(in srgb,#9d5bf4 78%,#fff); }
   main::after { background:radial-gradient(90% 60% at 15% 0%, rgba(157,91,244,0.10), transparent 55%); }
@@ -129,7 +130,7 @@
     <p class="dl-meta">macOS 11+, Windows 10 and 11</p>
     <div class="dl-also"><a href="https://licence.dylanmaudio.com/buy/time-code-tool" target="_blank" rel="noopener" class="btn btn-ghost">Buy a licence &mdash; $69</a><a href="/products/time-code-tool/" class="btn btn-ghost">What it does</a></div>
     <p class="earlier">Earlier versions: 1.4.2 (<a href="https://github.com/dylanmaudio/downloads/releases/download/time-code-tool-1.4.2/Time-Code-Tool-1.4.2-Mac.dmg">Mac</a>). Keys bought from 5 December 2026 need 1.5.0 or later.</p>
-    <div class="small"><p>Lost your licence key? Write to <a href="mailto:dylan@dylanmaudio.com?subject=Time Code Tool%20key">dylan@dylanmaudio.com</a> and I&rsquo;ll find it.</p><p>Already have it? Install the new one over it: your settings stay as they are.</p></div>
+    <div class="small"><p>Lost your licence key? <a href="/find-my-key/">Find my key</a> emails it to you, or write to <a href="mailto:dylan@dylanmaudio.com?subject=Time Code Tool%20key">dylan@dylanmaudio.com</a>.</p><p>Already have it? Install the new one over it: your settings stay as they are.</p></div>
   </div>
 </main>
 
@@ -141,6 +142,6 @@
   </div>
   <div class="foot-legal">Developed independently by dylanmaudio and not affiliated with, endorsed by, or supported by Allen&nbsp;&amp;&nbsp;Heath Ltd. dLive, Avantis, SQ and Qu are trademarks of Allen&nbsp;&amp;&nbsp;Heath Ltd, used here for identification only.</div>
 </footer>
-<script>(function(){if(!/Windows/i.test(navigator.userAgent))return;var r=document.getElementById('dl-row'),w=r&&r.querySelector('[data-os=win]'),m=r&&r.querySelector('[data-os=mac]');if(!w||!m)return;r.insertBefore(w,m);w.className='btn btn-primary';m.className='btn btn-ghost';})();</script>
+<script>(function(){if(!/Windows/i.test(navigator.userAgent))return;var r=document.getElementById('dl-row'),w=r&&r.querySelector('[data-os=win]'),m=r&&r.querySelector('[data-os=mac]');if(!w||!m)return;r.insertBefore(w,m);w.className='btn btn-primary';m.className='btn btn-ghost';var n=document.getElementById('dl-win');if(n)n.hidden=false;})();</script>
 </body>
 </html>

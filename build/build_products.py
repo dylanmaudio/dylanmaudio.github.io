@@ -416,6 +416,16 @@ def signup_ctas(slug, p, discord_label):
     return out + f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} {discord_label}</a>'
 
 
+def console_select():
+    """The optional console question (C.LIST_CONSOLES); empty first option, unselected."""
+    if not C.LIST_CONSOLES:
+        return ""
+    opts = "".join(f'<option value="{v}">{lbl}</option>' for v, lbl in C.LIST_CONSOLES)
+    return ('<label class="su-lbl" for="su-console">Your console (optional)</label>'
+            '<select id="su-console" name="console" class="su-console">'
+            f'<option value="" selected>Your console (optional)</option>{opts}</select>')
+
+
 def signup_dialog(slug, p):
     """The one sign-up dialog a page's [data-signup] buttons open. Its consent
     text ([data-consent], verbatim) is what /subscribe records as consent."""
@@ -453,6 +463,7 @@ def signup_dialog(slug, p):
             f'<div class="su-row"><input id="su-email" type="email" name="email" required autocomplete="email" '
             f'inputmode="email" placeholder="you@example.com">'
             f'<button type="submit" class="btn btn-primary">{go}</button></div>'
+            f'{console_select()}'
             f'<div class="su-hp" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></div>'
             f'<p class="su-consent"><span data-consent>{consent}</span> <a href="/privacy/">Privacy</a></p>'
             f'{news}'
@@ -475,6 +486,9 @@ SIGNUP_CSS = """
     border:1px solid var(--border);background:var(--bg);color:var(--text);}
   .su input[type=email]:focus{outline:2px solid var(--ac);outline-offset:1px;}
   .su .su-row .btn{flex:0 0 auto;justify-content:center;}
+  .su .su-console{display:block;width:100%;margin:10px 0 0;padding:10px 13px;border-radius:9px;font:inherit;font-size:15px;
+    background:var(--bg);color:var(--text);border:1px solid var(--border);}
+  .su .su-console:focus{outline:2px solid var(--ac);outline-offset:1px;}
   .su .su-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
   .su .su-news{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin:14px 0 0;cursor:pointer;}
   .su .su-news input{margin-top:3px;accent-color:var(--ac);}
@@ -513,6 +527,7 @@ SIGNUP_JS = r"""(function(){
       var tags=t.toString(), page=(location.pathname+(tags?'?'+tags:'')).slice(0,200);
       var body={email:email,product:d.dataset.product,kind:d.dataset.kind,page:page,consent:consent,hp:f.hp.value};
       if(f.news) body.news=f.news.checked;
+      if(f.console&&f.console.value) body.console=f.console.value;
       go.disabled=true; st.textContent='Sending…';
       fetch('__LIST_ENDPOINT__',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
         .then(function(r){

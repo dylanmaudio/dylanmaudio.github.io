@@ -12,14 +12,14 @@ two standalone pages can't drift apart.
 import common as C
 import build_404 as NF
 
-UPDATED = "1 December 2026"
+UPDATED = "9 December 2026"   # release day: the Pixel on our checkout, the console question, the licence line, Find my key (brief §8); move it if the day moves
 
 # Sign-ups: today's text (Lemon Squeezy) until the site's own form is switched
 # on (C.LIST_ENDPOINT); then the text below, dated C.LIST_SINCE. Keep it true
 # to what the licence service's /subscribe does (apps repo, src/list.js).
 SIGNUPS_LS = """      <li><strong>Free trials, free apps and Get notified</strong> go through Lemon Squeezy&rsquo;s store for now, with your email address. I use it to send the download, update news and launch news &mdash; never sold or shared &mdash; and you can unsubscribe from any email.</li>"""
 
-SIGNUPS_LIST = """      <li><strong>__LIST_WHAT__</strong> ask__LIST_S__ for your email address. It goes to my licence service (licence.dylanmaudio.com), which keeps your address, the app, the kind of sign-up, the page you were on and the exact wording you agreed to, with the time &mdash; that&rsquo;s my record of your consent, kept even if you later unsubscribe. Resend (resend.com) sends the email__LIST_MAIL__.</li>
+SIGNUPS_LIST = """      <li><strong>__LIST_WHAT__</strong> ask__LIST_S__ for your email address. It goes to my licence service (licence.dylanmaudio.com), which keeps your address, the app, the kind of sign-up, the page you were on and the exact wording you agreed to, with the time &mdash; that&rsquo;s my record of your consent, kept even if you later unsubscribe. Resend (resend.com) sends the email__LIST_MAIL__.__CONSOLE__</li>
       <li><strong>The news list</strong> is kept in Kit (kit.com), tagged with the app you asked about.__KIT_IF__ It&rsquo;s update and launch news, never sold or shared, and every email has an unsubscribe link. Sign-ups made through the old Lemon Squeezy store are moving to the same list. Paddle&rsquo;s checkout asks too: tick its box and you join with the app you bought.</li>"""
 
 # The app files (C.DOWNLOADS): STRATEGY: Downloads' wording, 2 Dec 2026.
@@ -42,6 +42,7 @@ BODY = r"""
 __DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, or with the sign-up you send, so the order or sign-up records which post or ad worked. Nothing is saved on your device.</li>
       <li><strong>Videos</strong> are embedded in YouTube&rsquo;s privacy-enhanced mode (youtube-nocookie.com), which doesn&rsquo;t set cookies until you press play.</li>
       <li><strong>The contact form</strong> sends your name, email and message to me through Web3Forms. I use them to reply, and for nothing else.</li>
+      <li><strong>Find my key</strong> sends the email address you type to my licence service, which emails that address its keys. It keeps a one-way hash of the address and of your IP address for about a day, to limit abuse.</li>
     </ul>
 
     <h2>The store</h2>
@@ -49,16 +50,16 @@ __DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from 
       <li><strong>The new store:</strong> purchases are made through Paddle (paddle.com), the merchant of record, which works under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Its checkout opens on licence.dylanmaudio.com/checkout. What you type there goes straight to Paddle, including any cookies its checkout uses, and I receive only your name and email after the sale, to send your key.</li>
       <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record for purchases made in its store, which closes on 31 March 2027: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>.</li>
 __SIGNUPS__
-      <li><strong>Meta Pixel:</strong> Lemon Squeezy&rsquo;s store uses Meta&rsquo;s Pixel to count what my ads lead to and to show ads to people who&rsquo;ve visited it. It runs on that store and its checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
+      <li><strong>Meta Pixel:</strong> the checkout at licence.dylanmaudio.com uses Meta&rsquo;s Pixel to count the visits and purchases my ads lead to, and to show ads to people who&rsquo;ve visited it. It runs on the checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
     </ul>
 
     <h2>The apps</h2>
     <ul>
       <li><strong>No analytics and no usage data.</strong> The apps don&rsquo;t report what you do with them.</li>
-      <li><strong>Licence:</strong> a paid app contacts Lemon Squeezy&rsquo;s licence service when you activate your key, and re-checks it at most every 14 days, at launch. That sends the key and a name for this Mac &mdash; nothing else.</li>
+      <li><strong>Licence:</strong> a paid app contacts the licence service when you activate or deactivate a key: licence.dylanmaudio.com for the current versions, Lemon Squeezy&rsquo;s for versions from before December. That sends the key and a name for the computer, nothing else.</li>
       <li><strong>Check for updates</strong> downloads a small file from dylanmaudio.com, only when you press the button.</li>
       <li><strong>Logs stay on your computer.</strong> Export log saves a zip for you to send me if something goes wrong; nothing is sent on its own.</li>
-      <li>Everything else the apps talk to is on your own network &mdash; the console, MIDI Bridge, Companion.</li>
+      <li>Everything else the apps talk to is on your own network &mdash; the console, Console Bridge, Companion.</li>
     </ul>
 
     <h2>Elsewhere</h2>
@@ -124,6 +125,8 @@ def signup_text():
            .replace("__LIST_WHAT__", (", ".join(what[:-1]) + " and " + what[-1]) if len(what) > 1 else what[0])
            .replace("__LIST_S__", "" if len(what) > 1 else "s")
            .replace("__LIST_MAIL__", " with your download link or confirmation" if dl else " confirming it")
+           .replace("__CONSOLE__", " If you tell me which console you use, that&rsquo;s kept with your sign-up and in "
+                    "Kit, so I can send you news for your desk. It&rsquo;s optional." if C.LIST_CONSOLES else "")
            .replace("__KIT_IF__", " A free download or trial joins it only if you tick the box for news."
                     if C.LIST_NEWS_BOX and dl else ""))
     if left:
@@ -146,9 +149,11 @@ def build():
     assert "<title>Privacy" in head and "noindex" not in head
     on = bool(C.LIST_ENDPOINT)
     signups = signup_text() if on else SIGNUPS_LS
-    updated = (C.LIST_SINCE or UPDATED) if on else UPDATED
-    if C.DOWNLOADS and C.DOWNLOADS_SINCE:
-        updated = C.DOWNLOADS_SINCE
+    # The latest of the dates a change to the page went up.
+    import datetime as _dt
+    dates = [UPDATED] + ([C.LIST_SINCE] if on and C.LIST_SINCE else []) + (
+        [C.DOWNLOADS_SINCE] if C.DOWNLOADS and C.DOWNLOADS_SINCE else [])
+    updated = max(dates, key=lambda d: _dt.datetime.strptime(d, "%d %B %Y"))
     body = (BODY.strip("\n").replace("__UPDATED__", updated)
                 .replace("__DOWNLOADS__", DOWNLOADS_LI if C.DOWNLOADS else ""))
     out = (head + body.replace("__SIGNUPS__", signups) + "\n" + tail)

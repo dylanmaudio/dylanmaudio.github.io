@@ -264,7 +264,7 @@ THE_BETA = [
     ("A show is never interrupted.",
      "The date is checked once, at launch: a session that runs past midnight on the last day keeps recording."),
     ("You need a Mac and an audio interface.",
-     "macOS 11 or later, Apple Silicon. Any interface the Mac sees: Dante, MADI, USB. " + BRIDGE + ", a "
+     "macOS 11 or later, Apple Silicon or Intel. Any interface the Mac sees: Dante, MADI, USB. " + BRIDGE + ", a "
      "separate download, for the console features. No analytics, no telemetry."),
 ]
 
@@ -286,7 +286,7 @@ def build():
     su_css, su_dialog, su_js = B.signup_bits("show-recorder", p)
     features = "".join(f"<li>{P.CK}<span>{f}</span></li>" for f in FEATURES)
     glance = [("Version", VERSION), ("Beta until", BETA_UNTIL), ("Price", "Free during the beta"),
-              ("Platform", "macOS 11+"), ("Chip", "Apple Silicon"),
+              ("Platform", "macOS 11+"), ("Chip", "Apple Silicon and Intel"),
               ("Interfaces", "Any the Mac sees: Dante, MADI, USB"),
               ("Console", "Any; names and scenes from the dLive, SQ, Wing and DiGiCo SD"),
               ("Needs", f'<a href="{BRIDGE_HREF}" style="color:var(--blue)">{BRIDGE}</a>, a separate download, for the console features')]

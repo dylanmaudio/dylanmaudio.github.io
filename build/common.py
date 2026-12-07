@@ -121,7 +121,7 @@ BETAS = {
     },
     "show-recorder": {
         "version": "0.3.4", "released": "2026-12-07", "page": "/sr-beta",
-        "until": "1 January 2027", "os": "macOS 11 or later &middot; Apple Silicon",
+        "until": "1 January 2027", "os": "macOS 11 or later &middot; Apple Silicon and Intel",
         "mac": "https://github.com/dylanmaudio/downloads/releases/download/show-recorder-0.3.4-BETA/Show-Recorder-0.3.4-BETA-Mac.dmg",
         "bridge": "midi-bridge", "bridge_why": "the console&rsquo;s names, colours and scenes come through it",
     },

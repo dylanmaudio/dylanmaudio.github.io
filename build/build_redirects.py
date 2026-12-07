@@ -39,11 +39,13 @@ REDIRECTS = {
     "sr":            ("/products/show-recorder/", "Show Recorder"),
     "show-recorder": ("/products/show-recorder/", "Show Recorder"),
     "mitrokicks":    ("/products/mitrokicks/", "[M]itrokicks"),
-    # Console Bridge, MIDI Bridge's new name (operator, 1 Dec 2026): /cb to match
-    # /cc and /sr, plus the long form. Both go to the midi-bridge page until the
-    # rename ships on 8 Dec; repoint them then if the page moves to its own slug.
-    "cb":             ("/products/midi-bridge/", "Console Bridge"),
-    "console-bridge": ("/products/midi-bridge/", "Console Bridge"),
+    # Console Bridge, MIDI Bridge's new name (operator, 1 Dec 2026). /cb, to match
+    # /cc and /sr, is its page, for posts. /console-bridge/ is what Talk Light and
+    # Pilot Tone 1.4.0's "Get Console Bridge" opens (apps' shared/links.py), so it
+    # goes to the download page once the files are hosted (MARKETING MANAGER,
+    # 7 Dec), and to the page before that.
+    "cb":             (C.product_page("midi-bridge"), "Console Bridge"),
+    "console-bridge": (C.download_page("midi-bridge") or C.product_page("midi-bridge"), "Console Bridge"),
     "cc":       ("/products/console-control/", "Console Control"),
     # The tips Reels' end cards (operator, 6 Dec 2026): the product's initials, like
     # /cc, /sr and /cb.
@@ -54,6 +56,13 @@ REDIRECTS = {
     # Your orders and downloads (operator, 16 Nov 2026, #587).
     "orders":   (ORDERS_URL, "your orders on the store"),
 }
+# An app whose pages moved (common.PAGE_SLUG) keeps its old addresses as redirects:
+# /products/midi-bridge/ for links and search results from before the rename, and
+# /download/midi-bridge/, which never existed, for guesses.
+for _old, _new in C.PAGE_SLUG.items():
+    REDIRECTS[f"products/{_old}"] = (C.product_page(_old), C.PRODUCTS[_old]["name"])
+    if C.download_page(_old):
+        REDIRECTS[f"download/{_old}"] = (C.download_page(_old), C.PRODUCTS[_old]["name"])
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">

@@ -150,7 +150,7 @@ __STEPS__
     </div>
 __WHATS_NEW__
     <div class="small">
-__HELP__      <p>Don&rsquo;t have __NAME__ yet? Get it from <a href="/products/__SLUG__/">its page</a>.</p>
+__HELP__      <p>Don&rsquo;t have __NAME__ yet? Get it from <a href="__PRODUCT__">its page</a>.</p>
     </div>
   </div>
 </main>
@@ -211,7 +211,7 @@ def whats_new(slug, p):
             f'      <div class="kicker"><span class="tick">//</span>&nbsp; What&rsquo;s new</div>\n'
             f'      <h2>{htmlmod.escape(p["name"])} {version}<span class="wn-date"></span></h2>\n'
             f'      <ul>{lis}</ul>\n'
-            f'      <p class="more">Earlier versions and the full guide: <a href="/products/{slug}/">the {htmlmod.escape(p["name"])} page</a>.</p>\n'
+            f'      <p class="more">Earlier versions and the full guide: <a href="{C.product_page(slug)}">the {htmlmod.escape(p["name"])} page</a>.</p>\n'
             f'    </section>')
 
 
@@ -268,7 +268,7 @@ def page(slug):
                .replace("__SUPPORT__", SUPPORT)
                .replace("__SUBJECT__", f"{name}%20order")
                .replace("__NAME__", htmlmod.escape(name))
-               .replace("__SLUG__", slug)
+               .replace("__SLUG__", slug).replace("__PRODUCT__", C.product_page(slug))
                .replace("__NONAFFIL__", C.NONAFFIL)
                .replace("__JS__", JS))
     # The heading carries the slug and name for the script.
@@ -284,8 +284,8 @@ def build():
             raise SystemExit(f"update page for {slug}: not in common.PRODUCTS")
         if not (C.ROOT / "updates" / f"{slug}.json").exists():
             raise SystemExit(f"update page for {slug}: updates/{slug}.json is missing")
-        if not (C.ROOT / "products" / slug / "index.html").exists():
-            raise SystemExit(f"update page for {slug}: products/{slug}/ is missing (run build_products first)")
+        if not (C.ROOT / C.product_page(slug).strip("/") / "index.html").exists():
+            raise SystemExit(f"update page for {slug}: {C.product_page(slug)} is missing (run build_products first)")
         C.write(f"update/{slug}/index.html", page(slug))
 
 

@@ -351,7 +351,7 @@ __SEO__
         </div>
         <p>Free MIDI between your Mac or PC and the dLive, with real connection status, errors in words, and a live MIDI Monitor that reads every fader, mute, Scene, EQ and send in console language instead of hex. One connection the other apps share &mdash; and full Stream Deck control of the dLive, with the console&rsquo;s state on the keys.</p>
         <div class="specs"><span class="spec">MIDI over TCP</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
-        <div class="card-foot"><span class="price free">Free</span><a href="products/midi-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+        <div class="card-foot"><span class="price free">Free</span><a href="products/console-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
 
       <article class="card">

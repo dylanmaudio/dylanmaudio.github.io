@@ -768,7 +768,7 @@ def build_page(slug, p):
     og_desc = p.get("seo_desc") or p["tagline"]                          # og / twitter description
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p.get("seo_name", p["name"]),
           "operatingSystem": p.get("os", "macOS 11+"), "applicationCategory": "MultimediaApplication",
-          "description": htmlmod.unescape(p["tagline"]), "url": C.abs_url(f"products/{slug}/"),
+          "description": htmlmod.unescape(p["tagline"]), "url": C.abs_url(C.product_page(slug).lstrip("/")),
           "author": {"@type": "Person", "name": "Dylan Mitrovich", "url": C.SITE_ROOT + "/"}}
     if p["status"] in ("free", "module"):
         ld["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
@@ -795,7 +795,7 @@ def build_page(slug, p):
     fld = faq_ld(p)
     if fld:
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, fld]}
-    seo = C.seo_head(f"products/{slug}/", p_title, og_desc,
+    seo = C.seo_head(C.product_page(slug).lstrip("/"), p_title, og_desc,
                      image=f"assets/{p['icon']}", noindex=(slug not in INDEXED), ld=ld)
 
     html = f"""<!DOCTYPE html>
@@ -869,7 +869,7 @@ def build_page(slug, p):
 </script>
 </body>
 </html>"""
-    C.write(f"products/{slug}/index.html", C.inject_analytics(html))
+    C.write(f"products/{C.page_slug(slug)}/index.html", C.inject_analytics(html))
 
 
 if __name__ == "__main__":

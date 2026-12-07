@@ -76,9 +76,28 @@ DOWNLOADS_SINCE = "4 December 2026"
 DOWNLOADS_REPO = "https://github.com/dylanmaudio/downloads"
 
 
+# The address an app's pages live at, where it differs from its slug. The slug
+# stays the app's id everywhere else: PRODUCTS, CHECKOUT, the update manifest
+# (updates/<slug>.json, /update/<slug>/), the sign-up form's product. MIDI Bridge
+# became Console Bridge on its 1.5.0 release day (operator, 1 Dec 2026; brief
+# website-release-day-dec-2026 §2): its pages moved to /products/console-bridge/
+# and /download/console-bridge/, and the old addresses redirect (build_redirects).
+PAGE_SLUG = {"midi-bridge": "console-bridge"}
+
+
+def page_slug(slug):
+    """The path segment of an app's product and download pages."""
+    return PAGE_SLUG.get(slug, slug)
+
+
+def product_page(slug):
+    """/products/<page slug>/ for an app."""
+    return f"/products/{page_slug(slug)}/"
+
+
 def download_page(slug):
-    """/download/<slug>/ once that app's files are hosted, else None."""
-    return f"/download/{slug}/" if slug in DOWNLOADS else None
+    """/download/<page slug>/ once that app's files are hosted, else None."""
+    return f"/download/{page_slug(slug)}/" if slug in DOWNLOADS else None
 
 # Which buttons the form takes over. Get notified first (operator, 1 Dec:
 # "Lets go option 2", for Show Recorder): it needs no file. "free" and
@@ -223,7 +242,7 @@ PRODUCTS = {
                  "Import a Reaper project or a MIDI show as a starting point, and export audio &mdash; with "
                  "generated timecode in the render &mdash; for any rig that chases."),
                 ("Works with the apps you already have.",
-                 "Every cue reaches the console through the free <a href=\"/products/midi-bridge/\">MIDI Bridge</a>, "
+                 "Every cue reaches the console through the free <a href=\"/products/console-bridge/\">MIDI Bridge</a>, "
                  "which holds the one connection to the desk and names each cue in its monitor. Console Control "
                  "chases <a href=\"/products/time-code-tool/\">Time Code Tool</a> over LTC or MTC &mdash; no cables on "
                  "the same Mac &mdash; and every keyboard shortcut is a Stream Deck key through the free "
@@ -369,7 +388,7 @@ PRODUCTS = {
                  "On a dLive, New Session from the console builds the session from the desk: every channel named "
                  "and coloured, stereo pairs joined, the desk&rsquo;s mixes ready to record as their own rows. Every "
                  "scene recalled during a take becomes a named marker, and Recall scenes in playback puts the desk "
-                 "back in each song&rsquo;s scene. All through the free <a href=\"/products/midi-bridge/\">MIDI "
+                 "back in each song&rsquo;s scene. All through the free <a href=\"/products/console-bridge/\">MIDI "
                  "Bridge</a>. The dLive is the first console; more manufacturers are on the way."),
                 ("Bring work in, take it anywhere.",
                  "Import Audio brings in WAV and FLAC, and Import Mix Settings is there too. Every recording opens in "
@@ -897,7 +916,7 @@ PRODUCTS = {
                     ("Gentle on the show interface.",
                      "One input channel, a large buffer, and it never changes the sample rate."),
                     ("Reaches the console through MIDI Bridge.",
-                     "The free <a href=\"/products/midi-bridge/\">MIDI Bridge</a> holds the one connection to the "
+                     "The free <a href=\"/products/console-bridge/\">MIDI Bridge</a> holds the one connection to the "
                      "console for all your dylanmaudio apps; the console&rsquo;s IP address and MIDI channel are set "
                      "once, there. The Cancel SoftKey works through it too. Start doesn&rsquo;t wait for the "
                      "console: Talk Light arms and listens, and the lights follow as soon as MIDI Bridge connects."),
@@ -1038,7 +1057,7 @@ PRODUCTS = {
                      "switch. A side the console already has is never sent again."),
                     ("Know it works before doors.",
                      "The Connection line says whether the console is reached, through the free "
-                     "<a href=\"/products/midi-bridge/\">MIDI Bridge</a>. The menu-bar icon (a tray icon on "
+                     "<a href=\"/products/console-bridge/\">MIDI Bridge</a>. The menu-bar icon (a tray icon on "
                      "Windows) shows tone present, tone lost, degraded, and restored but still on the backup, and "
                      "pulses amber while the console can&rsquo;t be reached."),
                     ("Gentle on the show interface.",

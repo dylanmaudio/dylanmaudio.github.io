@@ -152,7 +152,7 @@ p.querySelector('span').textContent=location.pathname;p.hidden=false;})();</scri
 
 def apps():
     return "\n".join(
-        f'        <a class="app" href="/products/{slug}/"><img src="/assets/{C.PRODUCTS[slug]["icon"]}" '
+        f'        <a class="app" href="{C.product_page(slug)}"><img src="/assets/{C.PRODUCTS[slug]["icon"]}" '
         f'alt="" width="26" height="26" />{C.PRODUCTS[slug]["name"]}</a>'
         for slug in P.BUILD
     )

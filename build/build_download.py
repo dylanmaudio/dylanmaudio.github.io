@@ -67,7 +67,7 @@ def main_html(slug, p, d):
         price = f" &mdash; {P.btn_price(p)}" if p.get("price") else ""
         also = (f'    <div class="dl-also"><a href="{p["store"]}"{P.tgt(p["store"])} class="btn btn-ghost">'
                 f'Buy a licence{price}</a>'
-                f'<a href="/products/{slug}/" class="btn btn-ghost">What it does</a></div>\n')
+                f'<a href="{C.product_page(slug)}" class="btn btn-ghost">What it does</a></div>\n')
     earlier = ""
     if d.get("earlier"):
         items = []
@@ -97,7 +97,7 @@ def page(slug):
     d = C.DOWNLOADS[slug]
     title = f"Download {p['name']} — Dylan [M] Audio"
     desc = f"Download {p['name']} {d['version']} for Mac and Windows."
-    seo = C.seo_head(f"download/{slug}/", title, desc, image=f"assets/{p['icon']}", noindex=True)
+    seo = C.seo_head(C.download_page(slug).lstrip("/"), title, desc, image=f"assets/{p['icon']}", noindex=True)
     head, rest = U.HTML.split("<main>", 1)
     tail = rest.split("</main>", 1)[1]
     head = (head.replace("__TITLE__", title).replace("__DESC__", desc).replace("__SEO__", seo)
@@ -110,7 +110,7 @@ def build():
     for slug in C.DOWNLOADS:
         if slug not in C.PRODUCTS:
             raise SystemExit(f"download page for {slug}: not in common.PRODUCTS")
-        C.write(f"download/{slug}/index.html", page(slug))
+        C.write(f"download/{C.page_slug(slug)}/index.html", page(slug))
 
 
 if __name__ == "__main__":

@@ -59,12 +59,12 @@ def row(name, href, desc, amount, buy=None, buy_label="Buy"):
 
 def body():
     P = C.PRODUCTS
-    paid = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"], P[s]["price"], C.CHECKOUT[s]) for s in PAID)
+    paid = "\n".join(row(P[s]["name"], C.product_page(s), P[s]["tagline"], P[s]["price"], C.CHECKOUT[s]) for s in PAID)
     bundles = "\n".join(row(n, "/#software", d, f'<span class="was">{was}</span> {price}', C.CHECKOUT[key], "Get bundle")
                         for n, price, was, d, key in BUNDLES)
-    free = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"], "Free") for s in FREE)
+    free = "\n".join(row(P[s]["name"], C.product_page(s), P[s]["tagline"], "Free") for s in FREE)
     # A coming product with a public price shows it, with the month under it (mitrokicks, $10).
-    coming = "\n".join(row(P[s]["name"], f"/products/{s}/", P[s]["tagline"],
+    coming = "\n".join(row(P[s]["name"], C.product_page(s), P[s]["tagline"],
                             (f'{P[s]["price"]}<span class="pr-when">Coming in December</span>' if P[s].get("price")
                              else "Coming in December")) for s in COMING)
     return f"""

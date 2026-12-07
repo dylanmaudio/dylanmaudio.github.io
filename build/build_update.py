@@ -158,7 +158,7 @@ __HELP__      <p>Don&rsquo;t have __NAME__ yet? Get it from <a href="__PRODUCT__
 <footer class="site">
   <div class="foot-inner">
     <div class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
-    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a></div>
+    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#contact">Contact</a><a href="/find-my-key/">Find my key</a><a href="/privacy/">Privacy</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
   <div class="foot-legal">__NONAFFIL__</div>

@@ -1029,7 +1029,7 @@ PRODUCTS = {
                      "The free <a href=\"/products/console-bridge/\">Console Bridge</a> holds the one connection to "
                      "the console for all your dylanmaudio apps; the console and its address are set once, there. "
                      "The Cancel key works through it too."),
-                    ("Stream Deck control on the dLive &mdash; and a Stream Deck that flashes too.",
+                    ("Stream Deck control &mdash; and a Stream Deck that flashes too.",
                      "Run and Threshold on Bitfocus Companion keys with the talk state fed back, and a Talk flash "
                      "page: when someone talks your Stream Deck jumps to a page of blinking keys, and goes back when "
                      "they stop. With the <a href=\"/products/companion/\">free dylanmaudio Companion module</a>."),
@@ -1193,7 +1193,7 @@ PRODUCTS = {
                      "pulses amber while the console can&rsquo;t be reached."),
                     ("Gentle on the show interface.",
                      "One input channel, a large buffer, and it never changes the sample rate."),
-                    ("Stream Deck control, on the dLive.",
+                    ("Stream Deck control.",
                      "Run, Auto / Latch, Reset, Flip A/B and the tone generator on Bitfocus Companion keys, with a "
                      "status tile that goes red on a lost tone, amber when latched on the backup and violet when "
                      "Signal Integrity sees damage. With the <a href=\"/products/companion/\">free dylanmaudio Companion module</a>."),

@@ -772,11 +772,11 @@ PRODUCTS = {
         # eight consoles, the Qu as the current range; Stream Deck on the dLive only (Companion module 1.1.2);
         # the DAW on the Allen & Heath desks only; Mac (Apple Silicon and Intel) and Windows 10 and 11 (64-bit).
         name="Console Bridge", abbr="FREE", tag="Free", accent="green",
-        icon="midi-bridge.png", gallery=True, affiliated=True, status="free",
+        icon="midi-bridge.png", gallery=False, affiliated=True, status="free",
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
                 ("Consoles", "Eight, from four makers")],
-        store=CHECKOUT["midi-bridge"], youtube="2M57Z-v7fs0",
+        store=CHECKOUT["midi-bridge"], youtube=None, video=False,
         seo_title="Console Bridge (formerly MIDI Bridge) — a free control link for your console",
         seo_desc=("Console Bridge (formerly MIDI Bridge): one free control link between your show computer and your "
                   "console. Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves "
@@ -936,8 +936,8 @@ PRODUCTS = {
         # 1.4.0 (release day): the copy bank's "Coming with 1.4.0" for Talk Light, checked against CHANGELOG
         # 1.4.0. Consoles (brief §6): the dLive, Avantis, SQ, WING and DiGiCo SD and Quantum; never the Qu or LV1.
         name="Talk Light Trigger", abbr="TLT", tag="Multi-console", accent="blue",
-        icon="talk-light-trigger.png", gallery=True, affiliated=True, status="buy", trial=True, price="$19",
-        store=CHECKOUT["talk-light-trigger"], trial_store=CHECKOUT["talk-light-trigger-trial"], youtube="jP2Yyvd1uq4",
+        icon="talk-light-trigger.png", gallery=False, affiliated=True, status="buy", trial=True, price="$19",
+        store=CHECKOUT["talk-light-trigger"], trial_store=CHECKOUT["talk-light-trigger-trial"], youtube=None, video=False,
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
                 ("Consoles", "dLive, Avantis, SQ, WING, DiGiCo SD &amp; Quantum")],
@@ -1029,7 +1029,7 @@ PRODUCTS = {
                      "The free <a href=\"/products/console-bridge/\">Console Bridge</a> holds the one connection to "
                      "the console for all your dylanmaudio apps; the console and its address are set once, there. "
                      "The Cancel key works through it too."),
-                    ("Stream Deck control &mdash; and a Stream Deck that flashes too.",
+                    ("Stream Deck control on the dLive &mdash; and a Stream Deck that flashes too.",
                      "Run and Threshold on Bitfocus Companion keys with the talk state fed back, and a Talk flash "
                      "page: when someone talks your Stream Deck jumps to a page of blinking keys, and goes back when "
                      "they stop. With the <a href=\"/products/companion/\">free dylanmaudio Companion module</a>."),
@@ -1087,8 +1087,8 @@ PRODUCTS = {
         # 1.4.0 (release day): the copy bank's "Coming with 1.4.0" for Pilot Tone, checked against CHANGELOG
         # 1.4.0. Consoles (brief §6): the dLive, Avantis, SQ, WING and DiGiCo SD and Quantum; never the Qu or LV1.
         name="Pilot Tone Trigger", abbr="PTT", tag="Multi-console", accent="blue",
-        icon="pilot-tone-trigger.png", gallery=True, affiliated=True, status="buy", trial=True, price="$59",
-        store=CHECKOUT["pilot-tone-trigger"], trial_store=CHECKOUT["pilot-tone-trigger-trial"], youtube="GOfFZzGTEuA",
+        icon="pilot-tone-trigger.png", gallery=False, affiliated=True, status="buy", trial=True, price="$59",
+        store=CHECKOUT["pilot-tone-trigger"], trial_store=CHECKOUT["pilot-tone-trigger-trial"], youtube=None, video=False,
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
                 ("Consoles", "dLive, Avantis, SQ, WING, DiGiCo SD &amp; Quantum")],
@@ -1193,7 +1193,7 @@ PRODUCTS = {
                      "pulses amber while the console can&rsquo;t be reached."),
                     ("Gentle on the show interface.",
                      "One input channel, a large buffer, and it never changes the sample rate."),
-                    ("Stream Deck control.",
+                    ("Stream Deck control, on the dLive.",
                      "Run, Auto / Latch, Reset, Flip A/B and the tone generator on Bitfocus Companion keys, with a "
                      "status tile that goes red on a lost tone, amber when latched on the backup and violet when "
                      "Signal Integrity sees damage. With the <a href=\"/products/companion/\">free dylanmaudio Companion module</a>."),
@@ -1398,8 +1398,12 @@ HUES = {
 }
 
 REQUIREMENTS = "macOS 11 or later &middot; Apple Silicon and Intel"
+# Extended to the other makers the apps now name (MARKETING MANAGER, 7 Dec, for the
+# Console Bridge 1.5.0 release day); still in every page's footer, where the
+# operator's 18 Sept rule keeps it.
 NONAFFIL = ("Developed independently by dylanmaudio and not affiliated with, endorsed by, or supported by "
-            "Allen&nbsp;&amp;&nbsp;Heath Ltd. dLive, Avantis, SQ and Qu are trademarks of Allen&nbsp;&amp;&nbsp;Heath Ltd, "
+            "Allen&nbsp;&amp;&nbsp;Heath, Behringer, DiGiCo, Waves or any other console maker. dLive, Avantis, SQ, Qu, "
+            "WING, SD, Quantum, LV1 and the other console names on this site are trademarks of their respective owners, "
             "used here for identification only.")
 
 

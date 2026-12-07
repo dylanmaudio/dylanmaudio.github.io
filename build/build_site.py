@@ -315,8 +315,8 @@ __SEO__
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker"><span class="tick">//</span>&nbsp; Software</div>
-      <h2>Tools I build for the console &mdash; starting with the dLive.</h2>
-      <p>From a complete automation platform and a show recorder to focused menu-bar utilities &mdash; designed on tour, tested at showtime. The dLive is the first console; more manufacturers are on the way.</p>
+      <h2>Tools I build for the console in front of you.</h2>
+      <p>From a complete automation platform and a show recorder to focused menu-bar utilities, designed on tour and tested at showtime. The utilities work with consoles from Allen &amp; Heath, Behringer, DiGiCo and Waves (each app&rsquo;s page lists its desks). Console Control and Show Recorder start with the dLive, with more manufacturers on the way.</p>
     </div>
 
     <article class="flagship">

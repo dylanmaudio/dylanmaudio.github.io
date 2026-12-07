@@ -17,7 +17,7 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "1 December 2026"
+UPDATED = "9 December 2026"   # release day: Console Menubar Utilities; move it if the day moves
 
 PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
 FREE = ("midi-bridge", "companion")

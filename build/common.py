@@ -170,9 +170,9 @@ def download_page(slug):
 # "trial" take over an app's button only once DOWNLOADS has its files (so the
 # email carries the download); an app without them keeps its old link, or its
 # download page with neither kind here.
-LIST_KINDS = {"notify", "trial", "free"}
-# "beta" (in LIST_KINDS or not): the beta pages' Download button opens the sign-up
-# form for the beta, or (without it) links its download page. The operator's call (8 Dec).   # trial from TCT 1.5.0 (operator, 3 Dec: "email form first - prior to download"); free from Console Bridge 1.5.0 (operator, 5 Dec: "Any trial or free download requires an email address")
+LIST_KINDS = {"notify", "trial", "free", "beta"}   # trial from TCT 1.5.0 (operator, 3 Dec: "email form first - prior to download"); free from Console Bridge 1.5.0 (operator, 5 Dec: "Any trial or free download requires an email address"); beta from 8 Dec (operator: "yes beta downloads must ask for an email", via MARKETING MANAGER)
+# "beta": the beta pages' Download button opens the sign-up form for the beta (kind "beta");
+# without it, the button links the beta's download page (/download/<app>-beta/).
 # The sign-up form's optional "Your console" question (operator OK'd, 6 Dec 2026;
 # brief website-release-day-dec-2026 §4): sent as `console`, the slug only, never
 # the label; /subscribe ignores a value it doesn't know. On every sign-up kind.

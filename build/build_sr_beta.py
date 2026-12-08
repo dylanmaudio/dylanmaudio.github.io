@@ -298,12 +298,12 @@ def build():
                 + "<p>In 0.2.18 to 0.3.4. The full list comes with the download.</p>" + B.items(NEW), "new"),
         B.block(B.kick("What it is")
                 + "<p>A multitrack recorder for front of house, from any console through any audio interface. Built "
-                  "to be left running for a whole show and trusted, with the after-show work in the same window.</p>"
+                  "to be robust and trusted for a whole show, with the after-show work in the same window.</p>"
                 + B.items(WHAT)),
         B.block(B.kick("Your first session, in eight steps")
                 + "<p>Set it up before doors, at the desk or at home with the interface.</p>"
                 + B.steps(FIRST_SESSION), "start"),
-        B.block(B.kick("Built to be left running all night")
+        B.block(B.kick("Built to be robust, all night")
                 + "<p>What it does so you can watch the show, not the recorder.</p>" + B.items(SHOW_SAFE)),
         B.block(B.kick("Timecode, built in")
                 + "<p>Patch the LTC row to the input carrying code, or follow MTC, and the header shows it: green "

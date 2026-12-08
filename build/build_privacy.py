@@ -124,10 +124,12 @@ def signup_text():
     free apps and trials not yet on it keep the Lemon Squeezy line."""
     kinds, left, moved = form_kinds()
     kinds.add("notify")
-    what = [w for k, w in (("free", "Free downloads"), ("trial", "free trials"), ("notify", "Get notified"))
-            if k in kinds]
+    if "beta" in C.LIST_KINDS and C.BETAS:
+        kinds.add("beta")   # the beta pages' form (build_beta.signup_bits)
+    what = [w for k, w in (("free", "Free downloads"), ("beta", "betas"), ("trial", "free trials"),
+                           ("notify", "Get notified")) if k in kinds]
     what[0] = what[0][0].upper() + what[0][1:]
-    dl = bool(kinds & {"free", "trial"})
+    dl = bool(kinds & {"free", "trial", "beta"})
     txt = (SIGNUPS_LIST
            .replace("__LIST_WHAT__", (", ".join(what[:-1]) + " and " + what[-1]) if len(what) > 1 else what[0])
            .replace("__LIST_S__", "" if len(what) > 1 else "s")

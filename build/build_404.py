@@ -139,7 +139,7 @@ __APPS__
 <footer class="site">
   <div class="foot-inner">
     <div class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
-    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/find-my-key/">Find my key</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
+    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a>__TIPS_LINK__<a href="/find-my-key/">Find my key</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
   <div class="foot-legal">__NONAFFIL__</div>
@@ -165,7 +165,7 @@ def build():
         if f'id="{frag}"' not in home:
             raise SystemExit(f'404 page links to /#{frag}, but index.html has no id="{frag}"')
     out = (HTML.replace("__APPS__", apps())
-               .replace("__DISCORD_URL__", C.DISCORD_URL)
+               .replace("__DISCORD_URL__", C.DISCORD_URL).replace("__TIPS_LINK__", C.tips_foot_link())
                .replace("__DISCORD_SVG__", C.DISCORD_SVG)
                .replace("__STORE_URL__", C.STORE_URL)
                .replace("__NONAFFIL__", C.NONAFFIL))

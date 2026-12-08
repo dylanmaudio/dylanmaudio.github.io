@@ -144,7 +144,7 @@ def build():
     out = (out.replace("__ENDPOINT__", ENDPOINT)
               .replace("__CONTACT__", CONTACT)
               .replace("__LS_ORDERS__", LS_ORDERS)
-              .replace("__DISCORD_URL__", C.DISCORD_URL)
+              .replace("__DISCORD_URL__", C.DISCORD_URL).replace("__TIPS_LINK__", C.tips_foot_link())
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL)
               .replace("__NONAFFIL__", C.NONAFFIL))

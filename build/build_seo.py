@@ -27,6 +27,8 @@ PAGES = [
     ("find-my-key/", "0.4"),
     ("ltc-wav/", "0.6"),
 ]
+if C.tips_live():   # build_tips.py writes /tips/ only once a tip has a YouTube id
+    PAGES.append(("tips/", "0.5"))
 
 def build():
     today = datetime.date.today().isoformat()

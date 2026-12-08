@@ -214,7 +214,7 @@ def nav(active="software"):
 FOOTER = f"""<footer class="site">
   <div class="foot-inner">
     <div class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
-    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="{C.DISCORD_URL}" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/find-my-key/">Find my key</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
+    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="{C.DISCORD_URL}" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a>{C.tips_foot_link()}<a href="/find-my-key/">Find my key</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
   <div class="foot-legal">{C.NONAFFIL}</div>
@@ -298,6 +298,76 @@ def video_block(p):
         inner = (f'<div class="video-soon"><span class="ring">{PLAY}</span>'
                  f'<span class="lbl">Intro video coming soon</span></div>')
     return f'<section><div class="video-wrap"><div class="video-frame">{inner}</div></div></section>'
+
+
+# The tips cards (common.TIPS): shared by the product pages' Tips row and /tips/
+# (build_tips.py). A card is a button over the tip's own cover; pressing it swaps
+# in the youtube-nocookie player in place, at 9:16, so nothing loads from YouTube
+# until then (the privacy page covers youtube-nocookie).
+TIPS_CSS = """
+  .tips-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:22px 16px;}
+  .tip{margin:0;display:flex;flex-direction:column;gap:10px;}
+  .tip-frame{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--border);
+    background:#000;}
+  .tip-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .tip-play{all:unset;position:absolute;inset:0;cursor:pointer;display:block;}
+  .tip-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .tip-play .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;
+    border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.35);
+    transition:transform .15s ease,background .15s ease;}
+  .tip-play .play svg{width:24px;height:24px;fill:#fff;margin-left:3px;}
+  .tip-play:hover .play,.tip-play:focus-visible .play{transform:translate(-50%,-50%) scale(1.08);background:var(--ac);}
+  .tip-play:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:16px;}
+  .tip-len{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:12px;color:#fff;
+    background:rgba(0,0,0,0.6);padding:3px 7px;border-radius:6px;}
+  .tip figcaption{display:flex;flex-direction:column;gap:4px;}
+  .tip-t{font-weight:600;color:var(--text);line-height:1.3;}
+  .tip-t .n{color:var(--ac);}
+  .tip-l{font-size:0.9rem;color:var(--muted);line-height:1.45;}
+  .tips-all{display:inline-block;margin-top:20px;color:var(--blue);} .tips-all:hover{text-decoration:underline;}
+"""
+
+TIPS_JS = r"""
+(function(){
+  document.querySelectorAll('.tip-play[data-yt]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&playsinline=1&rel=0';
+      f.title=b.dataset.title||'Tip video';
+      f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen=true;
+      b.replaceWith(f);
+    });
+  });
+})();
+"""
+
+
+def tip_card(t):
+    app = C.PRODUCTS[t["app"]]["name"]
+    title = htmlmod.escape(f'{app} tip {t["n"]}: {htmlmod.unescape(t["title"])}', quote=True)
+    return (f'<figure class="tip"><div class="tip-frame">'
+            f'<button type="button" class="tip-play" data-yt="{htmlmod.escape(t["youtube"], quote=True)}" '
+            f'data-title="{title}" aria-label="Play {title} ({t["length"]})">'
+            f'<img src="/assets/{t["cover"]}" alt="" loading="lazy" width="360" height="640" />'
+            f'<span class="play">{PLAY}</span><span class="tip-len">{t["length"]}</span></button></div>'
+            f'<figcaption><span class="tip-t"><span class="n">Tip {t["n"]} &middot;</span> {t["title"]}</span>'
+            f'<span class="tip-l">{t["line"]}</span></figcaption></figure>')
+
+
+def tip_cards(tips):
+    return '<div class="tips-row">' + "".join(tip_card(t) for t in tips) + "</div>"
+
+
+def tips_block(slug):
+    """The product page's Tips row: that app's tips, and a link to its section of /tips/."""
+    tips = C.tips_for(slug)
+    if not tips:
+        return ""
+    return (f'<section class="p-tips"><div class="wrap">'
+            f'<div class="kicker p-sec-k"><span class="tick">//</span>&nbsp; Tips</div>'
+            f'{tip_cards(tips)}<a class="tips-all" href="/tips/#{C.page_slug(slug)}">All tips &rarr;</a>'
+            f'</div></section>\n\n')
 
 
 CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
@@ -849,7 +919,7 @@ def build_page(slug, p):
 <title>{p_title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {seo}
-<style>{CSS}{SIGNUP_CSS if signup_kind(slug, p) else ''}</style>
+<style>{CSS}{SIGNUP_CSS if signup_kind(slug, p) else ''}{TIPS_CSS if C.tips_for(slug) else ''}</style>
 </head>
 <body class="product{(' hue-' + p['hue']) if p.get('hue') else ''}">
 {nav("software")}
@@ -872,7 +942,7 @@ def build_page(slug, p):
 
 {video_block(p)}
 
-{gallery_block(slug, p)}
+{tips_block(slug)}{gallery_block(slug, p)}
 
 <section><div class="wrap p-grid">
   <div class="p-body">
@@ -904,7 +974,7 @@ def build_page(slug, p):
   {WHATS_NEW_JS}
   {C.SALE_GUARD_JS}
   {C.UTM_PASS_JS}
-  {GALLERY_JS}{signup_js(slug, p)}
+  {GALLERY_JS}{signup_js(slug, p)}{TIPS_JS if C.tips_for(slug) else ''}
 </script>
 </body>
 </html>"""

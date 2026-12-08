@@ -65,6 +65,9 @@ REDIRECTS = {
     # Your orders and downloads (operator, 16 Nov 2026, #587).
     "orders":   (ORDERS_URL, "your orders on the store"),
 }
+# /tips needs no entry: the tips page itself is tips/index.html (build_tips.py), and
+# Pages answers /tips with /tips/, as it does /cc-beta.
+
 # An app whose pages moved (common.PAGE_SLUG) keeps its old addresses as redirects:
 # /products/midi-bridge/ for links and search results from before the rename, and
 # /download/midi-bridge/, which never existed, for guesses.

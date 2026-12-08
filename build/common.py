@@ -163,6 +163,49 @@ def page_slug(slug):
     return PAGE_SLUG.get(slug, slug)
 
 
+# The tips videos (MARKETING MANAGER, 9 Dec 2026; operator: "yes update it ready to go for
+# the Dec 15 launch"; dylanmaudio-marketing briefs/tips-on-the-website.md). YouTube hosts
+# them as Shorts; the site shows them on /tips/ (build_tips.py) and in a Tips row on the
+# app's product page, as tall cards that swap in the youtube-nocookie player on a press,
+# so nothing loads from YouTube until then. One entry per tip, in series order:
+#   app      the app's id (a PRODUCTS key)
+#   n        its number in that app's series
+#   title    and line: from the video's post copy (briefs/reels/02 Social copy.md)
+#   youtube  the Short's id, or None. AN ENTRY WITH NO ID DOESN'T RENDER, so the list can
+#            go up before the uploads; with none rendering there's no /tips/ page, link,
+#            short link or sitemap entry at all.
+#   length   as shown on the card, "0:54"
+#   cover    a 9:16 still under assets/ (the build fails if a rendering tip's is missing)
+TIPS = [
+    dict(app="console-control", n=1, title="How it connects",
+         line="Where the timecode goes, from the playback rig to Console Control, and how the cues get back "
+              "to the console.",
+         youtube=None, length="0:54", cover="tips/console-control-1.jpg"),
+    dict(app="console-control", n=2, title="Session setup in under a minute",
+         line="Import a show&rsquo;s multitrack, and Console Control lays out the songs and maps the tempo "
+              "from the click.",
+         youtube=None, length="1:14", cover="tips/console-control-2.jpg"),
+]
+
+
+def tips_for(slug=None):
+    """The tips that render (they have a YouTube id), for one app or all, in series order."""
+    out = [t for t in TIPS if t["youtube"] and (slug is None or t["app"] == slug)]
+    for t in out:
+        if not (ROOT / "assets" / t["cover"]).exists():
+            raise SystemExit(f"tips: {t['app']} tip {t['n']} has a YouTube id but no cover at assets/{t['cover']}")
+    return sorted(out, key=lambda t: (list(PRODUCTS).index(t["app"]), t["n"]))
+
+
+def tips_live():
+    return bool(tips_for())
+
+
+def tips_foot_link():
+    """The footer's Tips link, only once a tip renders."""
+    return '<a href="/tips/">Tips</a>' if tips_live() else ""
+
+
 def product_page(slug):
     """/products/<page slug>/ for an app."""
     return f"/products/{page_slug(slug)}/"

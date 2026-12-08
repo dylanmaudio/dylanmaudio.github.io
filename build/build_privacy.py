@@ -166,7 +166,7 @@ def build():
     body = (BODY.strip("\n").replace("__UPDATED__", updated)
                 .replace("__DOWNLOADS__", DOWNLOADS_LI if C.DOWNLOADS else ""))
     out = (head + body.replace("__SIGNUPS__", signups).replace("__BUYERS__", BUYERS_LI) + "\n" + tail)
-    out = (out.replace("__DISCORD_URL__", C.DISCORD_URL)
+    out = (out.replace("__DISCORD_URL__", C.DISCORD_URL).replace("__TIPS_LINK__", C.tips_foot_link())
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL)
               .replace("__NONAFFIL__", C.NONAFFIL))

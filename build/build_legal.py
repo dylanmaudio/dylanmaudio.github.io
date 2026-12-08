@@ -105,7 +105,7 @@ def page(body, title, description):
                 .replace("</style>", PV.CSS + "</style>"))
     assert f"<title>{title}" in head and "noindex" not in head
     out = (head + body.strip("\n").replace("__UPDATED__", UPDATED).replace("__EMAIL__", EMAIL) + "\n" + tail)
-    return (out.replace("__DISCORD_URL__", C.DISCORD_URL)
+    return (out.replace("__DISCORD_URL__", C.DISCORD_URL).replace("__TIPS_LINK__", C.tips_foot_link())
                .replace("__DISCORD_SVG__", C.DISCORD_SVG)
                .replace("__STORE_URL__", C.STORE_URL)
                .replace("__NONAFFIL__", C.NONAFFIL))

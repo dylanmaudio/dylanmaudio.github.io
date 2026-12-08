@@ -184,7 +184,7 @@ TIPS = [
     dict(app="console-control", n=2, title="Session setup in under a minute",
          line="Import a show&rsquo;s multitrack, and Console Control lays out the songs and maps the tempo "
               "from the click.",
-         youtube=None, length="1:14", cover="tips/console-control-2.jpg"),
+         youtube=None, length="1:15", cover="tips/console-control-2.jpg"),
 ]
 
 

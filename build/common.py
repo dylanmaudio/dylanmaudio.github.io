@@ -365,7 +365,7 @@ PRODUCTS = {
             "Every channel to its own file: from any console, through Dante, MADI, SoundGrid, USB or your interface of choice",
             "Your 2-track, mastered by the time the show ends: a killer mastering chain, built in, live as you "
             "record or offline after the show",
-            "Built to be left running: disk-time warnings, a pre-record buffer, a second copy, crash recovery, "
+            "Built to be left running: disk-time warnings, a pre-record buffer, a redundant copy, crash recovery, "
             "and every dropout marked",
             "Sample-rate conversion on the fly: record and play back at 48 kHz on a 96 kHz interface, for half the disk space",
             "Edit like a DAW: split, trim, slip, clip gain, ripple-delete a song",

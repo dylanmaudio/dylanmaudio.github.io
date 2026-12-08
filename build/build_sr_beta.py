@@ -31,7 +31,8 @@ import build_products as P
 import build_beta as B          # the guide's building blocks and styles, shared with /cc-beta
 
 SLUG = "sr-beta"
-NAME = "Show Recorder"
+NAME = "Console Recorder"
+FORMERLY = "Show Recorder"   # said once, in the description, through January (MARKETING MANAGER, 8 Dec 2026)
 ICON = "show-recorder.png"
 # The build, its files and its second download: C.BETAS (GitHub Releases, from
 # 8 Dec 2026, in place of the Lemon Squeezy checkout).
@@ -80,8 +81,8 @@ NEW = [  # Since 0.2.17: the CHANGELOGs of 0.2.18 to 0.3.4 as built (apps main 4
      "and stay chosen. Turning it off no longer moves the mix, click and LTC onto the multitrack interface&rsquo;s "
      "outputs, where they could play into the desk: they wait to be patched. (0.3.3, 0.3.4)"),
     ("Before you update.",
-     "Show Recorder no longer makes a MIDI port when it opens. If another app sends it MTC or MMC, turn on "
-     "<b>Settings &rarr; MIDI &rarr; Make Show Recorder MIDI In</b>; hearing the desk through Console Bridge "
+     "Console Recorder no longer makes a MIDI port when it opens. If another app sends it MTC or MMC, turn on "
+     "<b>Settings &rarr; MIDI &rarr; Make Console Recorder MIDI In</b>; hearing the desk through Console Bridge "
      "doesn&rsquo;t need it. A session saved by 0.3.2 won&rsquo;t open in an earlier beta. (0.3.2)"),
     ("A new Mixer.",
      "Every track in the mix gets its own channel strip: EQ, compressor, pan, fader, meter, M and S. L/R Mix is now "
@@ -105,7 +106,7 @@ NEW = [  # Since 0.2.17: the CHANGELOGs of 0.2.18 to 0.3.4 as built (apps main 4
      "macOS&rsquo;s audio restarts, the interface opens again by itself, and a stuck one no longer freezes the "
      "window. (0.2.18)"),
     ("A copy every 30 seconds.",
-     "Show Recorder keeps a copy of a changed session, never during a take. After a crash or a forced quit, "
+     "Console Recorder keeps a copy of a changed session, never during a take. After a crash or a forced quit, "
      "it&rsquo;s offered back when you next open the session. (0.2.18)"),
     ("Sessions in, files found.",
      "<b>Import Reaper Project</b> is back on the File menu. <b>Find Missing Files</b> puts each clip back on its "
@@ -190,7 +191,7 @@ TIMECODE = [
      "<b>Follow timecode</b> in playback: a virtual soundcheck driven by the show&rsquo;s own code. Never during "
      "a take."),
     ("LTC and MTC for the desk.",
-     "Play timecode on the LTC row&rsquo;s output, or MTC out, so a console or show controller can chase Show "
+     "Play timecode on the LTC row&rsquo;s output, or MTC out, so a console or show controller can chase Console "
      "Recorder."),
 ]
 
@@ -280,7 +281,7 @@ def ctas(discord_label="Beta feedback"):
 def build():
     p = dict(name=NAME, icon=ICON, gallery=True)
     title = f"{NAME} beta — Dylan [M] Audio"
-    desc = (f"The {NAME} beta: multitrack recording for live shows, free until {BETA_UNTIL}. "
+    desc = (f"The {NAME} (formerly {FORMERLY}) beta: multitrack recording for live shows, free until {BETA_UNTIL}. "
             "What it does, how to get it, and your first session.")
     seo = C.seo_head(f"{SLUG}/", title, desc, image=f"assets/{ICON}", noindex=True)
     su_css, su_dialog, su_js = B.signup_bits("show-recorder", p)

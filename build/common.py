@@ -124,6 +124,9 @@ BETAS = {
         "until": "1 January 2027", "os": "macOS 11 or later &middot; Apple Silicon and Intel",
         "mac": "https://github.com/dylanmaudio/downloads/releases/download/show-recorder-0.3.4-BETA/Show-Recorder-0.3.4-BETA-Mac.dmg",
         "bridge": "midi-bridge", "bridge_why": "the console&rsquo;s names, colours and scenes come through it",
+        # Console Recorder's old name, said once on its beta download page through January
+        # (MARKETING MANAGER, 8 Dec 2026, as Console Bridge does with MIDI Bridge).
+        "formerly": "Show Recorder",
     },
 }
 
@@ -384,10 +387,10 @@ PRODUCTS = {
         # (briefs/show-recorder-reels.md §3) — change both together.
         # Get notified: CHECKOUT["show-recorder-notify"] once the $0 COMING SOON
         # product exists (copy/store-pages.md); until then the Discord.
-        name="Show Recorder", abbr="", tag="Coming in December", when="in December", accent="red", hue="sr",
+        name="Console Recorder", abbr="", tag="Coming in December", when="in December", accent="red", hue="sr",
         icon="show-recorder.png", affiliated=True, status="coming", store=None, youtube=None,
         video=False, gallery=True, manual=False, notify=CHECKOUT.get("show-recorder-notify"),
-        seo_title="Show Recorder — the DAW for live sound: multitrack recording and mastering",
+        seo_title="Console Recorder (formerly Show Recorder) — the DAW for live sound: multitrack recording and mastering",
         seo_desc=("A DAW built for live sound: every channel from any console to its own file, the 2-track mastered "
                   "as it records, and a virtual soundcheck. Coming in December."),
         # The two headings the operator chose (6 Nov 2026) and locked in (7 Nov): "a DAW, specifically
@@ -396,7 +399,8 @@ PRODUCTS = {
         # subtitle; "Your 2-track, mastered by the time the show ends" moved to the features.
         tagline=("The DAW built for live sound. A robust record and playback solution with direct console "
                  "integration, and in-built mix post-processing."),
-        lead=("Show Recorder is a DAW built for live sound. Every channel from any console records to its own file, "
+        lead=("Console Recorder (formerly Show Recorder) is a DAW built for live sound. Every channel from any console "
+              "records to its own file, "
               "through any interface the Mac sees, and it&rsquo;s built to be robust for the whole show. The "
               "desk&rsquo;s 2-track and the crowd mics run through a full mastering chain as the show records, so "
               "the mix is mastered and ready to hand over seconds after you press Stop. Then edit, find the songs, "
@@ -438,7 +442,7 @@ PRODUCTS = {
                  "whatever the desk."),
                 ("Your recording&rsquo;s sample rate, not the network&rsquo;s.",
                  "A 96&nbsp;kHz Dante network doesn&rsquo;t have to mean 96&nbsp;kHz files. Switch on Sample rate "
-                 "conversion and Show Recorder records at the rate you choose, from 44.1 to 192&nbsp;kHz, converted "
+                 "conversion and Console Recorder records at the rate you choose, from 44.1 to 192&nbsp;kHz, converted "
                  "on the fly as it records, while the interface and the rest of the network stay exactly where they "
                  "are. Fifty channels of 24-bit audio at 96&nbsp;kHz is about 52&nbsp;GB an hour; at 48&nbsp;kHz "
                  "it&rsquo;s about 26. The top bar shows both rates &mdash; &ldquo;recording 48&nbsp;kHz &middot; "

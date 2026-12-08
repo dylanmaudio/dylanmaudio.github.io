@@ -36,8 +36,13 @@ REDIRECTS = {
     # type from a video.
     # Show Recorder's, for its Reels' end card and the bio link: /sr to match /cc, and
     # the long form that dylanmaudio-marketing briefs/show-recorder-reels.md names.
-    "sr":            ("/products/show-recorder/", "Show Recorder"),
-    "show-recorder": ("/products/show-recorder/", "Show Recorder"),
+    # Console Recorder, its new name (operator, 8 Dec 2026): /cr, to match /cc and /cb, for
+    # future Reels' end cards, and the long form; /sr and /show-recorder stay for links
+    # already out (MARKETING MANAGER, 8 Dec). The slug stays show-recorder.
+    "sr":            ("/products/show-recorder/", "Console Recorder"),
+    "show-recorder": ("/products/show-recorder/", "Console Recorder"),
+    "cr":               ("/products/show-recorder/", "Console Recorder"),
+    "console-recorder": ("/products/show-recorder/", "Console Recorder"),
     "mitrokicks":    ("/products/mitrokicks/", "[M]itrokicks"),
     # Console Bridge, MIDI Bridge's new name (operator, 1 Dec 2026). /cb, to match
     # /cc and /sr, is its page, for posts. /console-bridge/ is what Talk Light and

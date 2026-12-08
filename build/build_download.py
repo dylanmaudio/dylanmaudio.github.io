@@ -126,7 +126,7 @@ def beta_main_html(slug, p, b):
             f'    <div class="kicker"><span class="tick">//</span>&nbsp; Beta download</div>\n'
             f'    <div class="app-id">\n      <img src="/assets/{p["icon"]}" alt="" width="56" height="56" />\n'
             f'      <h1>{name} {htmlmod.escape(b["version"])} beta</h1>\n    </div>\n'
-            f'    <p class="lede">The {name} beta, free until {b["until"]}. Everything is switched on.</p>\n'
+            f'    <p class="lede">The {name}{" (formerly " + b["formerly"] + ")" if b.get("formerly") else ""} beta, free until {b["until"]}. Everything is switched on.</p>\n'
             f'    <div class="dl-row" id="dl-row">{"".join(btns)}</div>\n'
             f'    <p class="dl-meta">{b.get("os", "")}</p>\n'
             f'    <p class="dl-win">Install <b>{blabel}</b> too: {b["bridge_why"]}. '

@@ -72,7 +72,7 @@ NEW = [  # Since 0.3.15: the CHANGELOG entries v0.3.18 (0.3.16 and 0.3.17 folded
      "reopens it at the new rate, keeping the playhead and the chase. If the interface fails, the reference tracks are muted rather than played from "
      "the Mac&rsquo;s speakers. Panic while Console Bridge restarts sends nothing later by itself. A show "
      "you haven&rsquo;t saved yet is autosaved too. (0.3.18)"),
-    ("Edit the reference audio, as in Show Recorder.",
+    ("Edit the reference audio, as in Console Recorder.",
      "<kbd>B</kbd> splits clips at the playhead; drag a clip&rsquo;s edge to trim it, <kbd>⌥⌘</kbd>-drag to slip "
      "the audio, and <kbd>⌘C</kbd>, <kbd>⌘X</kbd>, <kbd>⌘V</kbd> copy, cut and paste. Clip gain&hellip; and "
      "Export clip&hellip; are on a clip&rsquo;s right-click menu. Zoom in to a quarter of a frame, and "
@@ -105,7 +105,7 @@ NEW = [  # Since 0.3.15: the CHANGELOG entries v0.3.18 (0.3.16 and 0.3.17 folded
      "size it. Reference out (<kbd>⌘⇧M</kbd>, or REF on the transport) mutes every reference track in one press. "
      "(0.3.18, 0.4.1)"),
     ("And smaller things.",
-     "Show Recorder 0.3.3 or later, open beside it, prints this show&rsquo;s markers and regions on its takes, "
+     "Console Recorder 0.3.3 or later, open beside it, prints this show&rsquo;s markers and regions on its takes, "
      "placed from Console Control&rsquo;s playhead, so the recording needs no timecode. "
      "Export Audio&hellip; can write the Mix, the LTC and the Click as three files. A track&rsquo;s Colour&hellip; "
      "offers the console&rsquo;s own strip colours. <kbd>⌥</kbd>-drag erases cues, and <kbd>⌥</kbd>-click "
@@ -351,7 +351,7 @@ def build():
 
     guide = "".join([
         block(kick("New since 0.3.15")
-              + "<p>0.3.18 to 0.4.4: MIDI Bridge becomes Console Bridge, the reference tracks get Show "
+              + "<p>0.3.18 to 0.4.4: MIDI Bridge becomes Console Bridge, the reference tracks get Console "
                 "Recorder&rsquo;s editing, Processing is redrawn, and a run of fixes found at shows makes it "
                 "safer. The full list comes with the download.</p>"
               + items(NEW), "new"),

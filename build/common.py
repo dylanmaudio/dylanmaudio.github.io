@@ -404,8 +404,8 @@ PRODUCTS = {
               "One licence covers every future version: no paid upgrades."),
         features=[
             # The December cards' five, in their order (operator, 1 Dec 2026); the rest follow.
-            "Set up from the console: channel names and colours read from the desk, its mixes recorded on a "
-            "separate Sub-Mixer interface, its scene recalls as markers (the dLive first, more manufacturers on the way)",
+            "Set up from the console: your input list, names and colours, in sync with the desk; its mixes "
+            "recorded on a separate Sub-Mixer interface; its scene recalls as markers (the dLive first, more manufacturers on the way)",
             "Every channel to its own file: from any console, through Dante, MADI, SoundGrid, USB or your interface of choice",
             "Your 2-track, mastered by the time the show ends: a killer mastering chain, built in, live as you "
             "record or offline after the show",
@@ -448,8 +448,8 @@ PRODUCTS = {
                  "off and a session simply runs at the interface&rsquo;s rate."),
                 ("Built to be left running.",
                  "Before you start, it tells you how long the disk can record against the show&rsquo;s length, and "
-                 "warns you before a FAT32 drive cuts a track short. Pre-record keeps the seconds before you pressed "
-                 "Record, so a late press still has the count-in. A second copy of every take goes to another drive, "
+                 "warns you before a FAT32 drive cuts a track short. Pre-record: missing the record button when the "
+                 "set drops still captures the time beforehand. A redundant copy is recorded to a backup drive, "
                  "a take is recovered after a crash or a power cut, and every dropout is counted and marked where it "
                  "happened."),
                 ("A DAW, built around the show.",
@@ -459,7 +459,7 @@ PRODUCTS = {
                  "set them, saved with the session and carried night to night, and the FOH meter reads loudness, "
                  "range, true peak and phase."),
                 ("Play the night back out.",
-                 "Every track plays back out where it came in, for a virtual soundcheck with no band on stage. "
+                 "A virtual soundcheck: last night&rsquo;s show back through the desk, 1-to-1 with your record inputs. "
                  "Soundcheck mute and solo choose what reaches the desk, and playback can follow the show&rsquo;s "
                  "timecode."),
                 ("Every song, found and exported.",
@@ -500,7 +500,7 @@ PRODUCTS = {
                  "No. One licence covers two Macs and every future version, with no upgrade fees."),
                 ("What if it crashes, or the power goes, mid-show?",
                  "The take is recovered when the session next opens: everything written to disk is kept. With a "
-                 "second copy on another drive, a dead main drive doesn&rsquo;t lose the show either."),
+                 "redundant copy recorded to a backup drive, a dead main drive doesn&rsquo;t lose the show either."),
                 ("Do I have to record at my system&rsquo;s sample rate?",
                  "No. Record at 48&nbsp;kHz from a 96&nbsp;kHz system, converted as it records &mdash; half the "
                  "disk &mdash; and the interface&rsquo;s rate is never touched."),

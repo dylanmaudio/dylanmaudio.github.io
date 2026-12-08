@@ -176,7 +176,7 @@ SHOW_SAFE = [
      "<b>Settings &rarr; Recording</b>: a second drive gets the whole session. A slow or unplugged copy never "
      "touches the main recording."),
     ("The downbeat you were late for.",
-     "Pre-record: Off, 2, 5 or 10 s. Every take starts with the seconds before you pressed Record."),
+     "Pre-record: Off, 2, 5 or 10 s. Missing the record button when the set drops still captures the time beforehand."),
 ]
 
 TIMECODE = [

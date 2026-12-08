@@ -34,8 +34,8 @@ SLUG = "sr-beta"
 NAME = "Console Recorder"
 FORMERLY = "Show Recorder"   # said once, in the description, through January (MARKETING MANAGER, 8 Dec 2026)
 # The visible line under the h1 for testers who know the old name (MARKETING MANAGER, 8 Dec 2026).
-# The second sentence waits on DEV: ROADMAP confirming settings carry over; if not, it ends
-# after "new name".
+# The second sentence is confirmed (DEV: ROADMAP, 8 Dec): settings live under the unchanged
+# bundle id, the old sessions folder stays the default, and the installer replaces the old app.
 RENAMED = (f"<b>{FORMERLY} is now {NAME}.</b> The beta updates to the new name, and your sessions and "
            "settings carry over.")
 ICON = "show-recorder.png"

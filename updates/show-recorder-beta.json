@@ -1,6 +1,6 @@
 {
   "version": "0.3.4",
-  "url": "https://dylanmaudio.com/download/show-recorder-beta/",
+  "url": "https://dylanmaudio.com/sr-beta",
   "released": "2026-12-07",
   "notes": "Fixed: a change to a channel's EQ or compressor in the Mixer is saved again (since 0.3.2 it was lost unless you saved with ⌘S). New: clip fades, keys that work with an EQ or compressor window open, any track into Sub-Mixer and Sync, and Console Control's markers on takes without timecode. Install Console Bridge 1.5.0 with it. The beta runs to 1 January 2027.",
   "app": "Show Recorder",

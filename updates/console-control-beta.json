@@ -1,6 +1,6 @@
 {
   "version": "0.4.4",
-  "url": "https://dylanmaudio.com/download/console-control-beta/",
+  "url": "https://dylanmaudio.com/cc-beta",
   "released": "2026-12-07",
   "notes": "New: every cue goes out once, even one snapped between two frames (an Action or an Aux MIDI GO could act twice), and Show Recorder 0.3.3 or later prints your show's regions and markers on its takes without timecode in the recording. Install Console Bridge 1.5.0 with it. The beta runs to 1 January 2027.",
   "app": "Console Control",

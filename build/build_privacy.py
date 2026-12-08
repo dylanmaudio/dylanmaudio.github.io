@@ -12,7 +12,7 @@ two standalone pages can't drift apart.
 import common as C
 import build_404 as NF
 
-UPDATED = "1 December 2026"
+UPDATED = "8 December 2026"   # buyers in Kit, carried ahead of release day (DEV: ROADMAP, 8 Dec: the Lemon Squeezy import waits on it); move it if it goes up later
 
 # Sign-ups: today's text (Lemon Squeezy) until the site's own form is switched
 # on (C.LIST_ENDPOINT); then the text below, dated C.LIST_SINCE. Keep it true
@@ -20,7 +20,14 @@ UPDATED = "1 December 2026"
 SIGNUPS_LS = """      <li><strong>Free trials, free apps and Get notified</strong> go through Lemon Squeezy&rsquo;s store for now, with your email address. I use it to send the download, update news and launch news &mdash; never sold or shared &mdash; and you can unsubscribe from any email.</li>"""
 
 SIGNUPS_LIST = """      <li><strong>__LIST_WHAT__</strong> ask__LIST_S__ for your email address. It goes to my licence service (licence.dylanmaudio.com), which keeps your address, the app, the kind of sign-up, the page you were on and the exact wording you agreed to, with the time &mdash; that&rsquo;s my record of your consent, kept even if you later unsubscribe. Resend (resend.com) sends the email__LIST_MAIL__.</li>
-      <li><strong>The news list</strong> is kept in Kit (kit.com), tagged with the app you asked about.__KIT_IF__ It&rsquo;s update and launch news, never sold or shared, and every email has an unsubscribe link. Sign-ups made through the old Lemon Squeezy store are moving to the same list. Paddle&rsquo;s checkout asks too: tick its box and you join with the app you bought.</li>"""
+      <li><strong>The news list</strong> is kept in Kit (kit.com), tagged with the app you asked about.__KIT_IF__ It&rsquo;s update and launch news, never sold or shared, and every email has an unsubscribe link. Sign-ups made through the old Lemon Squeezy store are moving to the same list. Paddle&rsquo;s checkout asks too: tick its box for news of new apps and offers.</li>"""
+
+# Every customer is in Kit, tagged by the apps they own, for update news;
+# marketing only to opted-in people and pre-Dec-2026 paid customers (operator,
+# 7 Dec 2026, via MARKETING MANAGER). Lemon Squeezy customers are imported only
+# once this line is live. Always shown, form on or off.
+BUYERS_LI = """      <li><strong>Buyers:</strong> if you buy an app, your email address goes to Kit, my email service, tagged with the apps you own, so I can tell you about updates and changes to them. That includes customers of my old Lemon Squeezy store. News of new apps and offers goes only to people who asked for it, and to customers who bought a paid app from me before December 2026. Every email has an unsubscribe link.</li>
+"""
 
 # The app files (C.DOWNLOADS): STRATEGY: Downloads' wording, 2 Dec 2026.
 DOWNLOADS_LI = """      <li><strong>Downloads:</strong> the app files are served from GitHub (github.com/dylanmaudio/downloads), which sees your IP address when you download, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s own privacy statement</a>.</li>
@@ -46,10 +53,10 @@ __DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from 
 
     <h2>The store</h2>
     <ul>
-      <li><strong>The new store:</strong> purchases are made through Paddle (paddle.com), the merchant of record, which works under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Its checkout opens on licence.dylanmaudio.com/checkout. What you type there goes straight to Paddle, including any cookies its checkout uses, and I receive only your name and email after the sale, to send your key.</li>
+      <li><strong>The new store:</strong> purchases are made through Paddle (paddle.com), the merchant of record, which works under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Its checkout opens on licence.dylanmaudio.com/checkout. What you type there goes straight to Paddle, including any cookies its checkout uses, and I receive only your name and email after the sale, to send your key and tell you about updates to what you bought (see Buyers, below).</li>
       <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record for purchases made in its store, which closes on 31 March 2027: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>.</li>
 __SIGNUPS__
-      <li><strong>Meta Pixel:</strong> Lemon Squeezy&rsquo;s store uses Meta&rsquo;s Pixel to count what my ads lead to and to show ads to people who&rsquo;ve visited it. It runs on that store and its checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
+__BUYERS__      <li><strong>Meta Pixel:</strong> Lemon Squeezy&rsquo;s store uses Meta&rsquo;s Pixel to count what my ads lead to and to show ads to people who&rsquo;ve visited it. It runs on that store and its checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
     </ul>
 
     <h2>The apps</h2>
@@ -146,12 +153,14 @@ def build():
     assert "<title>Privacy" in head and "noindex" not in head
     on = bool(C.LIST_ENDPOINT)
     signups = signup_text() if on else SIGNUPS_LS
-    updated = (C.LIST_SINCE or UPDATED) if on else UPDATED
-    if C.DOWNLOADS and C.DOWNLOADS_SINCE:
-        updated = C.DOWNLOADS_SINCE
+    # The latest of the dates a change to the page went up.
+    import datetime as _dt
+    dates = [UPDATED] + ([C.LIST_SINCE] if on and C.LIST_SINCE else []) + (
+        [C.DOWNLOADS_SINCE] if C.DOWNLOADS and C.DOWNLOADS_SINCE else [])
+    updated = max(dates, key=lambda d: _dt.datetime.strptime(d, "%d %B %Y"))
     body = (BODY.strip("\n").replace("__UPDATED__", updated)
                 .replace("__DOWNLOADS__", DOWNLOADS_LI if C.DOWNLOADS else ""))
-    out = (head + body.replace("__SIGNUPS__", signups) + "\n" + tail)
+    out = (head + body.replace("__SIGNUPS__", signups).replace("__BUYERS__", BUYERS_LI) + "\n" + tail)
     out = (out.replace("__DISCORD_URL__", C.DISCORD_URL)
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL)

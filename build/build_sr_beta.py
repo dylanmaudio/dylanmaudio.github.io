@@ -30,7 +30,7 @@ import common as C
 import build_products as P
 import build_beta as B          # the guide's building blocks and styles, shared with /cc-beta
 
-SLUG = "sr-beta"
+SLUG = "cr-beta"   # was sr-beta, which now redirects here (build_redirects)
 NAME = "Console Recorder"
 FORMERLY = "Show Recorder"   # said once, in the description, through January (MARKETING MANAGER, 8 Dec 2026)
 # The visible line under the h1 for testers who know the old name (MARKETING MANAGER, 8 Dec 2026).
@@ -47,8 +47,8 @@ BETA_UNTIL = BETA["until"]            # from 0.2.17 (its CHANGELOG); setup.py BE
 BRIDGE, BRIDGE_HREF = C.beta_bridge("show-recorder")   # "Console Bridge 1.5.0", its download page
 CARDS = "show-recorder-beta"
 FEEDBACK = "mailto:dylan@dylanmaudio.com?subject=Show%20Recorder%20beta"
-MANUAL = "/guides/show-recorder-reference-manual.pdf"
-QUICK_REF = "/guides/show-recorder-quick-reference.pdf"
+MANUAL = "/guides/console-recorder-reference-manual.pdf"
+QUICK_REF = "/guides/console-recorder-quick-reference.pdf"
 
 TAGLINE = "The DAW built for live sound. Your 2-track, mastered by the time the show ends."   # locked in 7 Nov 2026
 LEAD = ("Multitrack recording for live shows, built for FOH. Record every channel from any console, play it back "
@@ -87,7 +87,7 @@ NEW = [  # Since 0.2.17: the CHANGELOGs of 0.2.18 to 0.3.4 as built (apps main 4
      "outputs, where they could play into the desk: they wait to be patched. (0.3.3, 0.3.4)"),
     ("Before you update.",
      "Console Recorder no longer makes a MIDI port when it opens. If another app sends it MTC or MMC, turn on "
-     "<b>Settings &rarr; MIDI &rarr; Make Show Recorder MIDI In</b>; hearing the desk through Console Bridge "
+     "<b>Settings &rarr; MIDI &rarr; Make Console Recorder MIDI In</b>; hearing the desk through Console Bridge "
      "doesn&rsquo;t need it. A session saved by 0.3.2 won&rsquo;t open in an earlier beta. (0.3.2)"),
     ("A new Mixer.",
      "Every track in the mix gets its own channel strip: EQ, compressor, pan, fader, meter, M and S. L/R Mix is now "

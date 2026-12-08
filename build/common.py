@@ -120,7 +120,7 @@ BETAS = {
         "bridge": "midi-bridge", "bridge_why": "every cue reaches the console through it",
     },
     "show-recorder": {
-        "version": "0.3.4", "released": "2026-12-07", "page": "/sr-beta",
+        "version": "0.3.4", "released": "2026-12-07", "page": "/cr-beta",
         "until": "1 January 2027", "os": "macOS 11 or later &middot; Apple Silicon and Intel",
         "mac": "https://github.com/dylanmaudio/downloads/releases/download/show-recorder-0.3.4-BETA/Show-Recorder-0.3.4-BETA-Mac.dmg",
         "bridge": "midi-bridge", "bridge_why": "the console&rsquo;s names, colours and scenes come through it",
@@ -133,7 +133,7 @@ BETAS = {
 
 def beta_download_page(slug):
     """/download/<slug>-beta/: where a beta's Download button and its email go."""
-    return f"/download/{slug}-beta/" if slug in BETAS else None
+    return f"/download/{page_slug(slug)}-beta/" if slug in BETAS else None
 
 
 def beta_bridge(slug):
@@ -151,7 +151,11 @@ def beta_bridge(slug):
 # became Console Bridge on its 1.5.0 release day (operator, 1 Dec 2026; brief
 # website-release-day-dec-2026 §2): its pages moved to /products/console-bridge/
 # and /download/console-bridge/, and the old addresses redirect (build_redirects).
-PAGE_SLUG = {"midi-bridge": "console-bridge"}
+# Show Recorder became Console Recorder (operator, 8 Dec 2026, #886: "any web address SR or
+# show-recorder redirect to the new pages"): /products/console-recorder/ and
+# /download/console-recorder-beta/, its beta page /cr-beta (build_sr_beta), its guides
+# console-recorder-*.pdf; the old addresses redirect. The id stays show-recorder.
+PAGE_SLUG = {"midi-bridge": "console-bridge", "show-recorder": "console-recorder"}
 
 
 def page_slug(slug):

@@ -39,10 +39,14 @@ REDIRECTS = {
     # Console Recorder, its new name (operator, 8 Dec 2026): /cr, to match /cc and /cb, for
     # future Reels' end cards, and the long form; /sr and /show-recorder stay for links
     # already out (MARKETING MANAGER, 8 Dec). The slug stays show-recorder.
-    "sr":            ("/products/show-recorder/", "Console Recorder"),
-    "show-recorder": ("/products/show-recorder/", "Console Recorder"),
-    "cr":               ("/products/show-recorder/", "Console Recorder"),
-    "console-recorder": ("/products/show-recorder/", "Console Recorder"),
+    # All four land on the product page (MARKETING MANAGER, 8 Dec): nothing sends people to
+    # install it, unlike /console-bridge.
+    "sr":               (C.product_page("show-recorder"), "Console Recorder"),
+    "show-recorder":    (C.product_page("show-recorder"), "Console Recorder"),
+    "cr":               (C.product_page("show-recorder"), "Console Recorder"),
+    "console-recorder": (C.product_page("show-recorder"), "Console Recorder"),
+    # Show Recorder's beta page, for testers' links and builds whose Check for Updates opens it.
+    "sr-beta":          (C.BETAS["show-recorder"]["page"], "the Console Recorder beta"),
     "mitrokicks":    ("/products/mitrokicks/", "[M]itrokicks"),
     # Console Bridge, MIDI Bridge's new name (operator, 1 Dec 2026). /cb, to match
     # /cc and /sr, is its page, for posts. /console-bridge/ is what Talk Light and
@@ -68,6 +72,8 @@ for _old, _new in C.PAGE_SLUG.items():
     REDIRECTS[f"products/{_old}"] = (C.product_page(_old), C.PRODUCTS[_old]["name"])
     if C.download_page(_old):
         REDIRECTS[f"download/{_old}"] = (C.download_page(_old), C.PRODUCTS[_old]["name"])
+    if C.beta_download_page(_old):   # the beta email's link, from before the rename
+        REDIRECTS[f"download/{_old}-beta"] = (C.beta_download_page(_old), C.PRODUCTS[_old]["name"] + " beta")
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">

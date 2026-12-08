@@ -338,7 +338,7 @@ __SEO__
         <p><strong>The DAW built for live sound. A robust record and playback solution with direct console integration, and in-built mix post-processing.</strong> Every channel from any console to its own file, the desk&rsquo;s 2-track through a full mastering chain as it records, and the night played back out for a virtual soundcheck. No paid upgrades.</p>
         <div class="specs"><span class="spec">multitrack</span><span class="spec">mastering</span><span class="spec">virtual soundcheck</span><span class="spec">any console</span></div>
       </div>
-      <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/show-recorder/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+      <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/console-recorder/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
     </article>
 
     <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; The Utility Apps</span><span class="sub-note">Small menu-bar tools that each do one job well.</span></div>

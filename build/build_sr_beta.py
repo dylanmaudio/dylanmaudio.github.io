@@ -33,6 +33,11 @@ import build_beta as B          # the guide's building blocks and styles, shared
 SLUG = "sr-beta"
 NAME = "Console Recorder"
 FORMERLY = "Show Recorder"   # said once, in the description, through January (MARKETING MANAGER, 8 Dec 2026)
+# The visible line under the h1 for testers who know the old name (MARKETING MANAGER, 8 Dec 2026).
+# The second sentence waits on DEV: ROADMAP confirming settings carry over; if not, it ends
+# after "new name".
+RENAMED = (f"<b>{FORMERLY} is now {NAME}.</b> The beta updates to the new name, and your sessions and "
+           "settings carry over.")
 ICON = "show-recorder.png"
 # The build, its files and its second download: C.BETAS (GitHub Releases, from
 # 8 Dec 2026, in place of the Lemon Squeezy checkout).
@@ -354,6 +359,7 @@ def build():
         <div class="p-badges"><span class="tag">Beta &middot; {VERSION.replace(' BETA', '')}</span></div>
       </div>
     </div>
+    <p class="beta-note renamed">{RENAMED}</p>
     <p class="p-tagline">{TAGLINE} Free to try until {BETA_UNTIL}.</p>
     <div class="p-cta-row">{ctas()}</div>
     <p class="beta-note">{B.get_line("show-recorder", NAME)} <b>Already a tester?</b> Install the new one over it:

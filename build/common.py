@@ -353,7 +353,7 @@ PRODUCTS = {
         tagline=("The DAW built for live sound. A robust record and playback solution with direct console "
                  "integration, and in-built mix post-processing."),
         lead=("Show Recorder is a DAW built for live sound. Every channel from any console records to its own file, "
-              "through any interface the Mac sees, and it&rsquo;s built to be left running for the whole show. The "
+              "through any interface the Mac sees, and it&rsquo;s built to be robust for the whole show. The "
               "desk&rsquo;s 2-track and the crowd mics run through a full mastering chain as the show records, so "
               "the mix is mastered and ready to hand over seconds after you press Stop. Then edit, find the songs, "
               "export the stems, and play the night back through the desk for tomorrow&rsquo;s virtual soundcheck. "
@@ -365,7 +365,7 @@ PRODUCTS = {
             "Every channel to its own file: from any console, through Dante, MADI, SoundGrid, USB or your interface of choice",
             "Your 2-track, mastered by the time the show ends: a killer mastering chain, built in, live as you "
             "record or offline after the show",
-            "Built to be left running: disk-time warnings, a pre-record buffer, a redundant copy, crash recovery, "
+            "Built to be robust: disk-time warnings, a pre-record buffer, a redundant copy, crash recovery, "
             "and every dropout marked",
             "Sample-rate conversion on the fly: record and play back at 48 kHz on a 96 kHz interface, for half the disk space",
             "Edit like a DAW: split, trim, slip, clip gain, ripple-delete a song",
@@ -402,7 +402,7 @@ PRODUCTS = {
                  "network&rsquo;s rate changes mid-show, say when a Dante clock master changes, the take splits "
                  "there and a new one carries on, with a marker saying where and how long the gap was. Leave it "
                  "off and a session simply runs at the interface&rsquo;s rate."),
-                ("Built to be left running.",
+                ("Built to be robust.",
                  "Before you start, it tells you how long the disk can record against the show&rsquo;s length, and "
                  "warns you before a FAT32 drive cuts a track short. Pre-record: missing the record button when the "
                  "set drops still captures the time beforehand. A redundant copy is recorded to a backup drive, "

@@ -503,6 +503,8 @@ SIGNUP_CSS = """
   .su a{color:var(--ac);text-decoration:underline;text-underline-offset:2px;}
   .su .su-status{font-size:13px;color:var(--amber);min-height:1.3em;margin:8px 0 0;}
   .su .su-status:empty{margin:0;min-height:0;}
+  .su .su-fix{font:inherit;color:var(--ac);background:none;border:0;padding:0;cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
   .su .su-done b{color:var(--text);font-weight:600;overflow-wrap:anywhere;}
   .su .su-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;} .su .su-dl a{text-decoration:none;}
   .su .su-small{font-size:12.5px;color:var(--dim);margin:0;}
@@ -544,8 +546,21 @@ SIGNUP_JS = r"""(function(){
             if(a) location.href=a.href;
             return;
           }
-          st.textContent=r.status===400?'That email address doesn’t look right.':'That didn’t go through. Try again in a minute, or email dylan@dylanmaudio.com.';
           go.disabled=false;
+          if(r.status===400&&/json/.test(r.headers.get('Content-Type')||'')){
+            return r.json().then(function(j){
+              // /subscribe's typo answer (Store 21fff60d): offer its fix; send only on the visitor's click.
+              if(j&&j.error==='email-typo'&&j.suggest){
+                var s=String(j.suggest), fx=document.createElement('button');
+                fx.type='button'; fx.className='su-fix'; fx.textContent=s;
+                fx.addEventListener('click',function(){ f.email.value=s; st.textContent=''; go.click(); });
+                st.textContent='Did you mean '; st.appendChild(fx); st.appendChild(document.createTextNode('?'));
+                return;
+              }
+              st.textContent='That email address doesn’t look right.';
+            },function(){ st.textContent='That email address doesn’t look right.'; });
+          }
+          st.textContent=r.status===400?'That email address doesn’t look right.':'That didn’t go through. Try again in a minute, or email dylan@dylanmaudio.com.';
         })
         .catch(function(){ st.textContent='That didn’t go through. Check your connection and try again.'; go.disabled=false; });
     });

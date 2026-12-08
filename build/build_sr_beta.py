@@ -82,7 +82,7 @@ NEW = [  # Since 0.2.17: the CHANGELOGs of 0.2.18 to 0.3.4 as built (apps main 4
      "outputs, where they could play into the desk: they wait to be patched. (0.3.3, 0.3.4)"),
     ("Before you update.",
      "Console Recorder no longer makes a MIDI port when it opens. If another app sends it MTC or MMC, turn on "
-     "<b>Settings &rarr; MIDI &rarr; Make Console Recorder MIDI In</b>; hearing the desk through Console Bridge "
+     "<b>Settings &rarr; MIDI &rarr; Make Show Recorder MIDI In</b>; hearing the desk through Console Bridge "
      "doesn&rsquo;t need it. A session saved by 0.3.2 won&rsquo;t open in an earlier beta. (0.3.2)"),
     ("A new Mixer.",
      "Every track in the mix gets its own channel strip: EQ, compressor, pan, fader, meter, M and S. L/R Mix is now "

@@ -308,7 +308,8 @@ PRODUCTS = {
         tagline="Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.",
         lead=("Every fader, mute, Scene, Action and send, programmed on a timeline against your show&rsquo;s own "
               "audio and fired exactly when the show gets there. Drop in anywhere and the desk is right. "
-              "The dLive is the first console; more manufacturers are on the way."),
+              "Works with the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and "
+              "Quantum, and the Waves LV1, through the free Console Bridge."),
         features=[
             "Set up from the console: Sync from Console reads the channel names and colours, scenes and Actions from the desk",
             "Console cues, on a timeline: faders with ramps, mutes, Scenes, Actions and sends, against timecode or via a cue list",
@@ -318,8 +319,8 @@ PRODUCTS = {
             "Preflight before doors, Show Mode during, Panic always",
             "Works with Console Bridge, Time Code Tool and your Stream Deck",
         ],
-        specs=["timeline", "timecode", "show automation", "chase", "dLive first"],
-        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "dLive first"),
+        specs=["timeline", "timecode", "show automation", "chase", "multi-console"],
+        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "dLive, Avantis, SQ, Qu, WING, DiGiCo SD &amp; Quantum, LV1"),
                 ("Beta", "With engineers now")],
         longform=dict(
             story=dict(kicker="Why I built it", paras=[
@@ -351,8 +352,9 @@ PRODUCTS = {
                  "&mdash; so markers and cues snap to a beat grid while everything stays on timecode."),
                 ("Set up from the console.",
                  "Sync from Console reads the channel names and colours, scenes and Actions from the connected "
-                 "desk, so you program with the names already on it. The dLive is the first console; more "
-                 "manufacturers are on the way."),
+                 "desk, so you program with the names already on it. It works with the Allen &amp; Heath dLive, "
+                 "Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
+                 "through the free Console Bridge."),
                 ("Any channel, any parameter.",
                  "Add a track for any input, aux, FX send or return, DCA, group, master or matrix for fader and mute "
                  "control, and send lanes for deeper automation. A cue is an absolute value &mdash; &ldquo;fader to "
@@ -395,8 +397,8 @@ PRODUCTS = {
                  "go to the notify list first: press Get notified on this page. It&rsquo;s free, and there&rsquo;s "
                  "nothing to download yet."),
                 ("Which consoles does it work with?",
-                 "The dLive is the first console, not the only one &mdash; more consoles, from more manufacturers, "
-                 "are on the way. Tell me which desk you&rsquo;d like next, in the Discord or through the contact form."),
+                 "The Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and "
+                 "the Waves LV1, through the free Console Bridge. Tell me which desk you&rsquo;d like next, in the Discord or through the contact form."),
                 ("Do I need a console to program?",
                  "No. On the internal clock you move the playhead yourself and program against your reference audio; "
                  "the console only needs to be there when you run the show."),

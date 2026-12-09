@@ -316,7 +316,7 @@ __SEO__
     <div class="sec-head">
       <div class="kicker"><span class="tick">//</span>&nbsp; Software</div>
       <h2>Tools I build for the console in front of you.</h2>
-      <p>From a complete automation platform and a show recorder to focused menu-bar utilities, designed on tour and tested at showtime. The utilities work with consoles from Allen &amp; Heath, Behringer, DiGiCo and Waves (each app&rsquo;s page lists its desks). Console Control and Console Recorder start with the dLive, with more manufacturers on the way.</p>
+      <p>From a complete automation platform and a show recorder to focused menu-bar utilities, designed on tour and tested at showtime. The utilities work with consoles from Allen &amp; Heath, Behringer, DiGiCo and Waves (each app&rsquo;s page lists its desks). Console Control works with all four makers&rsquo; desks too, through the free Console Bridge; Console Recorder starts with the dLive, with more manufacturers on the way.</p>
     </div>
 
     <article class="flagship">
@@ -324,8 +324,8 @@ __SEO__
       <div class="fl-main">
         <span class="fl-badge">Flagship</span>
         <h3>Console Control</h3>
-        <p><strong>Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.</strong> Every fader, mute, Scene, Action and send, programmed against your show&rsquo;s own audio and fired exactly when the show gets there &mdash; drop in anywhere and the desk is right. The dLive is the first console; more are on the way.</p>
-        <div class="specs"><span class="spec">timeline</span><span class="spec">timecode</span><span class="spec">show automation</span><span class="spec">dLive first</span></div>
+        <p><strong>Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.</strong> Every fader, mute, Scene, Action and send, programmed against your show&rsquo;s own audio and fired exactly when the show gets there &mdash; drop in anywhere and the desk is right. Works with the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge.</p>
+        <div class="specs"><span class="spec">timeline</span><span class="spec">timecode</span><span class="spec">show automation</span><span class="spec">multi-console</span></div>
       </div>
       <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/console-control/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
     </article>

@@ -268,7 +268,7 @@ PRODUCTS = {
               "Works with the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and "
               "Quantum, and the Waves LV1, through the free Console Bridge."),
         features=[
-            "Set up from the console: Sync from Console reads the channel names and colours, scenes and Actions from the desk",
+            "Set up from the console: Sync from Console reads your channel names from the desk, plus colours, scene names and Actions, console by console",
             "Console cues, on a timeline: faders with ramps, mutes, Scenes, Actions and sends, against timecode or via a cue list",
             "Import a live recording and every track lands at its real timecode — a whole set in under a minute",
             "A tempo map from your click in seconds; snap cues to the beat",
@@ -308,10 +308,11 @@ PRODUCTS = {
                  "Import or record a click and it maps the tempo in seconds &mdash; no warping, no moving audio "
                  "&mdash; so markers and cues snap to a beat grid while everything stays on timecode."),
                 ("Set up from the console.",
-                 "Sync from Console reads the channel names and colours, scenes and Actions from the connected "
-                 "desk, so you program with the names already on it. It works with the Allen &amp; Heath dLive, "
-                 "Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
-                 "through the free Console Bridge."),
+                 "Sync from Console reads the channel names from the connected desk, so you program with the names "
+                 "already on it. It does that on all seven: the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
+                 "through the free Console Bridge. Colours come across from the dLive, Avantis, SQ, WING and "
+                 "LV1. On the dLive and the DiGiCo it reads the scene names too, and the desk&rsquo;s Actions "
+                 "(Macros on a DiGiCo)."),
                 ("Any channel, any parameter.",
                  "Add a track for any input, aux, FX send or return, DCA, group, master or matrix for fader and mute "
                  "control, and send lanes for deeper automation. A cue is an absolute value &mdash; &ldquo;fader to "
@@ -416,8 +417,9 @@ PRODUCTS = {
               "One licence covers every future version: no paid upgrades."),
         features=[
             # The December cards' five, in their order (operator, 1 Dec 2026); the rest follow.
-            "Set up from the console: your input list, names and colours, in sync with the desk; its mixes "
-            "recorded on a separate Sub-Mixer interface; its scene recalls as markers (the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge)",
+            "Set up from the console: your input list and its channel names (and their colours, console by "
+            "console), in sync with the desk; its mixes recorded on a separate Sub-Mixer interface; and its "
+            "scene recalls as markers (the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge)",
             "Every channel to its own file: from any console, through Dante, MADI, SoundGrid, USB or your interface of choice",
             "Your 2-track, mastered by the time the show ends: a killer mastering chain, built in, live as you "
             "record or offline after the show",
@@ -486,8 +488,9 @@ PRODUCTS = {
                  "On a dLive, New Session from the console builds the session from the desk: every channel named "
                  "and coloured, stereo pairs joined, the desk&rsquo;s mixes ready to record as their own rows. Every "
                  "scene recalled during a take becomes a named marker, and Recall scenes in playback puts the desk "
-                 "back in each song&rsquo;s scene. All through the free <a href=\"/products/console-bridge/\">Console "
-                 "Bridge</a>, on the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1."),
+                 "back in each song&rsquo;s scene. Names and scene markers work the same way on the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
+                 "through the free <a href=\"/products/console-bridge/\">Console Bridge</a>, and colours on the "
+                 "Avantis, SQ, WING and LV1 too."),
                 ("Bring work in, take it anywhere.",
                  "Import Audio brings in WAV and FLAC, and Import Mix Settings is there too. Every recording opens in "
                  "Reaper and other DAWs as Broadcast WAV, or FLAC with its timecode tag."),
@@ -506,8 +509,9 @@ PRODUCTS = {
                  "Get notified on this page to hear it first. There&rsquo;s nothing to download yet."),
                 ("Which consoles does it work with?",
                  "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, SoundGrid, USB &mdash; "
-                 "whatever the desk. Reading the desk&rsquo;s names, colours and scenes goes console by console: the "
-                 "Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge. The Avantis "
+                 "whatever the desk. Names and scenes come from all seven: the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
+                 "through the free Console Bridge. Colours come from the dLive, Avantis, SQ, WING and LV1; the "
+                 "DiGiCo SD and Quantum have none. The Avantis "
                  "sends no scene names, so its markers read &ldquo;Scene 1&rdquo;, &ldquo;Scene 2&rdquo; and so on."),
                 ("Will upgrades cost extra?",
                  "No. One licence covers two Macs and every future version, with no upgrade fees."),

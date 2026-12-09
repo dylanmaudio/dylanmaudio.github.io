@@ -417,7 +417,7 @@ PRODUCTS = {
         features=[
             # The December cards' five, in their order (operator, 1 Dec 2026); the rest follow.
             "Set up from the console: your input list, names and colours, in sync with the desk; its mixes "
-            "recorded on a separate Sub-Mixer interface; its scene recalls as markers (the dLive first, more manufacturers on the way)",
+            "recorded on a separate Sub-Mixer interface; its scene recalls as markers (the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge)",
             "Every channel to its own file: from any console, through Dante, MADI, SoundGrid, USB or your interface of choice",
             "Your 2-track, mastered by the time the show ends: a killer mastering chain, built in, live as you "
             "record or offline after the show",
@@ -487,7 +487,7 @@ PRODUCTS = {
                  "and coloured, stereo pairs joined, the desk&rsquo;s mixes ready to record as their own rows. Every "
                  "scene recalled during a take becomes a named marker, and Recall scenes in playback puts the desk "
                  "back in each song&rsquo;s scene. All through the free <a href=\"/products/console-bridge/\">Console "
-                 "Bridge</a>. The dLive is the first console; more manufacturers are on the way."),
+                 "Bridge</a>, on the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1."),
                 ("Bring work in, take it anywhere.",
                  "Import Audio brings in WAV and FLAC, and Import Mix Settings is there too. Every recording opens in "
                  "Reaper and other DAWs as Broadcast WAV, or FLAC with its timecode tag."),
@@ -507,7 +507,8 @@ PRODUCTS = {
                 ("Which consoles does it work with?",
                  "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, SoundGrid, USB &mdash; "
                  "whatever the desk. Reading the desk&rsquo;s names, colours and scenes goes console by console: the "
-                 "dLive first, through the free Console Bridge, with more manufacturers on the way."),
+                 "Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge. The Avantis "
+                 "sends no scene names, so its markers read &ldquo;Scene 1&rdquo;, &ldquo;Scene 2&rdquo; and so on."),
                 ("Will upgrades cost extra?",
                  "No. One licence covers two Macs and every future version, with no upgrade fees."),
                 ("What if it crashes, or the power goes, mid-show?",

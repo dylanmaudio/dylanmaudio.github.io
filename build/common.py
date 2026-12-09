@@ -436,7 +436,9 @@ PRODUCTS = {
         # product exists (copy/store-pages.md); until then the Discord.
         name="Console Recorder", abbr="", tag="Coming in December", when="in December", accent="red", hue="sr",
         icon="show-recorder.png", affiliated=True, status="coming", store=None, youtube=None,
-        video=False, gallery=True, manual=False, notify=CHECKOUT.get("show-recorder-notify"),
+        # gallery off from the rename (MARKETING MANAGER, 9 Dec): assets/cards/show-recorder/01-ui.png
+        # shows "Show Recorder" in the title bar and its badge. Back on with the renamed build's re-render.
+        video=False, gallery=False, manual=False, notify=CHECKOUT.get("show-recorder-notify"),
         seo_title="Console Recorder (formerly Show Recorder) — the DAW for live sound: multitrack recording and mastering",
         seo_desc=("A DAW built for live sound: every channel from any console to its own file, the 2-track mastered "
                   "as it records, and a virtual soundcheck. Coming in December."),

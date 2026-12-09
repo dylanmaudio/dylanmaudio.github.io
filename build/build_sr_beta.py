@@ -46,6 +46,9 @@ VERSION = BETA["version"] + " BETA"   # 0.3.4, built 7 Dec 2026 from apps main 4
 BETA_UNTIL = BETA["until"]            # from 0.2.17 (its CHANGELOG); setup.py BETA_UNTIL 2027-01-01
 BRIDGE, BRIDGE_HREF = C.beta_bridge("show-recorder")   # "Console Bridge 1.5.0", its download page
 CARDS = "show-recorder-beta"
+# Off from the rename (MARKETING MANAGER, 9 Dec): every card says "Show Recorder". True again with the
+# renamed build's re-render.
+GALLERY = False
 FEEDBACK = "mailto:dylan@dylanmaudio.com?subject=Show%20Recorder%20beta"
 MANUAL = "/guides/console-recorder-reference-manual.pdf"
 QUICK_REF = "/guides/console-recorder-quick-reference.pdf"
@@ -284,7 +287,7 @@ def ctas(discord_label="Beta feedback"):
 
 
 def build():
-    p = dict(name=NAME, icon=ICON, gallery=True)
+    p = dict(name=NAME, icon=ICON, gallery=GALLERY)
     title = f"{NAME} beta — Dylan [M] Audio"
     desc = (f"The {NAME} (formerly {FORMERLY}) beta: multitrack recording for live shows, free until {BETA_UNTIL}. "
             "What it does, how to get it, and your first session.")

@@ -316,7 +316,7 @@ __SEO__
     <div class="sec-head">
       <div class="kicker"><span class="tick">//</span>&nbsp; Software</div>
       <h2>Tools I build for the console in front of you.</h2>
-      <p>From a complete automation platform and a show recorder to focused menu-bar utilities, designed on tour and tested at showtime. The utilities work with consoles from Allen &amp; Heath, Behringer, DiGiCo and Waves (each app&rsquo;s page lists its desks). Console Control works with all four makers&rsquo; desks too, through the free Console Bridge; Console Recorder starts with the dLive, with more manufacturers on the way.</p>
+      <p>From a complete automation platform and a show recorder to focused menu-bar utilities, designed on tour and tested at showtime. The utilities work with consoles from Allen &amp; Heath, Behringer, DiGiCo and Waves (each app&rsquo;s page lists its desks). Console Control and Console Recorder work with all four makers&rsquo; desks too, through the free Console Bridge.</p>
     </div>
 
     <article class="flagship">

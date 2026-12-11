@@ -188,7 +188,7 @@ TIPS = [
     dict(app="console-control", n=3, title="Navigating, placing markers, and console chase",
          line="Map the show with markers and regions, jump anywhere with a key, and chase brings the console "
               "to the right state wherever you land.",
-         youtube=None, length="1:16", cover="tips/console-control-3.jpg"),
+         youtube="7PFSxz621x0", length="1:16", cover="tips/console-control-3.jpg"),
 ]
 
 

@@ -185,6 +185,10 @@ TIPS = [
          line="Import a show&rsquo;s multitrack, and Console Control lays out the songs and maps the tempo "
               "from the click.",
          youtube="pCVrrbONC0A", length="1:15", cover="tips/console-control-2.jpg"),
+    dict(app="console-control", n=3, title="Navigating, placing markers, and console chase",
+         line="Map the show with markers and regions, jump anywhere with a key, and chase brings the console "
+              "to the right state wherever you land.",
+         youtube=None, length="1:15", cover="tips/console-control-3.jpg"),
 ]
 
 

@@ -180,11 +180,11 @@ TIPS = [
     dict(app="console-control", n=1, title="How it connects",
          line="Where the timecode goes, from the playback rig to Console Control, and how the cues get back "
               "to the console.",
-         youtube=None, length="0:54", cover="tips/console-control-1.jpg"),
+         youtube="9yTyQnRRxrM", length="0:54", cover="tips/console-control-1.jpg"),
     dict(app="console-control", n=2, title="Session setup in under a minute",
          line="Import a show&rsquo;s multitrack, and Console Control lays out the songs and maps the tempo "
               "from the click.",
-         youtube=None, length="1:15", cover="tips/console-control-2.jpg"),
+         youtube="pCVrrbONC0A", length="1:15", cover="tips/console-control-2.jpg"),
 ]
 
 

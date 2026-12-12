@@ -268,7 +268,6 @@ def page(slug):
                .replace("__SUBJECT__", f"{name}%20order")
                .replace("__NAME__", htmlmod.escape(name))
                .replace("__SLUG__", slug)
-               
                .replace("__JS__", JS))
     # The heading carries the slug and name for the script.
     out = out.replace('<h1 id="up-h">', f'<h1 id="up-h" data-slug="{slug}" data-name="{htmlmod.escape(name)}">', 1)

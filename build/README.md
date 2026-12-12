@@ -14,7 +14,7 @@ Then commit + push; GitHub Pages serves `main` at dylanmaudio.com.
 
 | File | Generates | Notes |
 |---|---|---|
-| `common.py` | — | Shared constants (Discord/store/calendar/Web3Forms), the `PRODUCTS` data, the Discord glyph, the non-affiliation line, and `write()`. **Edit product copy, links, and the Discord URL here.** |
+| `common.py` | — | Shared constants (Discord/store/calendar/Web3Forms), the `PRODUCTS` data, the Discord glyph, and `write()`. **Edit product copy, links, and the Discord URL here.** |
 | `build_site.py` | `index.html` | Home. Hero, Software (Console Control flagship + utility grid + bundles), About teaser, Book, Contact, Community (Discord). |
 | `build_about.py` | `about.html` | Bio, credentials, what-I-do, training, CTA. |
 | `build_products.py` | `products/<slug>/index.html` | Data-driven per-product pages. |

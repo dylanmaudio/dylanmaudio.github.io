@@ -164,7 +164,7 @@ def build():
     out = (out.replace("__DISCORD_URL__", C.DISCORD_URL)
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL)
-              .replace("__NONAFFIL__", C.NONAFFIL))
+              )
     C.write("privacy/index.html", C.inject_analytics(out))
 
 

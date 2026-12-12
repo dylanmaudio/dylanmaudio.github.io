@@ -102,7 +102,7 @@ def page(slug):
     tail = rest.split("</main>", 1)[1]
     head = (head.replace("__TITLE__", title).replace("__DESC__", desc).replace("__SEO__", seo)
                 .replace("</style>", CSS + U.hue_css(p) + "</style>"))
-    tail = tail.replace("__NONAFFIL__", C.NONAFFIL).replace("__JS__", JS)
+    tail = tail.replace("__JS__", JS)
     return head + main_html(slug, p, d) + tail
 
 

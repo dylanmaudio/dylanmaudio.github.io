@@ -418,7 +418,7 @@ __SEO__
       </article>
     </div>
 
-    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Show Recorder: Mac first, Windows to follow &middot; [M]itrokicks: macOS 12 or later and Windows 10 and 11 &middot; prices in USD, tax added at checkout where it applies &middot; paid apps include a full-featured 20-minute trial. Independent software, not affiliated with Allen&nbsp;&amp;&nbsp;Heath.</div>
+    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Show Recorder: Mac first, Windows to follow &middot; [M]itrokicks: macOS 12 or later and Windows 10 and 11 &middot; prices in USD, tax added at checkout where it applies &middot; paid apps include a full-featured 20-minute trial.</div>
   </div>
 </section>
 
@@ -520,7 +520,6 @@ __SEO__
     <div class="fl"><a href="#software">Software</a><a href="about.html">About</a><a href="#book">Book</a><a href="#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
-  <div class="foot-legal">__NONAFFIL__</div>
 </footer>
 
 <script>
@@ -601,7 +600,7 @@ out = (HTML.replace("__TITLE__", TITLE)
            .replace("__DISCORD_SVG__", C.DISCORD_SVG)
            .replace("__CAL_EMBED__", C.CAL_EMBED)
            .replace("__WEB3KEY__", C.WEB3FORMS_KEY)
-           .replace("__NONAFFIL__", C.NONAFFIL)
+           
            .replace("__SALE_GUARD__", C.SALE_GUARD_JS + "\n  " + C.UTM_PASS_JS)
            .replace("__BUY_DLIVE_MENUBAR__", C.CHECKOUT["dlive-menubar"])
            .replace("__BUY_ALL_MENUBAR__", C.CHECKOUT["all-menubar"])

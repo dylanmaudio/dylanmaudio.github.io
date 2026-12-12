@@ -145,7 +145,6 @@
     <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
-  <div class="foot-legal">Developed independently by dylanmaudio and not affiliated with, endorsed by, or supported by Allen&nbsp;&amp;&nbsp;Heath Ltd. dLive, Avantis, SQ and Qu are trademarks of Allen&nbsp;&amp;&nbsp;Heath Ltd, used here for identification only.</div>
 </footer>
 <script>(function(){var h=document.getElementById('up-h'),s=document.getElementById('whats-new'),b=document.getElementById('up-wn-btn');fetch('/updates/'+h.dataset.slug+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(m){if(!m||!m.version)return;h.textContent=h.dataset.name+' '+m.version+' is out';if(!s||m.version!==s.dataset.version)return;if(m.released){var d=new Date(m.released+'T12:00:00');s.querySelector('.wn-date').textContent=' · released '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}s.hidden=false;b.hidden=false;}).catch(function(){});})();</script>
 </body>

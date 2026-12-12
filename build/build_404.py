@@ -142,7 +142,6 @@ __APPS__
     <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#book">Book</a><a href="/#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
-  <div class="foot-legal">__NONAFFIL__</div>
 </footer>
 <script>(function(){var p=document.getElementById('nf-path');if(!p)return;
 p.querySelector('span').textContent=location.pathname;p.hidden=false;})();</script>
@@ -168,7 +167,7 @@ def build():
                .replace("__DISCORD_URL__", C.DISCORD_URL)
                .replace("__DISCORD_SVG__", C.DISCORD_SVG)
                .replace("__STORE_URL__", C.STORE_URL)
-               .replace("__NONAFFIL__", C.NONAFFIL))
+               )
     C.write("404.html", C.inject_analytics(out))
 
 

@@ -283,7 +283,6 @@ __SEO__
     <div class="fl"><a href="index.html#software">Software</a><a href="#top">About</a><a href="index.html#book">Book</a><a href="index.html#contact">Contact</a><a class="di" href="__DISCORD_URL__" target="_blank" rel="noopener">Discord</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
-  <div class="foot-legal">__NONAFFIL__</div>
 </footer>
 </body>
 </html>"""
@@ -303,7 +302,7 @@ out = (HTML.replace("__SEO__", C.seo_head("about.html", ABOUT_TITLE, ABOUT_DESC,
                                           og_type="profile", ld=ABOUT_LD))
            .replace("__DISCORD_URL__", C.DISCORD_URL)
            .replace("__DISCORD_SVG__", C.DISCORD_SVG)
-           .replace("__NONAFFIL__", C.NONAFFIL))
+           )
 
 if __name__ == "__main__":
     C.write("about.html", C.inject_analytics(out))

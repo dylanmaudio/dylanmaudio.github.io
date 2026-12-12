@@ -161,7 +161,6 @@ __HELP__      <p>Don&rsquo;t have __NAME__ yet? Get it from <a href="/products/_
     <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a></div>
     <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
   </div>
-  <div class="foot-legal">__NONAFFIL__</div>
 </footer>
 <script>__JS__</script>
 </body>
@@ -269,7 +268,7 @@ def page(slug):
                .replace("__SUBJECT__", f"{name}%20order")
                .replace("__NAME__", htmlmod.escape(name))
                .replace("__SLUG__", slug)
-               .replace("__NONAFFIL__", C.NONAFFIL)
+               
                .replace("__JS__", JS))
     # The heading carries the slug and name for the script.
     out = out.replace('<h1 id="up-h">', f'<h1 id="up-h" data-slug="{slug}" data-name="{htmlmod.escape(name)}">', 1)

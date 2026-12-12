@@ -695,8 +695,7 @@ PRODUCTS = {
                      "it goes."),
                     ("Is it made by Bitfocus?",
                      "No &mdash; the module is mine. Bitfocus reviewed it and publishes it in Companion&rsquo;s "
-                     "module store. Companion is Bitfocus&rsquo;s software, and Stream Deck is Elgato&rsquo;s; "
-                     "neither is affiliated with dylanmaudio."),
+                     "module store. Companion is Bitfocus&rsquo;s software, and Stream Deck is Elgato&rsquo;s."),
                 ],
             ),
         ),
@@ -1246,9 +1245,6 @@ HUES = {
 }
 
 REQUIREMENTS = "macOS 11 or later &middot; Apple Silicon and Intel"
-NONAFFIL = ("Developed independently by dylanmaudio and not affiliated with, endorsed by, or supported by "
-            "Allen&nbsp;&amp;&nbsp;Heath Ltd. dLive, Avantis, SQ and Qu are trademarks of Allen&nbsp;&amp;&nbsp;Heath Ltd, "
-            "used here for identification only.")
 
 
 # Cloudflare Web Analytics beacon token (cookieless, no consent banner needed).

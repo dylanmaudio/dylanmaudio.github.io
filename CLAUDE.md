@@ -100,22 +100,18 @@ Cloudflare Web Analytics (cookieless, no consent banner), switched by
 Empty token = off, and pages then build byte-identical. Don't conflate the
 two when writing copy, and don't add any *other* tracking without asking.
 
-## The Allen & Heath non-affiliation line
+## No non-affiliation lines on the site
 
-`NONAFFIL` in `build/common.py`, rendered into the `foot-legal` footer of
-every generated page by `build_site.py`, `build_about.py` and
-`build_products.py`.
+**Operator, 12 Dec 2026: the website carries no non-affiliation lines.** The
+`NONAFFIL` footer (formerly on every page, which the 18 Sept 2026 directive
+had kept), the home page's "Independent software, not affiliated with Allen &
+Heath" note and the Companion FAQ's "neither is affiliated" clause are all
+gone. Don't add one back, on any page, unless the operator asks.
 
-**Operator directive (2026-09-18): it stays on the website exactly where it
-is — don't remove or relocate it — but it is NOT a requirement elsewhere.**
-Marketing material, generated imagery, social/OG cards, store copy and
-screenshots don't need to carry it. Treat it as optional on anything that
-isn't the site footer, rather than a line to be propagated.
-
-Two things it is not, so nobody removes the wrong one:
+Two things that change didn't touch:
 
 - The **EULA (`LICENSE` §1, "NOT AFFILIATED WITH ALLEN & HEATH")** is a
-  legal clause and unaffected by this.
+  legal clause in the apps' licence, not website copy.
 - The per-product `affiliated` flag in `PRODUCTS` (`True` for the dLive
-  apps, `False` for the console-agnostic Time Code Tool) is separate from
-  `NONAFFIL` — check what it gates before touching either.
+  apps, `False` for the console-agnostic ones) is still in the data, but no
+  build script reads it.

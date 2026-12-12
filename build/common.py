@@ -801,8 +801,7 @@ PRODUCTS = {
                      "sends it nothing."),
                     ("Is it made by Bitfocus?",
                      "No &mdash; the module is mine. Bitfocus reviewed it and publishes it in Companion&rsquo;s "
-                     "module store. Companion is Bitfocus&rsquo;s software, and Stream Deck is Elgato&rsquo;s; "
-                     "neither is affiliated with dylanmaudio."),
+                     "module store. Companion is Bitfocus&rsquo;s software, and Stream Deck is Elgato&rsquo;s."),
                 ],
             ),
         ),
@@ -1442,13 +1441,6 @@ HUES = {
 }
 
 REQUIREMENTS = "macOS 11 or later &middot; Apple Silicon and Intel"
-# Extended to the other makers the apps now name (MARKETING MANAGER, 7 Dec, for the
-# Console Bridge 1.5.0 release day); still in every page's footer, where the
-# operator's 18 Sept rule keeps it.
-NONAFFIL = ("Developed independently by dylanmaudio and not affiliated with, endorsed by, or supported by "
-            "Allen&nbsp;&amp;&nbsp;Heath, Behringer, DiGiCo, Waves or any other console maker. dLive, Avantis, SQ, Qu, "
-            "WING, SD, Quantum, LV1 and the other console names on this site are trademarks of their respective owners, "
-            "used here for identification only.")
 
 
 # Cloudflare Web Analytics beacon token (cookieless, no consent banner needed).

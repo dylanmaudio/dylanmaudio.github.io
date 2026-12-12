@@ -146,8 +146,7 @@ def build():
               .replace("__LS_ORDERS__", LS_ORDERS)
               .replace("__DISCORD_URL__", C.DISCORD_URL)
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
-              .replace("__STORE_URL__", C.STORE_URL)
-              .replace("__NONAFFIL__", C.NONAFFIL))
+              .replace("__STORE_URL__", C.STORE_URL))
     assert "__" not in out.replace("__proto__", ""), "an unreplaced token"
     C.write("find-my-key/index.html", C.inject_analytics(out))
 

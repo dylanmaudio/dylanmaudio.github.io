@@ -189,6 +189,14 @@ TIPS = [
          line="Map the show with markers and regions, jump anywhere with a key, and chase brings the console "
               "to the right state wherever you land.",
          youtube="7PFSxz621x0", length="1:16", cover="tips/console-control-3.jpg"),
+    dict(app="console-control", n=4, title="Creating automation tracks from the console&rsquo;s settings",
+         line="Add tracks one at a time or as a range, or let Sync from Console read the channels from your "
+              "console and bring them in as tracks, ready to automate.",
+         youtube=None, length="1:06", cover="tips/console-control-4.jpg"),
+    dict(app="console-control", n=5, title="Shortcut keys that program the show",
+         line="U for unity, I for &minus;inf, V for any level, M and Shift-M for mutes, S for a scene or snapshot "
+              "and A for an Action or Macro, on one track or sixteen at once, and on a Stream Deck too.",
+         youtube=None, length="1:02", cover="tips/console-control-5.jpg"),
 ]
 
 

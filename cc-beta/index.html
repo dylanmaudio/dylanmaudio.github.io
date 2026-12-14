@@ -57,6 +57,7 @@
   .btn .arw{transition:transform .18s;} .btn:hover .arw{transform:translateX(3px);}
   .btn-primary{background:var(--ac);color:#06121f;font-weight:600;} .btn-primary:hover{background:var(--ac-hi);}
   .btn-ghost{border-color:var(--border);color:var(--text);} .btn-ghost:hover{border-color:var(--muted);background:var(--surface);}
+  button.btn-ghost{background:transparent;font-family:inherit;cursor:pointer;}
   .btn-discord{background:#5865F2;color:#fff;font-weight:600;} .btn-discord:hover{background:#6b76f0;}
   .btn.disabled{opacity:.55;pointer-events:none;}
   [hidden]{display:none!important;}
@@ -169,6 +170,11 @@
   .p-band h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-0.02em;font-weight:640;margin:14px 0 0;text-wrap:balance;}
   .p-band p{color:var(--muted);margin:14px auto 0;max-width:46ch;}
   .p-band .p-cta-row{justify-content:center;}
+  .p-band .lb-price{font-size:1.08rem;color:var(--text);max-width:52ch;}
+  .p-band .lb-price b,.p-band .lb-bundle b{font-weight:640;}
+  .p-band p.lb-foot{font-size:13.5px;color:var(--dim);max-width:60ch;margin-top:22px;}
+  .p-band p.lb-bundle{max-width:60ch;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:14.5px;}
+  .p-band .lb-bundle a{color:var(--ac);white-space:nowrap;} .p-band .lb-bundle a:hover{text-decoration:underline;}
   .p-band .p-offline{max-width:62ch;margin:44px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:13.5px;scroll-margin-top:80px;}
   .p-offline .k{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);}
   .p-offline a{color:var(--ac);font-family:var(--mono);font-size:0.95em;white-space:nowrap;} .p-offline a:hover{text-decoration:underline;}
@@ -276,7 +282,7 @@
   </div>
 </section>
 
-<section class="p-gallery" aria-label="Console Control gallery"><div class="wrap"><div class="g-wrap" data-gallery><div class="gallery"><div class="g-track" tabindex="0"><figure class="g-slide"><img src="/assets/cards/console-control-beta/01-hero.png" alt="Console Control — image 1 of 11" width="1600" height="1200" loading="eager" fetchpriority="high"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/02-whats-new.png" alt="Console Control — image 2 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/03-what-it-is.png" alt="Console Control — image 3 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/04-first-session.png" alt="Console Control — image 4 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/05-how-it-thinks.png" alt="Console Control — image 5 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/06-sync.png" alt="Console Control — image 6 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/07-keys.png" alt="Console Control — image 7 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/08-show-day.png" alt="Console Control — image 8 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><video src="/assets/cards/console-control-beta/09-stream-deck.mp4" poster="/assets/cards/console-control-beta/09-stream-deck.png" muted playsinline preload="none" width="1600" height="1200" aria-label="Console Control — image 9 of 11"></video></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/10-if-something-is-wrong.png" alt="Console Control — image 10 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure><figure class="g-slide"><img src="/assets/cards/console-control-beta/11-the-beta.png" alt="Console Control — image 11 of 11" width="1600" height="1200" loading="lazy" decoding="async"></figure></div><button class="g-nav g-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="g-nav g-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="g-dots"><button class="g-dot" type="button" aria-label="Go to image 1" aria-current="true"></button><button class="g-dot" type="button" aria-label="Go to image 2"></button><button class="g-dot" type="button" aria-label="Go to image 3"></button><button class="g-dot" type="button" aria-label="Go to image 4"></button><button class="g-dot" type="button" aria-label="Go to image 5"></button><button class="g-dot" type="button" aria-label="Go to image 6"></button><button class="g-dot" type="button" aria-label="Go to image 7"></button><button class="g-dot" type="button" aria-label="Go to image 8"></button><button class="g-dot" type="button" aria-label="Go to image 9"></button><button class="g-dot" type="button" aria-label="Go to image 10"></button><button class="g-dot" type="button" aria-label="Go to image 11"></button></div></div></div></section>
+
 
 <section><div class="wrap p-grid">
   <div class="p-body">

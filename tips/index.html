@@ -57,6 +57,7 @@
   .btn .arw{transition:transform .18s;} .btn:hover .arw{transform:translateX(3px);}
   .btn-primary{background:var(--ac);color:#06121f;font-weight:600;} .btn-primary:hover{background:var(--ac-hi);}
   .btn-ghost{border-color:var(--border);color:var(--text);} .btn-ghost:hover{border-color:var(--muted);background:var(--surface);}
+  button.btn-ghost{background:transparent;font-family:inherit;cursor:pointer;}
   .btn-discord{background:#5865F2;color:#fff;font-weight:600;} .btn-discord:hover{background:#6b76f0;}
   .btn.disabled{opacity:.55;pointer-events:none;}
   [hidden]{display:none!important;}
@@ -169,6 +170,11 @@
   .p-band h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-0.02em;font-weight:640;margin:14px 0 0;text-wrap:balance;}
   .p-band p{color:var(--muted);margin:14px auto 0;max-width:46ch;}
   .p-band .p-cta-row{justify-content:center;}
+  .p-band .lb-price{font-size:1.08rem;color:var(--text);max-width:52ch;}
+  .p-band .lb-price b,.p-band .lb-bundle b{font-weight:640;}
+  .p-band p.lb-foot{font-size:13.5px;color:var(--dim);max-width:60ch;margin-top:22px;}
+  .p-band p.lb-bundle{max-width:60ch;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:14.5px;}
+  .p-band .lb-bundle a{color:var(--ac);white-space:nowrap;} .p-band .lb-bundle a:hover{text-decoration:underline;}
   .p-band .p-offline{max-width:62ch;margin:44px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:13.5px;scroll-margin-top:80px;}
   .p-offline .k{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);}
   .p-offline a{color:var(--ac);font-family:var(--mono);font-size:0.95em;white-space:nowrap;} .p-offline a:hover{text-decoration:underline;}

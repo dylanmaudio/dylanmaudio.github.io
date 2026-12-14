@@ -58,7 +58,23 @@ LIST_NEWS_BOX = False
 # Download button, its update page's Download button and the store's key
 # email all go to it. The sign-up form's done state links the files directly.
 # The privacy page gains its Downloads line. Empty = everything as before.
+# The launch's 1.0s (DEV: ROADMAP, 14 Dec 2026). "1.0.0" is the working number: it's
+# fixed when the builds are made, after the operator's EQ test, so a different number
+# is a one-line change here. Check both URLs anonymously before the launch push.
+CC_VERSION = "1.0.0"
+CR_VERSION = "1.0.0"
+
 DOWNLOADS = {
+    # Console Control and Console Recorder 1.0, Mac only. Console Recorder keeps the
+    # show-recorder slug and tag (never rename an id); its file has the display name.
+    "console-control": {
+        "version": CC_VERSION,
+        "mac": f"https://github.com/dylanmaudio/downloads/releases/download/console-control-{CC_VERSION}/Console-Control-{CC_VERSION}-Mac.dmg",
+    },
+    "show-recorder": {
+        "version": CR_VERSION,
+        "mac": f"https://github.com/dylanmaudio/downloads/releases/download/show-recorder-{CR_VERSION}/Console-Recorder-{CR_VERSION}-Mac.dmg",
+    },
     # Time Code Tool 1.5.0, Mac and Windows (operator, 4 Dec 2026: "upload the new
     # version v1.5"). 1.4.2's release has the Mac file only.
     "time-code-tool": {

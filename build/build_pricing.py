@@ -16,11 +16,11 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "1 December 2026"
+UPDATED = "15 December 2026"   # Mitrokicks on sale: set to the real day before the push
 
-PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
+PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "mitrokicks")
 FREE = ("midi-bridge", "companion")
-COMING = ("console-control", "show-recorder", "mitrokicks")
+COMING = ("console-control", "show-recorder")
 
 # The homepage's two bundle cards (build_site.py), same names, prices and words.
 BUNDLES = [

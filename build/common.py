@@ -423,12 +423,17 @@ PRODUCTS = {
         # app: nothing here is dLive- or console-specific. Windows (operator, 1 Dec:
         # "windows is built"): a 64-bit VST3 and a Standalone app, no AU, Windows 10
         # (1809) and 11 (livetrigger feature/windows-build, README and installer).
-        name="[M]itrokicks", seo_name="Mitrokicks", abbr="", tag="Coming in December", when="in December", accent="red", hue="mk",
-        icon="mitrokicks.png", affiliated=False, status="coming", store=None, youtube=None,
+        # On sale (MARKETING MANAGER for the operator, 14 Dec 2026: possibly Tue 15 Dec, if
+        # Bitfocus hasn't approved the Companion module by then). Buy needs CHECKOUT["mitrokicks"]
+        # (Store) and Download needs DOWNLOADS["mitrokicks"] (ROADMAP); the build refuses
+        # without them. youtube: the 32 s intro once its id exists, with the line "A no-fuss,
+        # zero-latency sample trigger plugin, built for live sound."
+        name="[M]itrokicks", seo_name="Mitrokicks", abbr="", tag="Out now", when="in December", accent="red", hue="mk",
+        icon="mitrokicks.png", affiliated=False, status="buy", store=CHECKOUT.get("mitrokicks"), youtube=None,
         video=False, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+, Windows 10 and 11",
         seo_title="Mitrokicks \u2014 a live drum trigger plugin (AU, VST3) with zero latency",
         seo_desc=("A live drum trigger: VST3 and Standalone on Mac and Windows, AU on the Mac. Zero added "
-                  "latency, velocity 1:1 in dB. $10, coming in December."),
+                  "latency, velocity 1:1 in dB. $10, with full-featured 20-minute trial sessions."),
         tagline="A live drum trigger. Zero latency, no fuss.",
         lead=("My first plugin. A drum comes in, [M]itrokicks hears the hit and plays your sample &mdash; "
               "starting on the exact input sample that crosses the threshold, mid-buffer included, so it "
@@ -486,8 +491,8 @@ PRODUCTS = {
                  "it&rsquo;s nearly my surname."),
             ]),
             faq=dict(kicker="Questions", items=[
-                ("When is it out, and what does it cost?",
-                 "In December, for $10. Press Get notified on this page to hear the moment it lands."),
+                ("What does it cost?",
+                 "$10, for a licence with no end date. Download it from this page and try it first."),
                 ("Which formats, and which computers?",
                  "On the Mac: AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel. On "
                  "Windows: a 64-bit VST3 and a Standalone app, on Windows 10 and 11."),

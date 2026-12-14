@@ -754,6 +754,9 @@ def faq_ld(p):
 
 
 def build_page(slug, p):
+    if slug == "mitrokicks" and p["status"] == "buy" and not (p.get("store") and slug in C.DOWNLOADS):
+        raise SystemExit("build_products: mitrokicks is on sale but CHECKOUT['mitrokicks'] or "
+                         "DOWNLOADS['mitrokicks'] isn't set (Store's buy slug, ROADMAP's file names)")
     tagcls = " free" if p["tag"] == "Free" else ""
     abbr = f'<span class="abbr">{p["abbr"]}</span>' if p["abbr"] else ""
     features = "".join(f'<li>{CK}<span>{f}</span></li>' for f in p["features"])

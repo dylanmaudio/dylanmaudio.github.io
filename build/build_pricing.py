@@ -83,7 +83,7 @@ def body():
   <article class="pv">
     <div class="kicker"><span class="tick">//</span>&nbsp; Pricing</div>
     <h1>Pricing</h1>
-    <p class="lede">Every app and bundle, and what it costs. Prices are in US dollars, with tax added at checkout where it applies. Without a key, the menu-bar apps run in full for 20 minutes each launch, Console Control builds a show with up to five cues of each type, and Console Recorder records up to 8 tracks, so you can try each one with your rig first.</p>
+    <p class="lede">Every app and bundle, and what it costs. {C.TAX_LINE} Without a key, the menu-bar apps run in full for 20 minutes each launch, Console Control builds a show with up to five cues of each type, and Console Recorder records up to 8 tracks, so you can try each one with your rig first.</p>
     <p class="upd">Updated {UPDATED}</p>
 
     <h2>Apps</h2>

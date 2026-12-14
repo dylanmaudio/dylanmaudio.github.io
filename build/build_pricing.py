@@ -16,7 +16,7 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "15 December 2026"   # Mitrokicks on sale: set to the real day before the push
+UPDATED = "14 December 2026"   # Mitrokicks on sale (Store deployed the checkout 14 Dec, 22:31 CET)
 
 PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "mitrokicks")
 FREE = ("midi-bridge", "companion")

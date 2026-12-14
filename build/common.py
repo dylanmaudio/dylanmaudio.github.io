@@ -287,7 +287,26 @@ CHECKOUT = {
     # Bundles
     "dlive-menubar": f"{LICENCE_URL}/buy/dlive-menubar",  # TLT+PTT (+free Bridge)
     "all-menubar": f"{LICENCE_URL}/buy/all-menubar",    # + Time Code Tool
+    # The launch (DEV: Store and licence service, 14 Dec 2026: final slugs). Paddle switches
+    # the prices itself at 2027-02-01 12:00 UTC: Console Control to $279, and the
+    # bundle's link to /products/console-control/. The site changes nothing then.
+    "console-control": f"{LICENCE_URL}/buy/console-control",
+    "console-control-month": f"{LICENCE_URL}/buy/console-control-month",
+    "console-recorder": f"{LICENCE_URL}/buy/console-recorder",
+    "launch-bundle": f"{LICENCE_URL}/buy/launch-bundle",
 }
+
+# The launch day (day 2 of the release): the date the pricing page says it was
+# updated. Set it to the real day before the launch push goes up.
+LAUNCH_DAY = "15 December 2026"
+
+# The Launch Bundle's line (operator, 14 Dec 2026, the copy bank's launch section):
+# the pricing page, and under both buy boxes. Ends 31 January; take it out then.
+LAUNCH_BUNDLE = dict(
+    name="Launch Bundle", price="$279", was="$307", until="31 January",
+    line=("<b>Launch Bundle: $279 until 31 January.</b> Console Control, Console Recorder and Time Code Tool, "
+          "with a key for each. Bought separately they&rsquo;re $307, and $387 once the launch price ends."),
+    key="launch-bundle")
 
 # Discord glyph (inline SVG, uses currentColor).
 DISCORD_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'
@@ -311,12 +330,26 @@ PRODUCTS = {
         # Copy: dylanmaudio-marketing copy/app-descriptions.md (Console Control)
         # and briefs/console-control-copy-draft.md; the origin story from
         # copy/how-i-use-it.md.
-        name="Console Control", abbr="", tag="Coming in December", when="in December", accent="blue",
-        icon="console-control.png", affiliated=True, status="coming", store=None, youtube=None,
-        video=False, gallery=True, manual=False, notify=CHECKOUT["console-control-notify"],
+        # Out from the launch (day 2 of the release, operator 13-14 Dec 2026): the copy bank's
+        # launch section, "The website's lines". No Windows on either app's page.
+        name="Console Control", abbr="", tag="Out now", when="in December", accent="blue",
+        icon="console-control.png", affiliated=True, status="buy", store=CHECKOUT["console-control"], youtube=None,
+        # gallery off at the launch: assets/cards/console-control/01-ui.png says "Coming in December"
+        # and "dLive first · more consoles on the way". Back on with a re-render.
+        video=False, gallery=False, manual=False, price="$199",
+        launch=dict(
+            price="<b>$199</b> until 31 January, then $279. Yours to keep, with new consoles as free 1.x updates.",
+            also="Or <b>$89 for a month</b>, which counts toward owning. The month starts when you first activate it.",
+            lines=["Works with the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge.",
+                   "Try it without a key: build a show with up to five cues of each type, every one sent to your "
+                   "console in full."],
+            buy=[("Buy Console Control", "console-control"), ("Buy a month", "console-control-month")],
+            foot=("Mac, Apple Silicon and Intel. Paddle runs the checkout, so your receipt and card statement say "
+                  "Paddle. Refunds within 30 days, or 14 on a month."),
+            card="$199 until 31 January, then $279"),
         seo_title="Console Control — timecode show automation for your console",
         seo_desc=("Complete console automation programmed on a timeline, locked to timecode or fired from a "
-                  "cue list. Coming in December — get notified."),
+                  "cue list. $199 until 31 January, then $279. Try it without a key."),
         tagline="Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.",
         lead=("Every fader, mute, Scene, Action and send, programmed on a timeline against your show&rsquo;s own "
               "audio and fired exactly when the show gets there. Drop in anywhere and the desk is right. "
@@ -332,8 +365,8 @@ PRODUCTS = {
             "Works with Console Bridge, Time Code Tool and your Stream Deck",
         ],
         specs=["timeline", "timecode", "show automation", "chase", "multi-console"],
-        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "dLive, Avantis, SQ, Qu, WING, DiGiCo SD &amp; Quantum, LV1"),
-                ("Beta", "With engineers now")],
+        glance=[("Platform", "Mac, macOS 11+"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "dLive, Avantis, SQ, Qu, WING, DiGiCo SD &amp; Quantum, LV1"),
+                ("Without a key", "Five cues of each type")],
         longform=dict(
             story=dict(kicker="Why I built it", paras=[
                 "I&rsquo;ve been automating cues on the dLive for years &mdash; first from QLab, then from Reaper as "
@@ -405,10 +438,14 @@ PRODUCTS = {
                 "&mdash; or of a DAW session full of Scenes that each move one fader.",
             ]),
             faq=dict(kicker="Questions", items=[
-                ("When is it out, and what will it cost?",
-                 "Soon &mdash; it&rsquo;s in beta with a small group of engineers now. The release date and the price "
-                 "go to the notify list first: press Get notified on this page. It&rsquo;s free, and there&rsquo;s "
-                 "nothing to download yet."),
+                ("What does it cost?",
+                 "$199 until 31 January, then $279: yours to keep, with new consoles as free 1.x updates. Or $89 "
+                 "for a month, which counts toward owning; the month starts when you first activate it, and buying "
+                 "another with the same email adds a month. Paddle runs the checkout, so your receipt and card "
+                 "statement say Paddle. Refunds within 30 days, or 14 on a month."),
+                ("Can I try it first?",
+                 "Yes, without a key: build a show with up to five cues of each type, every one sent to your "
+                 "console in full."),
                 ("Which consoles does it work with?",
                  "The Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and "
                  "the Waves LV1, through the free Console Bridge. Tell me which desk you&rsquo;d like next, in the Discord or through the contact form."),
@@ -429,8 +466,8 @@ PRODUCTS = {
                  "Control sends under its own name."),
                 ("Can I bring my Reaper sessions in?",
                  "Yes: import a Reaper project (RPP) or a MIDI show as a starting point."),
-                ("Windows? Intel Macs?",
-                 "Mac first: Apple Silicon and Intel Macs, on macOS 11 or later. Windows is to follow."),
+                ("Which Macs?",
+                 "Apple Silicon and Intel Macs, on macOS 11 or later."),
             ]),
         ),
     ),
@@ -449,14 +486,24 @@ PRODUCTS = {
         # (briefs/show-recorder-reels.md §3) — change both together.
         # Get notified: CHECKOUT["show-recorder-notify"] once the $0 COMING SOON
         # product exists (copy/store-pages.md); until then the Discord.
-        name="Console Recorder", abbr="", tag="Coming in December", when="in December", accent="red", hue="sr",
-        icon="show-recorder.png", affiliated=True, status="coming", store=None, youtube=None,
+        # Out from the launch (operator, 13-14 Dec 2026), as Console Control.
+        name="Console Recorder", abbr="", tag="Out now", when="in December", accent="red", hue="sr",
+        icon="show-recorder.png", affiliated=True, status="buy", store=CHECKOUT["console-recorder"], youtube=None,
+        price="$39",
+        launch=dict(
+            price="<b>$39</b>, and every later version is free.",
+            lines=["Without a key it records up to 8 tracks, and everything else works in full: playback, editing, "
+                   "the mixer, mastering and export."],
+            buy=[("Buy Console Recorder", "console-recorder")],
+            foot=("Mac, Apple Silicon and Intel. Paddle runs the checkout, so your receipt and card statement say "
+                  "Paddle. Refunds within 30 days."),
+            card="$39"),
         # gallery off from the rename (MARKETING MANAGER, 9 Dec): assets/cards/show-recorder/01-ui.png
         # shows "Show Recorder" in the title bar and its badge. Back on with the renamed build's re-render.
-        video=False, gallery=False, manual=False, notify=CHECKOUT.get("show-recorder-notify"),
+        video=False, gallery=False, manual=False,
         seo_title="Console Recorder (formerly Show Recorder) — the DAW for live sound: multitrack recording and mastering",
         seo_desc=("A DAW built for live sound: every channel from any console to its own file, the 2-track mastered "
-                  "as it records, and a virtual soundcheck. Coming in December."),
+                  "as it records, and a virtual soundcheck. $39, and every later version is free."),
         # The two headings the operator chose (6 Nov 2026) and locked in (7 Nov): "a DAW, specifically
         # for live sound" and the mastering chain on the 2-track.
         # 1 Dec 2026 (operator, December announce cards): the headline, then the operator's own
@@ -488,8 +535,8 @@ PRODUCTS = {
             "No paid upgrades: one licence, two Macs, every future version",
         ],
         specs=["DAW for live sound", "multitrack", "mastering", "virtual soundcheck", "any console"],
-        glance=[("Platform", "Mac first, Windows to follow"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "Any"),
-                ("Upgrades", "Free, every version"), ("Beta", "With engineers now")],
+        glance=[("Platform", "Mac, macOS 11+"), ("Chip", "Apple Silicon &amp; Intel"), ("Consoles", "Any"),
+                ("Upgrades", "Free, every version"), ("Without a key", "Up to 8 tracks")],
         longform=dict(
             what=dict(kicker="In detail", items=[
                 ("Board tapes that don&rsquo;t sound like board tapes.",
@@ -559,9 +606,10 @@ PRODUCTS = {
                 "service; and anyone tired of paying again for a recorder they already own.",
             ]),
             faq=dict(kicker="Questions", items=[
-                ("When is it out, and what will it cost?",
-                 "In December &mdash; it&rsquo;s in beta with engineers now. The price comes with the launch: press "
-                 "Get notified on this page to hear it first. There&rsquo;s nothing to download yet."),
+                ("What does it cost?",
+                 "$39, and every later version is free. Without a key it records up to 8 tracks, and everything "
+                 "else works in full: playback, editing, the mixer, mastering and export. Paddle runs the checkout, "
+                 "so your receipt and card statement say Paddle. Refunds within 30 days."),
                 ("Which consoles does it work with?",
                  "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, SoundGrid, USB &mdash; "
                  "whatever the desk. Names and scenes come from all seven: the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
@@ -583,8 +631,8 @@ PRODUCTS = {
                 ("Does it need Console Bridge?",
                  "Only for the console features: names and colours, scene markers and recalling scenes in playback. "
                  "Recording, the mix and timecode need nothing else."),
-                ("Windows? Intel Macs?",
-                 "Mac first: Apple Silicon and Intel Macs, on macOS 11 or later. Windows is to follow."),
+                ("Which Macs?",
+                 "Apple Silicon and Intel Macs, on macOS 11 or later."),
             ]),
         ),
     ),

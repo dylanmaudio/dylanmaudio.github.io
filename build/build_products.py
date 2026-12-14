@@ -64,6 +64,7 @@ CSS = """
   .btn .arw{transition:transform .18s;} .btn:hover .arw{transform:translateX(3px);}
   .btn-primary{background:var(--ac);color:#06121f;font-weight:600;} .btn-primary:hover{background:var(--ac-hi);}
   .btn-ghost{border-color:var(--border);color:var(--text);} .btn-ghost:hover{border-color:var(--muted);background:var(--surface);}
+  button.btn-ghost{background:transparent;font-family:inherit;cursor:pointer;}
   .btn-discord{background:#5865F2;color:#fff;font-weight:600;} .btn-discord:hover{background:#6b76f0;}
   .btn.disabled{opacity:.55;pointer-events:none;}
   [hidden]{display:none!important;}
@@ -176,6 +177,11 @@ CSS = """
   .p-band h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-0.02em;font-weight:640;margin:14px 0 0;text-wrap:balance;}
   .p-band p{color:var(--muted);margin:14px auto 0;max-width:46ch;}
   .p-band .p-cta-row{justify-content:center;}
+  .p-band .lb-price{font-size:1.08rem;color:var(--text);max-width:52ch;}
+  .p-band .lb-price b,.p-band .lb-bundle b{font-weight:640;}
+  .p-band p.lb-foot{font-size:13.5px;color:var(--dim);max-width:60ch;margin-top:22px;}
+  .p-band p.lb-bundle{max-width:60ch;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:14.5px;}
+  .p-band .lb-bundle a{color:var(--ac);white-space:nowrap;} .p-band .lb-bundle a:hover{text-decoration:underline;}
   .p-band .p-offline{max-width:62ch;margin:44px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:13.5px;scroll-margin-top:80px;}
   .p-offline .k{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);}
   .p-offline a{color:var(--ac);font-family:var(--mono);font-size:0.95em;white-space:nowrap;} .p-offline a:hover{text-decoration:underline;}
@@ -457,7 +463,7 @@ def signup_kind(slug, p):
     if not C.LIST_ENDPOINT or slug not in C.LIST_PRODUCTS:
         return None
     kind = ("free" if p["status"] == "free" else
-            "trial" if p["status"] == "buy" and p.get("trial") else
+            "trial" if p["status"] == "buy" and (p.get("trial") or p.get("launch")) else
             "notify" if p["status"] == "coming" else None)
     if kind in ("free", "trial") and slug not in C.DOWNLOADS:
         return None   # no hosted files yet: its old link stays
@@ -477,6 +483,49 @@ def tgt(href):
 
 
 SIGNUP_BTN = {"free": "Download &mdash; Free", "trial": "Download the free trial", "notify": "Get notified &mdash; free"}
+
+
+def launch_check(slug, p):
+    """A launch app (Console Control, Console Recorder) needs its checkout links and
+    hosted files before its page can build: no guessed links, no dead Download."""
+    for _, key in p["launch"]["buy"]:
+        if not C.CHECKOUT.get(key):
+            raise SystemExit(f"build_products: {slug} buys through CHECKOUT[{key!r}], which isn't set")
+    if slug not in C.DOWNLOADS:
+        raise SystemExit(f"build_products: {slug} is out but has no DOWNLOADS entry (its 1.0 files)")
+
+
+def launch_download(slug, p, cls="btn-ghost"):
+    """Download: the sign-up dialog with the form on (an email first, as for every
+    free download), else the app's download page."""
+    if signup_kind(slug, p):
+        return f'<button type="button" class="btn {cls}" data-signup>Download</button>'
+    href = C.download_page(slug)
+    return f'<a href="{href}" class="btn {cls}">Download</a>'
+
+
+def launch_ctas(slug, p, discord_label):
+    L = p["launch"]
+    arw = ' <span class="arw">&rarr;</span>'
+    out = "".join(f'<a href="{C.CHECKOUT[key]}"{tgt(C.CHECKOUT[key])} class="btn {"btn-primary" if i == 0 else "btn-ghost"}">{label}'
+                  f'{arw if i == 0 else ""}</a>'
+                  for i, (label, key) in enumerate(L["buy"]))
+    out += launch_download(slug, p)
+    return out + f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} {discord_label}</a>'
+
+
+def launch_band(slug, p):
+    """The buy box (the copy bank's launch section, word for word)."""
+    L = p["launch"]
+    lines = "".join(f"<p>{x}</p>" for x in L["lines"])
+    also = f'<p class="lb-price">{L["also"]}</p>' if L.get("also") else ""
+    b = C.LAUNCH_BUNDLE
+    bundle = (f'<p class="lb-bundle">{b["line"]} <a href="{C.CHECKOUT[b["key"]]}"{tgt(C.CHECKOUT[b["key"]])}>Get the bundle &rarr;</a></p>')
+    return (f'<section class="p-band" id="buy"><div class="wrap"><div class="kicker" style="display:inline-block;">'
+            f'<span class="tick">//</span>&nbsp; {p["name"]}</div><h2>Get {p["name"]}.</h2>'
+            f'<p class="lb-price">{L["price"]}</p>{also}{lines}'
+            f'<div class="p-cta-row">{launch_ctas(slug, p, "Get help")}</div>'
+            f'<p class="lb-foot">{L["foot"]}</p>{bundle}</div></section>')
 
 
 def signup_ctas(slug, p, discord_label):
@@ -519,8 +568,12 @@ def signup_dialog(slug, p, kind=None, dl=None):
     else:
         what = {"free": "the download", "trial": "the free trial", "beta": "the beta"}[kind]
         h = {"free": f"Download {n}", "trial": f"Try {n} free", "beta": f"Download the {n} beta"}[kind]
+        if p.get("launch") and kind == "trial":    # it isn't a timed trial: the app, with its no-key limits
+            what, h = "the download", f"Download {n}"
         lede = f"Where should I send {what}?"
         go = {"free": "Send me the download", "trial": "Send me the trial", "beta": "Send me the beta"}[kind]
+        if p.get("launch") and kind == "trial":
+            go = "Send me the download"
         consent = ("I&rsquo;ll email you the download." if box else
                    "I&rsquo;ll email you the download, and update and launch news. Unsubscribe any time.")
         dl = dl or C.DOWNLOADS.get(slug) or {}
@@ -641,6 +694,8 @@ def signup_js(slug, p):
 
 
 def hero_cta(p, slug=None):
+    if p.get("launch"):
+        return launch_ctas(slug, p, "Get help")
     if signup_kind(slug, p):
         return signup_ctas(slug, p, "Join the Discord" if p["status"] == "coming" else "Get help")
     if p["status"] == "module":
@@ -689,6 +744,8 @@ def offline_note(p):
 
 
 def band(p, slug=None):
+    if p.get("launch"):
+        return launch_band(slug, p)
     kind = signup_kind(slug, p)
     if p["status"] == "module":
         h = f"{p['name']} is free."
@@ -743,6 +800,8 @@ def band(p, slug=None):
 def status_row(p):
     if p["status"] in ("free", "module"):
         return '<div class="srow"><span class="k">Price</span><span class="v g">Free</span></div>'
+    if p.get("launch"):
+        return f'<div class="srow"><span class="k">Price</span><span class="v">{p["launch"]["card"]}</span></div>'
     if p["status"] == "buy":
         sale = p.get("sale")
         if sale:
@@ -861,6 +920,8 @@ def faq_ld(p):
 
 
 def build_page(slug, p):
+    if p.get("launch"):
+        launch_check(slug, p)
     tagcls = " free" if p["tag"] == "Free" else ""
     abbr = f'<span class="abbr">{p["abbr"]}</span>' if p["abbr"] else ""
     formerly = (f'<span class="formerly" style="color:var(--muted);font-weight:500;font-size:0.45em;margin-left:10px;'

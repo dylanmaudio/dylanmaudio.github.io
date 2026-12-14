@@ -7,8 +7,9 @@ places as the homepage's cards (common.PRODUCTS, and the bundles below, which
 match build_site.py's), so the two can't drift: change a price in one, change
 it here in the same commit.
 
-Console Control and Show Recorder are "coming" with no price until the
-operator publishes one (their launch adds the price here and on the cards).
+Console Control and Console Recorder came out at the launch (day 2 of the
+release, December 2026): their prices are PRODUCTS[...]["launch"]["card"], the
+same words as the home page's cards, and the Launch Bundle is C.LAUNCH_BUNDLE.
 The dLive Menubar Utilities bundle became Console Menubar Utilities on
 Console Bridge's release day (brief website-release-day-dec-2026 §5), same
 price; its buy slug stays dlive-menubar.
@@ -17,11 +18,11 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "9 December 2026"   # release day: Console Menubar Utilities; move it if the day moves
+UPDATED = C.LAUNCH_DAY   # the launch: Console Control, Console Recorder and the Launch Bundle
 
-PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
+PAID = ("console-control", "show-recorder", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
 FREE = ("midi-bridge", "companion")
-COMING = ("console-control", "show-recorder", "mitrokicks")
+COMING = ("mitrokicks",)
 
 # The homepage's two bundle cards (build_site.py), same names, prices and words.
 BUNDLES = [
@@ -60,9 +61,18 @@ def row(name, href, desc, amount, buy=None, buy_label="Buy"):
 
 def body():
     P = C.PRODUCTS
-    paid = "\n".join(row(P[s]["name"], C.product_page(s), P[s]["tagline"], P[s]["price"], C.CHECKOUT[s]) for s in PAID)
-    bundles = "\n".join(row(n, "/#software", d, f'<span class="was">{was}</span> {price}', C.CHECKOUT[key], "Get bundle")
-                        for n, price, was, d, key in BUNDLES)
+    def paid_row(s):
+        L = P[s].get("launch")
+        amount = (f'{P[s]["price"]}<span class="pr-when">{L["card"].replace(P[s]["price"], "", 1).strip(" ,")}</span>'
+                  if L and L["card"] != P[s]["price"] else P[s]["price"])
+        return row(P[s]["name"], C.product_page(s), P[s]["tagline"], amount, P[s]["store"])
+    paid = "\n".join(paid_row(s) for s in PAID)
+    lb = C.LAUNCH_BUNDLE
+    bundles = "\n".join([row(lb["name"], C.product_page("console-control"), lb["line"].split("</b> ", 1)[1],
+                              f'<span class="was">{lb["was"]}</span> {lb["price"]}<span class="pr-when">until {lb["until"]}</span>',
+                              C.CHECKOUT[lb["key"]], "Get bundle")]
+                         + [row(n, "/#software", d, f'<span class="was">{was}</span> {price}', C.CHECKOUT[key], "Get bundle")
+                            for n, price, was, d, key in BUNDLES])
     free = "\n".join(row(P[s]["name"], C.product_page(s), P[s]["tagline"], "Free") for s in FREE)
     # A coming product with a public price shows it, with the month under it (mitrokicks, $10).
     coming = "\n".join(row(P[s]["name"], C.product_page(s), P[s]["tagline"],
@@ -73,7 +83,7 @@ def body():
   <article class="pv">
     <div class="kicker"><span class="tick">//</span>&nbsp; Pricing</div>
     <h1>Pricing</h1>
-    <p class="lede">Every app and bundle, and what it costs. Prices are in US dollars, with tax added at checkout where it applies. Each paid app runs in full for 20 minutes each launch without a key, so you can try it with your rig first.</p>
+    <p class="lede">Every app and bundle, and what it costs. Prices are in US dollars, with tax added at checkout where it applies. Without a key, the menu-bar apps run in full for 20 minutes each launch, Console Control builds a show with up to five cues of each type, and Console Recorder records up to 8 tracks, so you can try each one with your rig first.</p>
     <p class="upd">Updated {UPDATED}</p>
 
     <h2>Apps</h2>
@@ -97,7 +107,7 @@ def body():
     </div>
 
     <h2>What a licence includes</h2>
-    <p class="pr-note">A licence has no end date. Each app in a licence can be activated on up to two computers at a time. Every purchase has a <a href="/refunds/">30-day money-back guarantee</a>, and the <a href="/terms/">Terms of Sale</a> say who sells to you and how.</p>
+    <p class="pr-note">A licence has no end date, except Console Control&rsquo;s month, which counts toward owning it. Each app in a licence can be activated on up to two computers at a time. Every purchase has a <a href="/refunds/">30-day money-back guarantee</a> (14 days on a month), and the <a href="/terms/">Terms of Sale</a> say who sells to you and how.</p>
   </article>
 </main>
 """
@@ -111,8 +121,9 @@ def build():
     head = (head.replace('<meta name="robots" content="noindex, follow">\n', "")
                 .replace("<title>Page not found — Dylan [M] Audio</title>",
                          '<title>Pricing — Dylan [M] Audio</title>\n'
-                         '<meta name="description" content="Prices for every dylanmaudio app and bundle: Talk Light '
-                         'Trigger, Pilot Tone Trigger, Time Code Tool, the menu-bar bundles, and the free apps.">')
+                         '<meta name="description" content="Prices for every dylanmaudio app and bundle: Console '
+                         'Control, Console Recorder, Talk Light Trigger, Pilot Tone Trigger, Time Code Tool, the '
+                         'Launch Bundle, the menu-bar bundles, and the free apps.">')
                 .replace("</style>", PV.CSS + CSS + "</style>"))
     assert "<title>Pricing" in head and "noindex" not in head
     out = head + body().strip("\n") + "\n" + tail

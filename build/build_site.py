@@ -160,6 +160,11 @@ __SEO__
     color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 38%, var(--border));
     background: rgba(232,158,60,0.09); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
   .card-foot .soon { margin-left: auto; }
+  .out { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 38%, var(--border));
+    background: color-mix(in srgb, var(--green) 9%, transparent); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+  .flagship .fl-cta .price { text-align: right; }
+  @media (max-width: 720px) { .flagship .fl-cta .price { text-align: left; } }
 
   /* Bundles */
   .bundles { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -327,7 +332,7 @@ __SEO__
         <p><strong>Complete console automation programmed on a timeline, locked to timecode or fired from a cue list.</strong> Every fader, mute, Scene, Action and send, programmed against your show&rsquo;s own audio and fired exactly when the show gets there &mdash; drop in anywhere and the desk is right. Works with the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge.</p>
         <div class="specs"><span class="spec">timeline</span><span class="spec">timecode</span><span class="spec">show automation</span><span class="spec">multi-console</span></div>
       </div>
-      <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/console-control/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+      <div class="fl-cta"><span class="out">Out now</span><span class="price">__CARD_CC__</span><a href="products/console-control/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
     </article>
 
     <article class="flagship fl-red">
@@ -338,7 +343,7 @@ __SEO__
         <p><strong>The DAW built for live sound. A robust record and playback solution with direct console integration, and in-built mix post-processing.</strong> Every channel from any console to its own file, the desk&rsquo;s 2-track through a full mastering chain as it records, and the night played back out for a virtual soundcheck. No paid upgrades.</p>
         <div class="specs"><span class="spec">multitrack</span><span class="spec">mastering</span><span class="spec">virtual soundcheck</span><span class="spec">any console</span></div>
       </div>
-      <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/console-recorder/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+      <div class="fl-cta"><span class="out">Out now</span><span class="price">__CARD_CR__</span><a href="products/console-recorder/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
     </article>
 
     <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; The Utility Apps</span><span class="sub-note">Small menu-bar tools that each do one job well.</span></div>
@@ -418,7 +423,7 @@ __SEO__
       </article>
     </div>
 
-    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Console Recorder: Mac first, Windows to follow &middot; [M]itrokicks: macOS 12 or later and Windows 10 and 11 &middot; prices in USD, tax added at checkout where it applies &middot; paid apps include a full-featured 20-minute trial.</div>
+    <div class="note"><span class="d" aria-hidden="true"></span> Mac: macOS 11 or later &middot; Apple Silicon and Intel &middot; the menubar apps also run on Windows 10 and 11 (64-bit) &middot; Console Control and Console Recorder: Mac &middot; [M]itrokicks: macOS 12 or later and Windows 10 and 11 &middot; prices in USD, tax added at checkout where it applies &middot; the paid menu-bar apps include a full-featured 20-minute trial, and Console Control and Console Recorder work without a key, within limits.</div>
   </div>
 </section>
 
@@ -603,7 +608,9 @@ out = (HTML.replace("__TITLE__", TITLE)
            .replace("__SALE_GUARD__", C.SALE_GUARD_JS + "\n  " + C.UTM_PASS_JS)
            .replace("__BUY_DLIVE_MENUBAR__", C.CHECKOUT["dlive-menubar"])
            .replace("__BUY_ALL_MENUBAR__", C.CHECKOUT["all-menubar"])
-           .replace("__NOTIFY_CC__", C.CHECKOUT["console-control-notify"]))
+           .replace("__NOTIFY_CC__", C.CHECKOUT["console-control-notify"])
+           .replace("__CARD_CC__", C.PRODUCTS["console-control"]["launch"]["card"])
+           .replace("__CARD_CR__", C.PRODUCTS["show-recorder"]["launch"]["card"]))
 
 if __name__ == "__main__":
     C.write("index.html", C.inject_analytics(out))

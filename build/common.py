@@ -147,6 +147,12 @@ BETAS = {
 }
 
 
+# Betas that ended with their 1.0 (the launch, operator 14 Dec 2026: "3. yes redirect"):
+# their /download/<slug>-beta/ pages redirect to the 1.0 download pages (build_redirects),
+# and build_download stops writing them.
+BETA_ENDED = {"console-control", "show-recorder"}
+
+
 def beta_download_page(slug):
     """/download/<slug>-beta/: where a beta's Download button and its email go."""
     return f"/download/{page_slug(slug)}-beta/" if slug in BETAS else None

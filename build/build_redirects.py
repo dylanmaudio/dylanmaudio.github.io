@@ -79,8 +79,14 @@ for _old, _new in C.PAGE_SLUG.items():
     REDIRECTS[f"products/{_old}"] = (C.product_page(_old), C.PRODUCTS[_old]["name"])
     if C.download_page(_old):
         REDIRECTS[f"download/{_old}"] = (C.download_page(_old), C.PRODUCTS[_old]["name"])
-    if C.beta_download_page(_old):   # the beta email's link, from before the rename
+    if C.beta_download_page(_old) and _old not in C.BETA_ENDED:   # the beta email's link, from before the rename
         REDIRECTS[f"download/{_old}-beta"] = (C.beta_download_page(_old), C.PRODUCTS[_old]["name"] + " beta")
+
+# The ended betas' download pages, under the current and the old name, go straight to
+# the 1.0 download page (operator, 14 Dec 2026: "3. yes redirect"), no double hop.
+for _slug in C.BETA_ENDED:
+    for _name in {C.page_slug(_slug), _slug}:
+        REDIRECTS[f"download/{_name}-beta"] = (C.download_page(_slug), C.PRODUCTS[_slug]["name"])
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">

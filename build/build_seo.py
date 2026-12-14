@@ -26,6 +26,7 @@ PAGES = [
     ("products/companion/", "0.6"),
     ("find-my-key/", "0.4"),
     ("ltc-wav/", "0.6"),
+    ("find-my-key/", "0.4"),
 ]
 
 def build():

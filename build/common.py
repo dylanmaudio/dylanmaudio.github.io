@@ -59,6 +59,14 @@ LIST_NEWS_BOX = False
 # email all go to it. The sign-up form's done state links the files directly.
 # The privacy page gains its Downloads line. Empty = everything as before.
 DOWNLOADS = {
+    # Mitrokicks 1.1.0, Mac and Windows (DEV: ROADMAP, 14 Dec 2026). Latest Builds' "Mitrokicks
+    # 1.1.0 MAC.dmg" (sha256 d468c06f…5db8) and "WIN.exe" (24357238…e8261), renamed on the
+    # downloads repo's pattern. The release is made only on the operator's word.
+    "mitrokicks": {
+        "version": "1.1.0",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/mitrokicks-1.1.0/Mitrokicks-1.1.0-Mac.dmg",
+        "win": "https://github.com/dylanmaudio/downloads/releases/download/mitrokicks-1.1.0/Mitrokicks-1.1.0-Windows.exe",
+    },
     # Time Code Tool 1.5.0, Mac and Windows (operator, 4 Dec 2026: "upload the new
     # version v1.5"). 1.4.2's release has the Mac file only.
     "time-code-tool": {
@@ -283,6 +291,8 @@ CHECKOUT = {
     # Time Code Tool: the store product has two variants; `?enabled=<variant>`
     # restricts the checkout to one of them (licence 2024673, free trial 2013074).
     "time-code-tool": f"{LICENCE_URL}/buy/time-code-tool",
+    # Mitrokicks, $10 (DEV: Store and licence service, 14 Dec 2026: the live checkout).
+    "mitrokicks": f"{LICENCE_URL}/buy/mitrokicks",
     "time-code-tool-trial": f"{STORE_URL}/checkout/buy/52a61e9a-34cd-4ee7-88ca-c859e14fd365?enabled=2013074",
     # Bundles
     "dlive-menubar": f"{LICENCE_URL}/buy/dlive-menubar",  # TLT+PTT (+free Bridge)
@@ -605,12 +615,18 @@ PRODUCTS = {
         # app: nothing here is dLive- or console-specific. Windows (operator, 1 Dec:
         # "windows is built"): a 64-bit VST3 and a Standalone app, no AU, Windows 10
         # (1809) and 11 (livetrigger feature/windows-build, README and installer).
-        name="[M]itrokicks", seo_name="Mitrokicks", abbr="", tag="Coming in December", when="in December", accent="red", hue="mk",
-        icon="mitrokicks.png", affiliated=False, status="coming", store=None, youtube=None,
-        video=False, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+, Windows 10 and 11",
+        # On sale (MARKETING MANAGER for the operator, 14 Dec 2026: possibly Tue 15 Dec, if
+        # Bitfocus hasn't approved the Companion module by then). Buy needs CHECKOUT["mitrokicks"]
+        # (Store) and Download needs DOWNLOADS["mitrokicks"] (ROADMAP); the build refuses
+        # without them. youtube: the intro (operator, 14 Dec 2026, via MARKETING MANAGER;
+        # public, 35 s), with its line under it; it goes up with the sale, not before.
+        name="[M]itrokicks", seo_name="Mitrokicks", abbr="", tag="Out now", when="in December", accent="red", hue="mk",
+        icon="mitrokicks.png", affiliated=False, status="buy", store=CHECKOUT.get("mitrokicks"), youtube="tJp-9JYvTDQ",
+        video_line="A no-fuss, zero-latency sample trigger plugin, built for live sound.",
+        video=True, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+, Windows 10 and 11",
         seo_title="Mitrokicks \u2014 a live drum trigger plugin (AU, VST3) with zero latency",
         seo_desc=("A live drum trigger: VST3 and Standalone on Mac and Windows, AU on the Mac. Zero added "
-                  "latency, velocity 1:1 in dB. $10, coming in December."),
+                  "latency, velocity 1:1 in dB. $10, with full-featured 20-minute trial sessions."),
         tagline="A live drum trigger. Zero latency, no fuss.",
         lead=("My first plugin. A drum comes in, [M]itrokicks hears the hit and plays your sample &mdash; "
               "starting on the exact input sample that crosses the threshold, mid-buffer included, so it "
@@ -668,8 +684,8 @@ PRODUCTS = {
                  "it&rsquo;s nearly my surname."),
             ]),
             faq=dict(kicker="Questions", items=[
-                ("When is it out, and what does it cost?",
-                 "In December, for $10. Press Get notified on this page to hear the moment it lands."),
+                ("What does it cost?",
+                 "$10, for a licence with no end date. Download it from this page and try it first."),
                 ("Which formats, and which computers?",
                  "On the Mac: AU, VST3 and a Standalone app, on macOS 12 or later, Apple Silicon and Intel. On "
                  "Windows: a 64-bit VST3 and a Standalone app, on Windows 10 and 11."),

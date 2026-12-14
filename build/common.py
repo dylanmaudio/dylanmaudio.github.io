@@ -124,6 +124,8 @@ CHECKOUT = {
     # Time Code Tool: the store product has two variants; `?enabled=<variant>`
     # restricts the checkout to one of them (licence 2024673, free trial 2013074).
     "time-code-tool": f"{LICENCE_URL}/buy/time-code-tool",
+    # Mitrokicks, $10 (DEV: Store and licence service, 14 Dec 2026: the live checkout).
+    "mitrokicks": f"{LICENCE_URL}/buy/mitrokicks",
     "time-code-tool-trial": f"{STORE_URL}/checkout/buy/52a61e9a-34cd-4ee7-88ca-c859e14fd365?enabled=2013074",
     # Bundles
     "dlive-menubar": f"{LICENCE_URL}/buy/dlive-menubar",  # TLT+PTT (+free Bridge)

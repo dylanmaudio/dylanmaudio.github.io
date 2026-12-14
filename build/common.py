@@ -305,7 +305,10 @@ CHECKOUT = {
     "all-menubar": f"{LICENCE_URL}/buy/all-menubar",    # + Time Code Tool
     # The launch (DEV: Store and licence service, 14 Dec 2026: final slugs). Paddle switches
     # the prices itself at 2027-02-01 12:00 UTC: Console Control to $279, and the
-    # bundle's link to /products/console-control/. The site changes nothing then.
+    # bundle's link to /products/console-control/. The links stay as they are, but the
+    # site's words don't: on Mon 1 Feb "$199 until 31 January, then $279" becomes "$279"
+    # (Console Control's launch dict: price, card; its FAQ and seo_desc) and
+    # LAUNCH_BUNDLE comes out (MARKETING MANAGER's back-plan, 1 Feb 2027).
     "console-control": f"{LICENCE_URL}/buy/console-control",
     "console-control-month": f"{LICENCE_URL}/buy/console-control-month",
     "console-recorder": f"{LICENCE_URL}/buy/console-recorder",
@@ -483,7 +486,8 @@ PRODUCTS = {
                 ("Can I bring my Reaper sessions in?",
                  "Yes: import a Reaper project (RPP) or a MIDI show as a starting point."),
                 ("Which Macs?",
-                 "Apple Silicon and Intel Macs, on macOS 11 or later."),
+                 "Apple Silicon and Intel Macs, on macOS 11 or later. The virtual audio device it installs needs "
+                 "macOS 13 or later."),
             ]),
         ),
     ),

@@ -20,9 +20,9 @@ import build_privacy as PV
 
 UPDATED = C.LAUNCH_DAY   # the launch: Console Control, Console Recorder and the Launch Bundle
 
-PAID = ("console-control", "show-recorder", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
+PAID = ("console-control", "show-recorder", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "mitrokicks")
 FREE = ("midi-bridge", "companion")
-COMING = ("mitrokicks",)
+COMING = ()
 
 # The homepage's two bundle cards (build_site.py), same names, prices and words.
 BUNDLES = [
@@ -78,6 +78,9 @@ def body():
     coming = "\n".join(row(P[s]["name"], C.product_page(s), P[s]["tagline"],
                             (f'{P[s]["price"]}<span class="pr-when">Coming in December</span>' if P[s].get("price")
                              else "Coming in December")) for s in COMING)
+    # Nothing coming since the launch (Console Control, Console Recorder and Mitrokicks are all
+    # out): the section only shows when COMING lists something.
+    coming_section = (f'    <h2>Coming soon</h2>\n    <div class="pr-list">\n{coming}\n    </div>\n' if COMING else "")
     return f"""
 <main>
   <article class="pv">
@@ -101,11 +104,7 @@ def body():
 {free}
     </div>
 
-    <h2>Coming soon</h2>
-    <div class="pr-list">
-{coming}
-    </div>
-
+{coming_section}
     <h2>What a licence includes</h2>
     <p class="pr-note">A licence has no end date, except Console Control&rsquo;s month, which counts toward owning it. Each app in a licence can be activated on up to two computers at a time. Every purchase has a <a href="/refunds/">30-day money-back guarantee</a> (14 days on a month), and the <a href="/terms/">Terms of Sale</a> say who sells to you and how.</p>
   </article>

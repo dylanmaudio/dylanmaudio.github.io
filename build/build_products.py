@@ -96,6 +96,7 @@ CSS = """
   .p-cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
   /* video */
   .video-wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+  .video-line{margin:16px auto 0;text-align:center;color:var(--muted);font-size:15px;max-width:60ch;}
   .video-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--border);
     background:linear-gradient(180deg,#10151b,#0b0e12);}
   .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
@@ -297,7 +298,8 @@ def video_block(p):
     else:
         inner = (f'<div class="video-soon"><span class="ring">{PLAY}</span>'
                  f'<span class="lbl">Intro video coming soon</span></div>')
-    return f'<section><div class="video-wrap"><div class="video-frame">{inner}</div></div></section>'
+    line = f'<p class="video-line">{p["video_line"]}</p>' if p.get("video_line") and p["youtube"] else ""
+    return f'<section><div class="video-wrap"><div class="video-frame">{inner}</div>{line}</div></section>'
 
 
 CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
@@ -797,6 +799,9 @@ def faq_ld(p):
 
 
 def build_page(slug, p):
+    if slug == "mitrokicks" and p["status"] == "buy" and not (p.get("store") and slug in C.DOWNLOADS):
+        raise SystemExit("build_products: mitrokicks is on sale but CHECKOUT['mitrokicks'] or "
+                         "DOWNLOADS['mitrokicks'] isn't set (Store's buy slug, ROADMAP's file names)")
     tagcls = " free" if p["tag"] == "Free" else ""
     abbr = f'<span class="abbr">{p["abbr"]}</span>' if p["abbr"] else ""
     formerly = (f'<span class="formerly" style="color:var(--muted);font-weight:500;font-size:0.45em;margin-left:10px;'

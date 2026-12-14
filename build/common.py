@@ -439,11 +439,12 @@ PRODUCTS = {
         # On sale (MARKETING MANAGER for the operator, 14 Dec 2026: possibly Tue 15 Dec, if
         # Bitfocus hasn't approved the Companion module by then). Buy needs CHECKOUT["mitrokicks"]
         # (Store) and Download needs DOWNLOADS["mitrokicks"] (ROADMAP); the build refuses
-        # without them. youtube: the 32 s intro once its id exists, with the line "A no-fuss,
-        # zero-latency sample trigger plugin, built for live sound."
+        # without them. youtube: the intro (operator, 14 Dec 2026, via MARKETING MANAGER;
+        # public, 35 s), with its line under it; it goes up with the sale, not before.
         name="[M]itrokicks", seo_name="Mitrokicks", abbr="", tag="Out now", when="in December", accent="red", hue="mk",
-        icon="mitrokicks.png", affiliated=False, status="buy", store=CHECKOUT.get("mitrokicks"), youtube=None,
-        video=False, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+, Windows 10 and 11",
+        icon="mitrokicks.png", affiliated=False, status="buy", store=CHECKOUT.get("mitrokicks"), youtube="tJp-9JYvTDQ",
+        video_line="A no-fuss, zero-latency sample trigger plugin, built for live sound.",
+        video=True, gallery=True, manual=False, trial=True, price="$10", os="macOS 12+, Windows 10 and 11",
         seo_title="Mitrokicks \u2014 a live drum trigger plugin (AU, VST3) with zero latency",
         seo_desc=("A live drum trigger: VST3 and Standalone on Mac and Windows, AU on the Mac. Zero added "
                   "latency, velocity 1:1 in dB. $10, with full-featured 20-minute trial sessions."),

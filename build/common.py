@@ -299,6 +299,11 @@ DISCORD_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="currentCol
                '2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.182 0-2.156-1.085-2.156-2.42 '
                '0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg>')
 
+# Tax on top of every price (operator, 14 Dec 2026: "Tax on top, all"; Store switched the
+# Paddle prices to external tax that night). The line is MARKETING MANAGER's, word for word:
+# once on the pricing page and in each paid app's buy box, nowhere else; prices stay as written.
+TAX_LINE = "Prices in US dollars. Local tax is added at checkout where it applies."
+
 # --- Products (drives the per-product pages) --------------------------------
 # youtube = None until an intro video exists (then set the 11-char video id).
 

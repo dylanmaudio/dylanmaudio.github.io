@@ -59,6 +59,14 @@ LIST_NEWS_BOX = False
 # email all go to it. The sign-up form's done state links the files directly.
 # The privacy page gains its Downloads line. Empty = everything as before.
 DOWNLOADS = {
+    # Mitrokicks 1.1.0, Mac and Windows (DEV: ROADMAP, 14 Dec 2026). Latest Builds' "Mitrokicks
+    # 1.1.0 MAC.dmg" (sha256 d468c06f…5db8) and "WIN.exe" (24357238…e8261), renamed on the
+    # downloads repo's pattern. The release is made only on the operator's word.
+    "mitrokicks": {
+        "version": "1.1.0",
+        "mac": "https://github.com/dylanmaudio/downloads/releases/download/mitrokicks-1.1.0/Mitrokicks-1.1.0-Mac.dmg",
+        "win": "https://github.com/dylanmaudio/downloads/releases/download/mitrokicks-1.1.0/Mitrokicks-1.1.0-Windows.exe",
+    },
     # Time Code Tool 1.5.0, Mac and Windows (operator, 4 Dec 2026: "upload the new
     # version v1.5"). 1.4.2's release has the Mac file only.
     "time-code-tool": {

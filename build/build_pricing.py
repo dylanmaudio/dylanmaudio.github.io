@@ -19,9 +19,9 @@ import build_privacy as PV
 
 UPDATED = "9 December 2026"   # release day: Console Menubar Utilities; set it to the actual release day before the push
 
-PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
+PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "mitrokicks")
 FREE = ("midi-bridge", "companion")
-COMING = ("console-control", "show-recorder", "mitrokicks")
+COMING = ("console-control", "show-recorder")
 
 # The homepage's two bundle cards (build_site.py), same names, prices and words.
 BUNDLES = [

@@ -45,8 +45,13 @@ REDIRECTS = {
     "show-recorder":    (C.product_page("show-recorder"), "Console Recorder"),
     "cr":               (C.product_page("show-recorder"), "Console Recorder"),
     "console-recorder": (C.product_page("show-recorder"), "Console Recorder"),
-    # Show Recorder's beta page, for testers' links and builds whose Check for Updates opens it.
-    "sr-beta":          (C.BETAS["show-recorder"]["page"], "the Console Recorder beta"),
+    # The beta pages, from the 1.0 launch (operator, 14 Dec 2026, asked "stay up until 1 Jan
+    # with a note pointing to 1.0, or redirect to the 1.0 pages?": "2 redirect"). Testers'
+    # links and the betas' own buttons land on the product pages. build_beta and
+    # build_sr_beta no longer run (build_all); /sr-beta goes straight there too.
+    "cc-beta":          (C.product_page("console-control"), "Console Control"),
+    "cr-beta":          (C.product_page("show-recorder"), "Console Recorder"),
+    "sr-beta":          (C.product_page("show-recorder"), "Console Recorder"),
     "mitrokicks":    ("/products/mitrokicks/", "[M]itrokicks"),
     # Console Bridge, MIDI Bridge's new name (operator, 1 Dec 2026). /cb, to match
     # /cc and /sr, is its page, for posts. /console-bridge/ is what Talk Light and
@@ -61,12 +66,11 @@ REDIRECTS = {
     "tlt":      ("/products/talk-light-trigger/", "Talk Light Trigger"),
     "ptt":      ("/products/pilot-tone-trigger/", "Pilot Tone Trigger"),
     "tct":      ("/products/time-code-tool/", "Time Code Tool"),
-    # /cc-beta is no longer a redirect: it's the beta page itself (build_beta.py).
     # Your orders and downloads (operator, 16 Nov 2026, #587).
     "orders":   (ORDERS_URL, "your orders on the store"),
 }
 # /tips needs no entry: the tips page itself is tips/index.html (build_tips.py), and
-# Pages answers /tips with /tips/, as it does /cc-beta.
+# Pages answers /tips with /tips/.
 
 # An app whose pages moved (common.PAGE_SLUG) keeps its old addresses as redirects:
 # /products/midi-bridge/ for links and search results from before the rename, and

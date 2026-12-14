@@ -12,7 +12,7 @@ two standalone pages can't drift apart.
 import common as C
 import build_404 as NF
 
-UPDATED = "8 December 2026"   # buyers in Kit, carried ahead of release day (DEV: ROADMAP, 8 Dec: the Lemon Squeezy import waits on it); move it if it goes up later
+UPDATED = "14 December 2026"   # Find my key, ahead of release day (DEV: ROADMAP, 14 Dec: key emails already link to it); the rest of release day's wording waits on release/dec9
 
 # Sign-ups: today's text (Lemon Squeezy) until the site's own form is switched
 # on (C.LIST_ENDPOINT); then the text below, dated C.LIST_SINCE. Keep it true
@@ -49,12 +49,13 @@ BODY = r"""
 __DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, or with the sign-up you send, so the order or sign-up records which post or ad worked. Nothing is saved on your device.</li>
       <li><strong>Videos</strong> are embedded in YouTube&rsquo;s privacy-enhanced mode (youtube-nocookie.com), which doesn&rsquo;t set cookies until you press play.</li>
       <li><strong>The contact form</strong> sends your name, email and message to me through Web3Forms. I use them to reply, and for nothing else.</li>
+      <li><strong>Find my key</strong> sends the email address you type to my licence service. If that address has keys, the service emails them to it through Resend (resend.com). To limit abuse, it keeps a one-way hash of the address and of your IP address, and deletes it after about a day.</li>
     </ul>
 
     <h2>The store</h2>
     <ul>
       <li><strong>The new store:</strong> purchases are made through Paddle (paddle.com), the merchant of record, which works under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Its checkout opens on licence.dylanmaudio.com/checkout. What you type there goes straight to Paddle, including any cookies its checkout uses, and I receive only your name and email after the sale, to send your key and tell you about updates to what you bought (see Buyers, below).</li>
-      <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record for purchases made in its store, which closes on 31 March 2027: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>.</li>
+      <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record for purchases made in its store, which closes on 31 March 2027: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>. So that Find my key can find keys bought there, my licence service keeps a copy of each Lemon Squeezy licence key with the email address it was bought with, the app, and whether the key is active.</li>
 __SIGNUPS__
 __BUYERS__      <li><strong>Meta Pixel:</strong> Lemon Squeezy&rsquo;s store uses Meta&rsquo;s Pixel to count what my ads lead to and to show ads to people who&rsquo;ve visited it. It runs on that store and its checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
     </ul>

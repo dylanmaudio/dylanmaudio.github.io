@@ -16,7 +16,7 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "1 December 2026"
+UPDATED = "14 December 2026"   # tax on top of every price (operator, 14 Dec); the day it goes up
 
 PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool")
 FREE = ("midi-bridge", "companion")
@@ -72,7 +72,7 @@ def body():
   <article class="pv">
     <div class="kicker"><span class="tick">//</span>&nbsp; Pricing</div>
     <h1>Pricing</h1>
-    <p class="lede">Every app and bundle, and what it costs. Prices are in US dollars, with tax added at checkout where it applies. Each paid app runs in full for 20 minutes each launch without a key, so you can try it with your rig first.</p>
+    <p class="lede">Every app and bundle, and what it costs. {C.TAX_LINE} Each paid app runs in full for 20 minutes each launch without a key, so you can try it with your rig first.</p>
     <p class="upd">Updated {UPDATED}</p>
 
     <h2>Apps</h2>

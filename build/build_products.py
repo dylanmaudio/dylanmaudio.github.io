@@ -170,6 +170,7 @@ CSS = """
   .p-band h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-0.02em;font-weight:640;margin:14px 0 0;text-wrap:balance;}
   .p-band p{color:var(--muted);margin:14px auto 0;max-width:46ch;}
   .p-band .p-cta-row{justify-content:center;}
+  .p-band p.p-tax{font-size:13px;color:var(--dim);margin-top:18px;max-width:64ch;}
   .p-band .p-offline{max-width:62ch;margin:44px auto 0;padding-top:20px;border-top:1px solid var(--hairline);font-size:13.5px;scroll-margin-top:80px;}
   .p-offline .k{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);}
   .p-offline a{color:var(--ac);font-family:var(--mono);font-size:0.95em;white-space:nowrap;} .p-offline a:hover{text-decoration:underline;}
@@ -630,7 +631,12 @@ def band(p, slug=None):
         cta = signup_ctas(slug, p, "Get help" if kind == "trial" else "Join the Discord")
     return (f'<section class="p-band"><div class="wrap"><div class="kicker" style="display:inline-block;">'
             f'<span class="tick">//</span>&nbsp; {p["name"]}</div><h2>{h}</h2><p>{sub}</p>'
-            f'<div class="p-cta-row">{cta}</div>{offline_note(p)}</div></section>')
+            f'<div class="p-cta-row">{cta}</div>{tax_note(p)}{offline_note(p)}</div></section>')
+
+
+def tax_note(p):
+    """C.TAX_LINE under a paid app's buy buttons (operator, 14 Dec 2026: tax on top)."""
+    return f'<p class="p-tax">{C.TAX_LINE}</p>' if p["status"] == "buy" else ""
 
 
 def status_row(p):

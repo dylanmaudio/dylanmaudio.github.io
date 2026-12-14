@@ -453,8 +453,8 @@ PRODUCTS = {
         tagline="A live drum trigger. Zero latency, no fuss.",
         lead=("My first plugin. A drum comes in, [M]itrokicks hears the hit and plays your sample &mdash; "
               "starting on the exact input sample that crosses the threshold, mid-buffer included, so it "
-              "reports 0&nbsp;samples of latency to your host. Drop a sample on it, drag the red line to where "
-              "the drum sits, and it fires. One screen, one control for each job. AU, VST3 and a Standalone "
+              "reports 0&nbsp;samples of latency to your host. Drop a sample on it, set the threshold, and it "
+              "fires. One screen, one control for each job. AU, VST3 and a Standalone "
               "app on the Mac; VST3 and a Standalone app on Windows."),
         features=[
             "Zero added latency: the sample starts on the input sample that crosses the threshold",

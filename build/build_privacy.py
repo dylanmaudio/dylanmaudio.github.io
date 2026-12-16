@@ -12,7 +12,7 @@ two standalone pages can't drift apart.
 import common as C
 import build_404 as NF
 
-UPDATED = "14 December 2026"   # never earlier than the live page (Find my key went ahead, 14 Dec); set to the release day itself. Release day: the Pixel on our checkout, buyers in Kit, the console question, the licence line, Find my key (brief §8); move it if the day moves
+UPDATED = "16 December 2026"   # release day (Day 1, 16 Dec): the Pixel on our checkout, buyers in Kit, the console question, the licence line, Find my key
 
 # Sign-ups: today's text (Lemon Squeezy) until the site's own form is switched
 # on (C.LIST_ENDPOINT); then the text below, dated C.LIST_SINCE. Keep it true

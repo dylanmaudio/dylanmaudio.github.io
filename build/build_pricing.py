@@ -17,7 +17,7 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "9 December 2026"   # release day: Console Menubar Utilities; set it to the actual release day before the push
+UPDATED = "16 December 2026"   # release day (Day 1): Console Menubar Utilities
 
 PAID = ("talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "mitrokicks")
 FREE = ("midi-bridge", "companion")

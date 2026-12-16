@@ -349,7 +349,7 @@ __SEO__
           <img class="app-icon" src="assets/midi-bridge.png" alt="Console Bridge app icon" width="56" height="56" />
           <div><h3>Console Bridge<span class="abbr">FREE</span></h3><span class="tag free">Free</span></div>
         </div>
-        <p><strong>Console Bridge (formerly MIDI Bridge): one control link between your show computer and your console.</strong> Eight consoles from four makers &mdash; Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves LV1 &mdash; with real connection status and errors in words. One connection the other apps share &mdash; and on the dLive, full Stream Deck control, with the console&rsquo;s state on the keys.</p>
+        <p><strong>Console Bridge (formerly MIDI Bridge): one control link between your show computer and your console.</strong> Eight consoles from four makers &mdash; Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves LV1 &mdash; with real connection status and errors in words. One connection the other apps share &mdash; and Stream Deck control through Companion, with the console&rsquo;s state on the keys.</p>
         <div class="specs"><span class="spec">8 consoles</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
         <div class="card-foot"><span class="price free">Free</span><a href="products/console-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
       </article>
@@ -400,7 +400,7 @@ __SEO__
       <img src="assets/companion.png" alt="Companion module icon" width="56" height="56" />
       <div class="c-main">
         <h4>Stream Deck control for every app <span class="new">New &middot; free</span></h4>
-        <p>The dylanmaudio module for Bitfocus Companion: your dLive and every app on Stream Deck keys, with the state back on the keys &mdash; names, colours, levels, the current Scene, talkback and failover.</p>
+        <p>The dylanmaudio module for Bitfocus Companion: your console and every app on Stream Deck keys, with the state back on the keys &mdash; names, levels, mutes, the current scene, talkback and failover.</p>
       </div>
       <span class="card-link">Learn more <span class="arw">&rarr;</span></span>
     </a>
@@ -580,13 +580,14 @@ __SEO__
 </body>
 </html>"""
 
-TITLE = "Dylan [M] Audio — Mac & Windows Software for Allen & Heath dLive"
-DESC = ("Mac and Windows software for the Allen & Heath dLive — plus FOH engineering and 1-on-1 "
+TITLE = "Dylan [M] Audio — Mac & Windows Software for Live Sound Consoles"
+DESC = ("Mac and Windows software for live sound consoles — Allen & Heath, Behringer WING, DiGiCo and "
+        "Waves LV1 — plus FOH engineering and 1-on-1 "
         "training, from a working front-of-house engineer.")
 HOME_LD = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": C.SITE_ROOT + "/#website", "url": C.SITE_ROOT + "/",
      "name": "Dylan [M] Audio",
-     "description": "Mac and Windows software for the Allen & Heath dLive, plus FOH engineering and training."},
+     "description": "Mac and Windows software for live sound consoles, plus FOH engineering and training."},
     {"@type": "Person", "@id": C.SITE_ROOT + "/#dylan", "name": "Dylan Mitrovich",
      "alternateName": "Dylan [M] Audio", "url": C.SITE_ROOT + "/",
      "jobTitle": "Front-of-House Engineer & Audio Educator",

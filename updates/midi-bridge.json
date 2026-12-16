@@ -1,8 +1,8 @@
 {
-  "version": "1.4.5",
+  "version": "1.5.0",
   "url": "https://dylanmaudio.com/update/midi-bridge/",
-  "released": "2026-10-19",
-  "notes": "New: MIDI Bridge for Windows 10 and 11 (64-bit), in the system tray.",
-  "app": "MIDI Bridge",
+  "released": "2026-12-16",
+  "notes": "New on a dLive, on the Mac: Console Bridge reads the console's scene names and MIDI Actions from the MixRack each time it connects, so no show file needs\u2026",
+  "app": "Console Bridge",
   "slug": "midi-bridge"
 }

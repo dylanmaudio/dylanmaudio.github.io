@@ -37,7 +37,7 @@ def build():
     </style></head><body>
       <div class="frame"></div>
       <div class="wm"><img src="{logo}"><span class="t">Dylan <span class="br">[M]</span> Audio</span></div>
-      <div class="tag">macOS software for the Allen&nbsp;&amp;&nbsp;Heath <b>dLive</b></div>
+      <div class="tag">Mac &amp; Windows software for <b>live sound consoles</b></div>
       <div class="icons">{icons}</div>
       <div class="url">dylanmaudio.com</div>
     </body></html>"""

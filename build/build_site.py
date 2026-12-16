@@ -353,8 +353,8 @@ __SEO__
       <div class="fl-main">
         <span class="fl-badge">The essential tool for your console setup</span>
         <h3>Console Bridge</h3>
-        <p><strong>Console Bridge (formerly MIDI Bridge): one control link between your show computer and your console.</strong> Eight consoles from four makers &mdash; Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves LV1 &mdash; with real connection status and errors in words. One connection the other apps share &mdash; and Stream Deck control through Companion, with the console&rsquo;s state on the keys.</p>
-        <div class="specs"><span class="spec">8 consoles</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
+        <p><strong>Console Bridge (formerly MIDI Bridge): one control link between your show computer and your console.</strong> 8 console families from 4 manufacturers &mdash; Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves LV1 &mdash; with real connection status and errors in words. One connection the other apps share &mdash; and Stream Deck control through Companion, with the console&rsquo;s state on the keys.</p>
+        <div class="specs"><span class="spec">8 console families</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
       </div>
       <div class="fl-cta"><span class="price free">Free</span><a href="products/console-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
     </article>

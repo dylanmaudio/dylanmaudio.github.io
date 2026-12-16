@@ -14,6 +14,192 @@ Note: the public launch was v1.0.7 (16 September 2026), updated to
 v1.0.8 the same week. Everything from v1.0.0 to v1.0.6 was internal —
 those entries are kept below as the history of what launched.
 
+v1.4.0
+- Changed: MIDI Bridge is now called Console Bridge (formerly MIDI
+  Bridge), and Talk Light says so wherever it names it.
+- Changed: Send feedback is refused while Talk Light Trigger is armed, as
+  Check for updates is. Its box says it's sent through Web3Forms.
+- New: Talk Light Trigger works with the Allen & Heath SQ, through
+  Console Bridge 1.5.0 or later. On an SQ it flashes the console's light
+  bar while you talk, between your own light bar level and the far end:
+  dark if your light bar is bright, full if it's dim. When talk ends,
+  the light bar goes back to where you had it, set by the light bar
+  brightness on the console. There are no Scenes to set up: the SQ's
+  scenes don't store its lighting. Tested on an SQ-5 with firmware
+  1.6.3; keep the Flash Rate at 5 Hz or below there.
+- New: Talk Light Trigger works with the Behringer Wing, through Console
+  Bridge 1.5.0 or later. While you talk, the Wing's colour LEDs and
+  strip displays flash, and its screens and keys brighten in time with
+  them, so the page you're mixing on stays readable and no lit key goes
+  dark. When talk ends, every light goes back to how you had it. An
+  external lamp on the Wing can flash too, if you choose.
+- New: Talk Light Trigger works with the DiGiCo SD and Quantum, through
+  Console Bridge 1.5.0 or later. Build three macros on the desk that set
+  the surface's brightness: bright for the flash, dim, and your show
+  level. Choose them by name in Talk Light: while you talk it fires
+  bright and dim in turn, and it ends on your show level. Start checks
+  the desk's macro list first, and won't arm if a chosen macro has moved
+  or been renamed.
+- New: Talk Light Trigger works with the Allen & Heath Avantis, through
+  Console Bridge 1.5.0 or later. As on the dLive, save two Scenes with
+  different surface lighting, each with its Recall Filter restricted to
+  Surface Illumination only, and choose them in Talk Light: while you
+  talk it recalls them in turn, and it ends on the quiet one. A
+  SoftKey's Custom MIDI can cancel the flash, as on the dLive. Tested on
+  an Avantis with firmware V2.02.
+- New: Test Flash, beside the lights settings: one flash and back, so
+  you can see on the console what Talk Light will do before you arm it. It
+  works while Talk Light is stopped; while it runs, Test Flash is
+  greyed out, with a line saying to stop Talk Light first.
+- New: if Console Bridge is set to a console Talk Light can't light yet,
+  Start says so and doesn't arm, so nothing is sent to the wrong desk.
+- New: a key on an SQ or a Wing, or a macro on a DiGiCo SD or Quantum,
+  can cancel the flash, as a SoftKey's Custom MIDI does on the dLive. On
+  an SQ, set a SoftKey to send a MIDI note and enter its number in the
+  Cancel section. On a Wing, set one of its user keys to MIDI CC (Push)
+  or MIDI Note (Push) and choose it from the list: no MIDI cabling,
+  Console Bridge hears it over the network. On an SD or a Quantum, build
+  a macro for Cancel and choose it by name from the desk's list; Start
+  checks it's still there under that name. Talk Light remembers the
+  choice for each console.
+- New: a Wing scene stores what its user keys do, so recalling one can
+  leave the Cancel key sending nothing. Talk Light checks: Start won't
+  arm with the key off, and while armed it says so in red. To keep the
+  key through every recall, leave CC (the Custom Controls, or just their
+  USER layers) out of your scenes' scope, or make CC a global safe.
+- New: Check level, under the audio input: the chosen input on the level
+  meter for 10 seconds, so you can see the talkback is reaching Talk
+  Light before you press Start.
+- New: the Legal folder now holds Third-Party Notices.txt, the
+  licences of the open-source software inside Talk Light Trigger. On
+  the Mac it's in the installer's Legal folder; on Windows, in the
+  Legal folder where Talk Light Trigger is installed.
+- New: in Bitfocus Companion, Talk Light's key can close its window as
+  well as open it: a Window toggle, with a Window open state to light
+  the key. It needs the dylanmaudio Companion module 1.2.1 or later,
+  in Companion's store from 16 Dec.
+- Changed: Direct TCP and Existing MIDI Port are still here for setups
+  that already use them, with Move to Console Bridge beside them.
+  Version 1.3.0 said they would be removed in this version; they will
+  be removed in a later one instead.
+- Fixed: after a Cancel, the flash now stays off for the whole cooldown,
+  even if the talk pauses and starts again; before, new talk after a
+  short pause could bring the flash back early.
+- Fixed: a Cancel pressed just as Console Bridge's connection to Talk
+  Light dropped for a moment could be missed. It now arrives once the
+  connection is back.
+- Fixed: quitting Talk Light Trigger while the talk light was lit could
+  leave it lit on the console. The last "light off" is now always sent
+  before the app closes.
+- Fixed: logging out, restarting or shutting down the computer while
+  the talk light was lit, or quitting Talk Light from the Dock or by an
+  installer, could leave it lit on the console. The last "light off" is
+  now sent however Talk Light closes, as it is on Quit.
+- Fixed: a setting saved at the moment the computer lost power or
+  Talk Light closed, or saved from Companion and the window at
+  once, could damage the settings file, and the next launch then
+  started from the default settings. Settings are now saved whole
+  or not at all.
+- Fixed: if Talk Light's audio input stopped and couldn't be
+  reopened, only the open window said so. The menu-bar icon now
+  pulses amber, and Companion's Not reaching key is set, so a Stream
+  Deck shows Talk Light isn't following talkback.
+- Fixed: after Stop, Talk Light no longer sends its Quiet Scene again
+  each time the console or Console Bridge reconnects. On another show
+  file or another console, that Scene number could be something else.
+  While Talk Light is running, the Scene for the current state is still
+  sent again when the connection comes back, so the lights are right.
+  The Quiet Scene that Stop itself sends is sent if the connection comes
+  back within 10 seconds, and dropped if not.
+- Fixed: if the computer's audio system restarted at the wrong moment
+  (an audio driver install, for example), Talk Light could stay showing
+  as running while the lights no longer followed talkback, or Start,
+  Stop or Quit could hang. Opening and closing the audio input now have
+  a time limit. While the audio system is away, the lights go to Quiet
+  at once and Talk Light waits for it to come back before it reopens
+  the input. The input is reopened without holding up the panel, and if
+  the audio system doesn't answer, the panel says to quit and reopen
+  Talk Light.
+- Fixed: after the computer's audio system restarted, an audio input
+  that took a moment to come back (the built-in microphone can) could
+  be reported as not found for good, even once it was back, until Talk
+  Light was quit and reopened. Talk Light now looks for it afresh each
+  time it tries again, every 2 seconds for the first minute after a
+  restart, then every 10.
+- Fixed: an audio device switched on after Talk Light opened (Dante
+  Virtual Soundcard, say, started after Talk Light opened at login)
+  couldn't be used until Talk Light was quit and reopened: Start said
+  it was not found, though Rescan listed it, and choosing it again
+  didn't help. Start and Check level now look for the device afresh
+  first.
+- Fixed: if the licence server had a fault while you activated,
+  Talk Light could say the key was invalid. It now says there's no
+  connection, so you know to try again later.
+- Fixed: a Companion button with Run set to On, pressed while Talk
+  Light was already running, stopped it and started it again. On now
+  does nothing when Talk Light is already running. Toggle and Off are
+  unchanged.
+- Fixed on Windows, and on macOS 11 and 12: after Talk Light was moved
+  or installed again in another folder, Start at login still showed On,
+  but nothing started when you signed in. Talk Light now points Start at
+  login at itself when it opens. If Start at login is off, it stays off.
+- Fixed: if the computer was busy as Talk Light opened (at login, with
+  several apps starting, for example), a licensed Talk Light could open
+  on the 20-minute trial, and activating the key again then used
+  another seat. It now stays licensed, and if it can't identify the
+  computer, Activate asks you to reopen Talk Light instead.
+- Fixed on the Mac: with another app in full screen, or the menu bar set to
+  hide, Talk Light Trigger's window could open a little too tall, with
+  its top off the top of the screen. It now always leaves room for
+  the menu bar.
+- Fixed: on a screen too short to show all of Talk Light Trigger's window,
+  the window reopened where it was last scrolled to, so a control
+  could sit half hidden under the coloured title bar at the top. It
+  now opens at the top every time.
+- Fixed: Start/Stop changed only once Talk Light had finished stopping,
+  so a Stop that had worked could still look running, and a second
+  click a moment later started Talk Light again. The button now shows
+  Stopping… or Starting… the moment you click it, and takes no other
+  click for a second after.
+- Fixed: two weeks after activation, the licence badge turned to an
+  amber "Licensed · offline" and stayed that way, though nothing was
+  wrong. It now stays "Licensed". Talk Light still checks the licence
+  only when you activate it.
+- Fixed: Deactivate without an internet connection removed the
+  licence from this computer but didn't free its seat, so the key
+  could read as full on the next computer. Deactivating a licence
+  that's still valid now needs the internet, and says so; until
+  then the licence stays on Talk Light. A licence that has ended still
+  deactivates offline, back to the 20-minute trial.
+- Activate and Deactivate now wait until Talk Light is stopped, as
+  Check for updates does: they need the internet, and Talk Light never
+  goes online while it's running. After you deactivate, Talk Light runs
+  on the 20-minute trial for the rest of that session.
+- The licence panel now shows the date a key ends, if it has one.
+  A key that ends while Talk Light is open keeps working until you
+  quit, so a show is never stopped by a date passing.
+- The footer's store link now reads "More audio utilities", since the
+  dylanmaudio apps work with more consoles than the dLive.
+- Talk Light's colour is a soft yellow: the app's icon and its buttons,
+  tabs and sliders are yellow, while the level meter stays blue. Its
+  title bar, and the header of the installer's window, run from the
+  yellow to dark grey. Each dylanmaudio app now has its own colour, so
+  you can tell at a glance which one you're in. The colours that show
+  status are as before.
+- Changed: Activate and Deactivate now go to licence.dylanmaudio.com,
+  dylanmaudio's own licence service, instead of straight to Lemon
+  Squeezy. Your key works as before, and a computer that's already
+  activated isn't affected. If your network lets only listed sites
+  through, allow licence.dylanmaudio.com for activating.
+- Fixed: Buy opened the store with the free trial selected. It now
+  opens it with the licence selected.
+- Changed: Activate and Deactivate now name the app and its version when
+  they contact the licence service.
+- Fixed: if something on your network blocked the licence server,
+  Activate said the key was invalid, and Deactivate took the licence off
+  this computer while its seat stayed in use. Both now say there's no
+  connection, and the licence stays until Deactivate reaches the server.
+
 v1.3.0
 - New: Talk Light Trigger for Windows 10 and 11 (64-bit), in the system
   tray, with MIDI Bridge for Windows (1.4.5 or later). Your licence's two

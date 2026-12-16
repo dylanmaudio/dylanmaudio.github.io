@@ -189,6 +189,13 @@
   .bundle h4 { margin: 0; font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
   .bundle p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
   .bundle .b-buy { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: 6px; }
+  /* The Launch Bundle (C.LAUNCH_BUNDLE, until 31 January): the flagships' blue, full width, first. */
+  .bundle.launch { grid-column: 1 / -1; position: relative; --fl-rgb: 79,163,247;
+    background: linear-gradient(180deg, rgba(var(--fl-rgb),0.07), transparent), var(--surface);
+    border-color: color-mix(in srgb, var(--blue) 30%, var(--border)); }
+  .bundle.launch::before { content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent); opacity: 0.6; }
+  .bundle.launch .save { color: var(--blue); }
   .bundle .save { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 40%, var(--border));
     background: rgba(98,210,122,0.10); padding: 2px 7px; border-radius: 999px; }
@@ -413,8 +420,12 @@
       </article>
     </div>
 
-    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Bundles</span><span class="sub-note">Buy the menu-bar apps together and save.</span></div>
+    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Bundles</span><span class="sub-note">Buy together and save.</span></div>
     <div class="bundles">
+      <div class="bundle launch">
+        <div class="b-main"><h4>Launch Bundle <span class="save">Until 31 January</span></h4><p>Console Control, Console Recorder and Time Code Tool, with a key for each. Bought separately they&rsquo;re $307, and $387 once the launch price ends.</p></div>
+        <div class="b-buy"><div class="b-price"><span class="was">$307</span> $279</div><a href="https://licence.dylanmaudio.com/buy/launch-bundle" class="card-link">Get bundle <span class="arw">&rarr;</span></a></div>
+      </div>
       <div class="bundle">
         <div class="b-main"><h4>Console Menubar Utilities <span class="save">Save $9</span></h4><p>Talk Light Trigger + Pilot Tone Trigger, with the free Console Bridge connecting them to your console &mdash; on Mac and Windows. One key unlocks both paid apps.</p></div>
         <div class="b-buy"><div class="b-price"><span class="was">$78</span> $69</div><a href="https://licence.dylanmaudio.com/buy/dlive-menubar" class="card-link">Get bundle <span class="arw">&rarr;</span></a></div>

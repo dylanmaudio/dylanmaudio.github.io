@@ -184,6 +184,13 @@ __SEO__
   .bundle h4 { margin: 0; font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
   .bundle p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
   .bundle .b-buy { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: 6px; }
+  /* The Launch Bundle (C.LAUNCH_BUNDLE, until 31 January): the flagships' blue, full width, first. */
+  .bundle.launch { grid-column: 1 / -1; position: relative; --fl-rgb: 79,163,247;
+    background: linear-gradient(180deg, rgba(var(--fl-rgb),0.07), transparent), var(--surface);
+    border-color: color-mix(in srgb, var(--blue) 30%, var(--border)); }
+  .bundle.launch::before { content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent); opacity: 0.6; }
+  .bundle.launch .save { color: var(--blue); }
   .bundle .save { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 40%, var(--border));
     background: rgba(98,210,122,0.10); padding: 2px 7px; border-radius: 999px; }
@@ -408,9 +415,9 @@ __SEO__
       </article>
     </div>
 
-    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Bundles</span><span class="sub-note">Buy the menu-bar apps together and save.</span></div>
+    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Bundles</span><span class="sub-note">Buy together and save.</span></div>
     <div class="bundles">
-      <div class="bundle">
+__LAUNCH_BUNDLE__      <div class="bundle">
         <div class="b-main"><h4>Console Menubar Utilities <span class="save">Save $9</span></h4><p>Talk Light Trigger + Pilot Tone Trigger, with the free Console Bridge connecting them to your console &mdash; on Mac and Windows. One key unlocks both paid apps.</p></div>
         <div class="b-buy"><div class="b-price"><span class="was">$78</span> $69</div><a href="__BUY_DLIVE_MENUBAR__" class="card-link">Get bundle <span class="arw">&rarr;</span></a></div>
       </div>
@@ -595,6 +602,20 @@ __SEO__
 </body>
 </html>"""
 
+def launch_bundle_card():
+    """The Launch Bundle's card, first in Bundles, from C.LAUNCH_BUNDLE (the pricing page's words).
+    Gone with LAUNCH_BUNDLE on 1 February 2027 (MARKETING MANAGER)."""
+    lb = getattr(C, "LAUNCH_BUNDLE", None)
+    if not lb:
+        return ""
+    desc = lb["line"].split("</b> ", 1)[1]
+    return (f'      <div class="bundle launch">\n'
+            f'        <div class="b-main"><h4>{lb["name"]} <span class="save">Until {lb["until"]}</span></h4><p>{desc}</p></div>\n'
+            f'        <div class="b-buy"><div class="b-price"><span class="was">{lb["was"]}</span> {lb["price"]}</div>'
+            f'<a href="{C.CHECKOUT[lb["key"]]}" class="card-link">Get bundle <span class="arw">&rarr;</span></a></div>\n'
+            f'      </div>\n')
+
+
 TITLE = "Dylan [M] Audio — Mac & Windows Software for Live Sound Consoles"
 DESC = ("Mac and Windows software for live sound consoles — Allen & Heath, Behringer WING, DiGiCo and "
         "Waves LV1 — plus FOH engineering and 1-on-1 "
@@ -617,6 +638,7 @@ out = (HTML.replace("__TITLE__", TITLE)
            .replace("__CAL_EMBED__", C.CAL_EMBED)
            .replace("__WEB3KEY__", C.WEB3FORMS_KEY)
            .replace("__SALE_GUARD__", C.SALE_GUARD_JS + "\n  " + C.UTM_PASS_JS)
+           .replace("__LAUNCH_BUNDLE__", launch_bundle_card())
            .replace("__BUY_DLIVE_MENUBAR__", C.CHECKOUT["dlive-menubar"])
            .replace("__BUY_ALL_MENUBAR__", C.CHECKOUT["all-menubar"])
            .replace("__NOTIFY_CC__", C.CHECKOUT["console-control-notify"])

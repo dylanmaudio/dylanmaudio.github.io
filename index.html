@@ -126,14 +126,21 @@
   .flagship .card-link { color: var(--fl); }
   .flagship.fl-red { --fl: #ea3c43; --fl-rgb: 234,60,67; }   /* Show Recorder's app red (common.HUES sr), where Console Control is blue */
   .flagship + .flagship { margin-top: 18px; }
+  .flagship.fl-bridge { --fl: #4db0ec; --fl-rgb: 77,176,236; padding-top: 24px; padding-bottom: 24px; }   /* Console Bridge's light blue (common.HUES bridge) */
+  .flagship.fl-bridge .fl-icon { width: 72px; height: 72px; border-radius: 17px; }
+  @media (min-width: 721px) { .flagship.fl-bridge .fl-icon { margin: 0 8px; } }   /* centred in the 88px column, so its text lines up with the flagships above */
+  .flagship.fl-bridge h3 { font-size: 1.3rem; }
+  .flagship.fl-bridge .price { font-family: var(--mono); color: var(--green); }
 
   .sub-head { margin-top: 48px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .sub-head .sub-note { color: var(--dim); font-size: 0.92rem; }
-  .sub-head + .apps { margin-top: 18px; }
+  .sub-head + .apps, .sub-head + .bundles, .sub-head + .companion { margin-top: 18px; }
 
   /* App cards */
   .apps { margin-top: 44px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   @media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+  .apps.three { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 980px) { .apps.three { grid-template-columns: 1fr; } }
   .card { position: relative; background: var(--surface); border: 1px solid var(--border);
     border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: border-color .18s, transform .18s; }
   .card::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px;
@@ -346,19 +353,30 @@
       <div class="fl-cta"><span class="soon">Coming in December</span><a href="products/console-recorder/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
     </article>
 
-    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; The Utility Apps</span><span class="sub-note">Small menu-bar tools that each do one job well.</span></div>
-
-    <div class="apps">
-      <article class="card">
-        <div class="card-top">
-          <img class="app-icon" src="assets/midi-bridge.png" alt="Console Bridge app icon" width="56" height="56" />
-          <div><h3>Console Bridge<span class="abbr">FREE</span></h3><span class="tag free">Free</span></div>
-        </div>
+    <article class="flagship fl-bridge">
+      <img class="fl-icon" src="assets/midi-bridge.png" alt="Console Bridge app icon" width="72" height="72" />
+      <div class="fl-main">
+        <span class="fl-badge">The essential tool for your console setup</span>
+        <h3>Console Bridge</h3>
         <p><strong>Console Bridge (formerly MIDI Bridge): one control link between your show computer and your console.</strong> Eight consoles from four makers &mdash; Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves LV1 &mdash; with real connection status and errors in words. One connection the other apps share &mdash; and Stream Deck control through Companion, with the console&rsquo;s state on the keys.</p>
         <div class="specs"><span class="spec">8 consoles</span><span class="spec">live monitor</span><span class="spec">menu-bar status</span></div>
-        <div class="card-foot"><span class="price free">Free</span><a href="products/console-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
-      </article>
+      </div>
+      <div class="fl-cta"><span class="price free">Free</span><a href="products/console-bridge/" class="card-link">Learn more <span class="arw">&rarr;</span></a></div>
+    </article>
 
+    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Stream Deck control</span><span class="sub-note">Free, through Bitfocus Companion.</span></div>
+    <a class="companion" href="products/companion/">
+      <img src="assets/companion.png" alt="Companion module icon" width="56" height="56" />
+      <div class="c-main">
+        <h4>The dylanmaudio Companion module <span class="new">New &middot; free</span></h4>
+        <p>The dylanmaudio module for Bitfocus Companion: your console and every app on Stream Deck keys, with the state back on the keys &mdash; names, levels, mutes, the current scene, talkback and failover.</p>
+      </div>
+      <span class="card-link">Learn more <span class="arw">&rarr;</span></span>
+    </a>
+
+    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; The Utility Apps</span><span class="sub-note">Small menu-bar tools that each do one job well.</span></div>
+
+    <div class="apps three">
       <article class="card">
         <div class="card-top">
           <img class="app-icon" src="assets/talk-light-trigger.png" alt="Talk Light Trigger app icon" width="56" height="56" />
@@ -390,6 +408,7 @@
       </article>
     </div>
 
+    <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Bundles</span><span class="sub-note">Buy the menu-bar apps together and save.</span></div>
     <div class="bundles">
       <div class="bundle">
         <div class="b-main"><h4>Console Menubar Utilities <span class="save">Save $9</span></h4><p>Talk Light Trigger + Pilot Tone Trigger, with the free Console Bridge connecting them to your console &mdash; on Mac and Windows. One key unlocks both paid apps.</p></div>
@@ -400,15 +419,6 @@
         <div class="b-buy"><div class="b-price"><span class="was">$147</span> $109</div><a href="https://licence.dylanmaudio.com/buy/all-menubar" class="card-link" style="color: var(--green);">Get bundle <span class="arw">&rarr;</span></a></div>
       </div>
     </div>
-
-    <a class="companion" href="products/companion/">
-      <img src="assets/companion.png" alt="Companion module icon" width="56" height="56" />
-      <div class="c-main">
-        <h4>Stream Deck control for every app <span class="new">New &middot; free</span></h4>
-        <p>The dylanmaudio module for Bitfocus Companion: your console and every app on Stream Deck keys, with the state back on the keys &mdash; names, levels, mutes, the current scene, talkback and failover.</p>
-      </div>
-      <span class="card-link">Learn more <span class="arw">&rarr;</span></span>
-    </a>
 
     <div class="sub-head"><span class="kicker"><span class="tick">//</span>&nbsp; Plugins</span><span class="sub-note">For your DAW or live host.</span></div>
     <div class="apps">

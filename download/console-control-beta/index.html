@@ -2,142 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=/products/console-control/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 <link rel="icon" href="/assets/logo.png">
-<title>Download the Console Control beta — Dylan [M] Audio</title>
-<meta name="description" content="Download the Console Control 0.4.4 beta.">
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://dylanmaudio.com/download/console-control-beta/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Dylan [M] Audio">
-<meta property="og:title" content="Download the Console Control beta — Dylan [M] Audio">
-<meta property="og:description" content="Download the Console Control 0.4.4 beta.">
-<meta property="og:url" content="https://dylanmaudio.com/download/console-control-beta/">
-<meta property="og:image" content="https://dylanmaudio.com/assets/console-control.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Download the Console Control beta — Dylan [M] Audio">
-<meta name="twitter:description" content="Download the Console Control 0.4.4 beta.">
-<meta name="twitter:image" content="https://dylanmaudio.com/assets/console-control.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redirecting to Console Control — Dylan [M] Audio</title>
 <style>
-  :root {
-    --bg:#0b0e12; --surface:#12171d; --surface-2:#161b21; --border:#232b34; --hairline:#1a212a;
-    --text:#e6edf3; --muted:#8b949e; --dim:#5a6573;
-    --blue:#4fa3f7; --green:#62d27a;
+  :root { --bg:#0b0e12; --text:#e6edf3; --muted:#8b949e; --blue:#4fa3f7;
     --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
-    --mono:ui-monospace,"SF Mono",Menlo,Monaco,Consolas,monospace;
-    --maxw:1120px; --pad:clamp(20px,5vw,48px);
-  }
-  * { box-sizing:border-box; }
-  [hidden] { display:none !important; }
-  html,body { margin:0; }
-  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:16px; line-height:1.6;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
-    min-height:100vh; display:flex; flex-direction:column; }
-  a { color:inherit; text-decoration:none; }
-  ::selection { background:rgba(79,163,247,0.28); }
-  .kicker { font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--blue); }
-  .kicker .tick { color:var(--dim); }
-
-  header.bar { position:sticky; top:0; z-index:50; background:rgba(11,14,18,0.82);
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--hairline); }
-  .bar-inner { max-width:var(--maxw); margin:0 auto; padding:12px var(--pad); display:flex; align-items:center; gap:20px; }
-  .wordmark { font-weight:600; font-size:15px; letter-spacing:0.09em; text-transform:uppercase; display:flex; align-items:center; gap:10px; white-space:nowrap; }
-  .wordmark .logo-mark { width:26px; height:26px; border-radius:50%; display:block; }
-  .wordmark .br { color:var(--blue); font-weight:700; letter-spacing:0; margin:0 -0.18em; }
-  .bar nav { margin-left:auto; display:flex; align-items:center; gap:6px; }
-  .bar nav a { font-size:13px; color:var(--muted); padding:6px 12px; border-radius:7px; transition:color .15s, background .15s; }
-  .bar nav a:hover { color:var(--text); background:var(--surface-2); }
-  @media (max-width:760px) { .bar nav a { display:none; } }
-
-  main { flex:1; position:relative; overflow:hidden; }
-  main::after { content:""; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(90% 60% at 15% 0%, rgba(79,163,247,0.10), transparent 55%); }
-  .up { position:relative; z-index:2; width:100%; max-width:760px; margin:0 auto; padding:clamp(48px,8vw,96px) var(--pad); }
-  .app-id { display:flex; align-items:center; gap:14px; margin-top:16px; }
-  .app-id img { width:56px; height:56px; border-radius:13px; display:block; }
-  .up h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.12; letter-spacing:-0.02em; font-weight:650; margin:0; text-wrap:balance; }
-  .up .lede { margin:18px 0 0; color:var(--muted); font-size:clamp(1.02rem,1.5vw,1.14rem); max-width:58ch; }
-  .up .lede b { color:var(--text); font-weight:600; }
-  .cta-row { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:500; padding:12px 20px;
-    border-radius:9px; border:1px solid transparent; cursor:pointer; transition:all .15s; font-family:inherit; }
-  .btn .arw { transition:transform .18s; }
-  .btn:hover .arw { transform:translateX(3px); }
-  .btn-primary { background:var(--blue); color:#06121f; font-weight:600; }
-  .btn-primary:hover { background:#6cb4fa; }
-  .btn-ghost { border-color:var(--border); color:var(--text); }
-  .btn-ghost:hover { border-color:var(--muted); background:var(--surface); }
-  .how { margin:22px 0 0; padding:16px 18px; background:var(--surface); border:1px solid var(--border); border-radius:10px;
-    font-size:0.95rem; color:var(--muted); }
-  .how ol { margin:0; padding-left:1.2em; }
-  .how li + li { margin-top:6px; }
-  .how b { color:var(--text); font-weight:600; }
-  .wn { margin-top:40px; padding-top:26px; border-top:1px solid var(--hairline); }
-  .wn h2 { font-size:1.2rem; margin:10px 0 0; font-weight:600; }
-  .wn .wn-date { color:var(--dim); font-weight:400; font-size:0.95rem; }
-  .wn ul { margin:12px 0 0; padding-left:1.2em; color:var(--muted); }
-  .wn li + li { margin-top:8px; }
-  .wn .more { margin-top:14px; font-size:0.95rem; }
-  .wn .more a, .small a { color:var(--blue); }
-  .small { margin-top:34px; font-size:0.92rem; color:var(--dim); }
-  .small p { margin:6px 0 0; }
-
-  footer.site { border-top:1px solid var(--hairline); padding:34px var(--pad); }
-  .foot-inner { max-width:var(--maxw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--dim); }
-  .foot-inner .fl { display:flex; gap:20px; flex-wrap:wrap; }
-  .foot-inner a:hover { color:var(--text); }
-  .foot-mono { font-family:var(--mono); font-size:12px; }
-  .foot-legal { max-width:78ch; margin:20px auto 0; padding-top:18px; border-top:1px solid var(--hairline); font-size:11.5px; line-height:1.5; color:var(--dim); }
-  @media (prefers-reduced-motion:reduce) { *{animation:none !important; transition:none !important;} }
-
-  .dl-row { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
-  .dl-row .btn small { font-weight:400; opacity:.75; font-size:13px; }
-  .dl-meta { margin:14px 0 0; font-size:0.92rem; color:var(--dim); }
-  .dl-also { margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; }
-  .earlier { margin-top:34px; font-size:0.92rem; color:var(--dim); }
-  .earlier a { color:var(--blue); }
-  .dl-win { margin:18px 0 0; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:0.95rem; color:var(--muted); }
+    --mono:ui-monospace,"SF Mono",Menlo,Monaco,Consolas,monospace; }
+  html,body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:16px;
+    -webkit-font-smoothing:antialiased; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:24px; }
+  .logo-mark { width:44px; height:44px; border-radius:50%; display:block; margin:0 auto 20px; }
+  .kicker { font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--blue); margin:0 0 10px; }
+  p { margin:0; color:var(--muted); line-height:1.6; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-inner">
-    <a href="/" class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</a>
-    <nav>
-      <a href="/#software">Software</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
 <main>
-  <div class="up">
-    <div class="kicker"><span class="tick">//</span>&nbsp; Beta download</div>
-    <div class="app-id">
-      <img src="/assets/console-control.png" alt="" width="56" height="56" />
-      <h1>Console Control 0.4.4 beta</h1>
-    </div>
-    <p class="lede">The Console Control beta, free until 1 January 2027. Everything is switched on.</p>
-    <div class="dl-row" id="dl-row"><a href="https://github.com/dylanmaudio/downloads/releases/download/console-control-0.4.4-BETA/Console-Control-0.4.4-BETA-Mac.dmg" class="btn btn-primary" data-os="mac">Download for Mac <small>.dmg</small></a></div>
-    <p class="dl-meta">macOS 11 or later &middot; Apple Silicon and Intel</p>
-    <p class="dl-win">Install <b>Console Bridge 1.5.0</b> too: every cue reaches the console through it. If you have MIDI Bridge, it replaces it, and your settings carry over.</p>
-    <div class="dl-also"><a href="/download/console-bridge/" class="btn btn-ghost">Download Console Bridge 1.5.0</a><a href="/cc-beta#new" class="btn btn-ghost">What&rsquo;s new, and getting started</a></div>
-    <div class="small"><p>Already testing? Install the new one over it: your settings and shows stay as they are. Bookmark this page: it always has the current beta.</p><p>Feedback and problems: Send feedback in the app, the <a href="https://discord.gg/zBkPrFhzPQ" target="_blank" rel="noopener">Discord</a>, or <a href="mailto:dylan@dylanmaudio.com?subject=Console Control%20beta">dylan@dylanmaudio.com</a>.</p></div>
-  </div>
+  <img class="logo-mark" src="/assets/logo.png" alt="" width="44" height="44">
+  <p class="kicker">Redirecting</p>
+  <p>Taking you to Console Control.<br>
+  Not moving? <a href="/products/console-control/" rel="noopener">Open it here</a>.</p>
 </main>
-
-<footer class="site">
-  <div class="foot-inner">
-    <div class="wordmark"><img class="logo-mark" src="/assets/logo.png" alt="" width="26" height="26" /> Dylan <span class="br">[M]</span> Audio</div>
-    <div class="fl"><a href="/#software">Software</a><a href="/about.html">About</a><a href="/#contact">Contact</a><a href="/find-my-key/">Find my key</a><a href="/privacy/">Privacy</a></div>
-    <div class="foot-mono">&copy; 2026 Dylan Mitrovich</div>
-  </div>
-</footer>
-<script>(function(){if(!/Windows/i.test(navigator.userAgent))return;var r=document.getElementById('dl-row'),w=r&&r.querySelector('[data-os=win]'),m=r&&r.querySelector('[data-os=mac]');if(!w||!m)return;r.insertBefore(w,m);w.className='btn btn-primary';m.className='btn btn-ghost';var n=document.getElementById('dl-win');if(n)n.hidden=false;})();</script>
+<script>location.replace("/products/console-control/");</script>
 </body>
 </html>

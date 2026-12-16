@@ -45,8 +45,12 @@ REDIRECTS = {
     "show-recorder":    (C.product_page("show-recorder"), "Console Recorder"),
     "cr":               (C.product_page("show-recorder"), "Console Recorder"),
     "console-recorder": (C.product_page("show-recorder"), "Console Recorder"),
-    # Show Recorder's beta page, for testers' links and builds whose Check for Updates opens it.
-    "sr-beta":          (C.BETAS["show-recorder"]["page"], "the Console Recorder beta"),
+    # The beta pages are down (operator, 16 Dec 2026: "un-publish the beta pages too"). Testers'
+    # links and the betas' Check for Updates land on the product pages. build_beta and
+    # build_sr_beta no longer run (build_all); /sr-beta goes straight there too.
+    "cc-beta":          (C.product_page("console-control"), "Console Control"),
+    "cr-beta":          (C.product_page("show-recorder"), "Console Recorder"),
+    "sr-beta":          (C.product_page("show-recorder"), "Console Recorder"),
     "mitrokicks":    ("/products/mitrokicks/", "[M]itrokicks"),
     # Console Bridge, MIDI Bridge's new name (operator, 1 Dec 2026). /cb, to match
     # /cc and /sr, is its page, for posts. /console-bridge/ is what Talk Light and
@@ -61,7 +65,6 @@ REDIRECTS = {
     "tlt":      ("/products/talk-light-trigger/", "Talk Light Trigger"),
     "ptt":      ("/products/pilot-tone-trigger/", "Pilot Tone Trigger"),
     "tct":      ("/products/time-code-tool/", "Time Code Tool"),
-    # /cc-beta is no longer a redirect: it's the beta page itself (build_beta.py).
     # Your orders and downloads (operator, 16 Nov 2026, #587).
     "orders":   (ORDERS_URL, "your orders on the store"),
 }
@@ -72,8 +75,14 @@ for _old, _new in C.PAGE_SLUG.items():
     REDIRECTS[f"products/{_old}"] = (C.product_page(_old), C.PRODUCTS[_old]["name"])
     if C.download_page(_old):
         REDIRECTS[f"download/{_old}"] = (C.download_page(_old), C.PRODUCTS[_old]["name"])
-    if C.beta_download_page(_old):   # the beta email's link, from before the rename
+    if C.beta_download_page(_old) and _old not in C.BETA_ENDED:   # the beta email's link, from before the rename
         REDIRECTS[f"download/{_old}-beta"] = (C.beta_download_page(_old), C.PRODUCTS[_old]["name"] + " beta")
+
+# The ended betas' download pages, under the current and the old name, go straight to the
+# product page (the 1.0 download page from the launch), no double hop.
+for _slug in C.BETA_ENDED:
+    for _name in {C.page_slug(_slug), _slug}:
+        REDIRECTS[f"download/{_name}-beta"] = (C.download_page(_slug) or C.product_page(_slug), C.PRODUCTS[_slug]["name"])
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">

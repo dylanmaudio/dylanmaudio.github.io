@@ -799,7 +799,7 @@ PRODUCTS = {
               "Trigger and Time Code Tool each get their controls on keys too, lit by what the app is doing. One "
               "module, installed from inside Companion in a minute."),
         features=[
-            "Eight consoles through Console Bridge: mutes, scenes and levels in dB on the dLive, Avantis, SQ, Qu, WING, DiGiCo SD and Quantum, and LV1",
+            "8 console families through Console Bridge: mutes, scenes and levels in dB on the dLive, Avantis, SQ, Qu, WING, DiGiCo SD and Quantum, and LV1",
             "On a dLive, more: faders with timed fades, Actions, sends, assigns, preamps, PEQ and HPF",
             "State back on the keys — channel names, levels, mutes and the current scene (and colours on a dLive)",
             "Talk Light Trigger: a Talk flash page that blinks your Stream Deck when someone talks",
@@ -877,7 +877,7 @@ PRODUCTS = {
             what=dict(
                 kicker="In detail",
                 items=[
-                    ("Eight consoles, through Console Bridge.",
+                    ("8 console families, through Console Bridge.",
                      "With Console Bridge 1.5.0 or later the module drives the Allen &amp; Heath dLive, Avantis, SQ and Qu (the current range), the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1: mutes, "
                      "scene recalls and levels in dB, with names and state coming back on the keys. A few keys send "
                      "dLive MIDI and work on a dLive only; on another console they send nothing and say why in "
@@ -994,7 +994,7 @@ PRODUCTS = {
         icon="midi-bridge.png", gallery=False, affiliated=True, status="free",
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
-                ("Consoles", "Eight, from four makers")],
+                ("Consoles", "8 families, 4 manufacturers")],
         store=CHECKOUT["midi-bridge"], youtube=None, video=False,
         seo_title="Console Bridge (formerly MIDI Bridge) — a free control link for your console",
         seo_desc=("Console Bridge (formerly MIDI Bridge): one free control link between your show computer and your "
@@ -1009,7 +1009,7 @@ PRODUCTS = {
               "where the desk can be found on the network. &ldquo;Connected&rdquo; means the console is answering, "
               "and when something&rsquo;s wrong it says so in plain language. It carries control, not audio."),
         features=[
-            "Eight consoles from four makers: Allen &amp; Heath dLive, Avantis, SQ/SQ+ and Qu; Behringer WING; DiGiCo SD and Quantum; Waves LV1",
+            "8 console families from 4 manufacturers: Allen &amp; Heath dLive, Avantis, SQ/SQ+ and Qu; Behringer WING; DiGiCo SD and Quantum; Waves LV1",
             "One connection to the console for everything: your DAW, the dylanmaudio apps and Bitfocus Companion share it",
             "The settings each console needs, kept per console, with a Find button for desks on the network",
             "\"Connected\" means the console is answering — checked every few seconds, reconnects by itself",
@@ -1020,7 +1020,7 @@ PRODUCTS = {
             "Mac and Windows: macOS 11 or later (Apple Silicon and Intel); Windows 10 and 11 (64-bit)",
             "Free — no licence, no trial timer",
         ],
-        specs=["control link", "8 consoles", "live monitor", "connection status", "shared connection", "free"],
+        specs=["control link", "8 console families", "live monitor", "connection status", "shared connection", "free"],
         # Long-form page copy. Source: dylanmaudio-marketing, briefs/done/midi-bridge-copy-draft.md §3
         # (written against 1.2.1), rewritten for 1.5.0 from the copy bank's Console Bridge block.
         longform=dict(
@@ -1038,15 +1038,15 @@ PRODUCTS = {
                     "console language, tags every message with the program that sent it, tells you the moment "
                     "the connection drops and why, and reconnects on its own. Then, as I built the other apps, "
                     "it made sense for all of them to share this one connection and report through it.",
-                    "From 1.5.0 it&rsquo;s Console Bridge, because it had outgrown the name: it talks to eight "
-                    "consoles now, and not only over MIDI. Same bridge, new name, more desks &mdash; and your "
+                    "From 1.5.0 it&rsquo;s Console Bridge, because it had outgrown the name: it talks to eight console families "
+                    "now, and not only over MIDI. Same bridge, new name, more desks &mdash; and your "
                     "settings carry over.",
                 ],
             ),
             what=dict(
                 kicker="In detail",
                 items=[
-                    ("Eight consoles, four makers.",
+                    ("8 console families from 4 manufacturers.",
                      "The Allen &amp; Heath dLive, Avantis, SQ and SQ+, and Qu (the current range, not the Qu-16, "
                      "-24 or -32); the Behringer WING; the DiGiCo SD and Quantum; and the Waves LV1. Pick yours from "
                      "the list and the Connection section shows the settings that desk needs. Each console keeps its "
@@ -1092,7 +1092,7 @@ PRODUCTS = {
                     ("Set it and forget it.",
                      "Starts at login, an optional Dock icon, Check for updates only when you press it, and the "
                      "Quick Reference installed with the app."),
-                    ("Stream Deck control, on all eight.",
+                    ("Stream Deck control, on all 8 console families.",
                      "Run your console from a Stream Deck through Bitfocus Companion &mdash; mutes, scene recalls "
                      "and levels in dB, with names, levels and the current scene back on the keys, and on a dLive "
                      "timed fades, Actions, sends and more &mdash; and the bridge itself started, stopped and "
@@ -1103,7 +1103,7 @@ PRODUCTS = {
             who=dict(
                 kicker="Who uses it",
                 paras=[
-                    "Anyone with one of those eight consoles and a Mac or a Windows PC: engineers recording console "
+                    "Anyone with a console from one of those 8 families and a Mac or a Windows PC: engineers recording console "
                     "automation into a DAW, show-control operators, anyone trying to work out why a setup has gone "
                     "quiet &mdash; and everyone running the other dylanmaudio apps, which reach the console through it.",
                 ],
@@ -1112,7 +1112,7 @@ PRODUCTS = {
                 kicker="Questions",
                 items=[
                     ("Which consoles does it work with?",
-                     "Eight, from four makers: the Allen &amp; Heath dLive, Avantis, SQ and SQ+, and Qu &mdash; the "
+                     "8 console families from 4 manufacturers: the Allen &amp; Heath dLive, Avantis, SQ and SQ+, and Qu &mdash; the "
                      "current Qu range, not the older Qu-16, Qu-24 or Qu-32 &mdash; the Behringer WING, the DiGiCo SD "
                      "and Quantum, and the Waves LV1. Pick yours from the Console list. <a href=\"/#contact\">Tell "
                      "me</a> which desk you&rsquo;d like next."),

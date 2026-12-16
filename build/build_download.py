@@ -156,6 +156,8 @@ def beta_page(slug):
 
 def build():
     for slug in C.BETAS:
+        if slug in C.BETA_ENDED:   # a redirect now (build_redirects)
+            continue
         C.write(C.beta_download_page(slug).lstrip("/") + "index.html", beta_page(slug))
     for slug in C.DOWNLOADS:
         if slug not in C.PRODUCTS:

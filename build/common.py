@@ -139,6 +139,12 @@ BETAS = {
 }
 
 
+# Betas whose pages are down: /cc-beta, /cr-beta, /sr-beta and their /download/<app>-beta/ pages
+# redirect to the product page (operator, 16 Dec 2026: "un-publish the beta pages too"; from the
+# 1.0 launch, to the 1.0 download page). BETAS stays: the beta update manifests are untouched.
+BETA_ENDED = {"console-control", "show-recorder"}
+
+
 def beta_download_page(slug):
     """/download/<slug>-beta/: where a beta's Download button and its email go."""
     return f"/download/{page_slug(slug)}-beta/" if slug in BETAS else None

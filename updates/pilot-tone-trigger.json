@@ -1,8 +1,8 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "url": "https://dylanmaudio.com/update/pilot-tone-trigger/",
-  "released": "2026-10-21",
-  "notes": "New: Pilot Tone Trigger for Windows 10 and 11 (64-bit), in the system tray.",
+  "released": "2026-12-16",
+  "notes": "Changed: MIDI Bridge is now called Console Bridge (formerly MIDI Bridge), and Pilot Tone says so wherever it names it.",
   "app": "Pilot Tone Trigger",
   "slug": "pilot-tone-trigger"
 }

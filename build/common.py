@@ -784,23 +784,24 @@ PRODUCTS = {
         # For Companion's "Import module package" on a show machine with no internet: the module's
         # `yarn package` output, built from the release tag. Linked from the foot of the page
         # (build_products.band) and from the install steps. Replace it with each module release.
-        offline_pkg="downloads/companion/dylanmaudio-apps-1.1.2.tgz",
+        offline_pkg="downloads/companion/dylanmaudio-apps-1.2.1.tgz",
         os="Windows, macOS, Linux (Bitfocus Companion 5.0+)",
         glance=[("Needs", "Companion 5.0+"), ("Surface", "Stream Deck, web, tablet"),
                 ("Apps", "on the same Mac"), ("Licence", "MIT, open source")],
-        seo_title="dLive Stream Deck control — the dylanmaudio Companion module",
-        seo_desc=("Free Bitfocus Companion module for Allen &amp; Heath dLive and the dylanmaudio apps: Stream "
-                  "Deck keys with live state — mutes, faders, scenes, talkback, failover."),
-        tagline="Stream Deck control for your dLive and every dylanmaudio app — with the state back on the keys.",
-        lead=("A free module for Bitfocus Companion. Through Console Bridge it runs your dLive from a Stream Deck "
-              "&mdash; mutes, faders with timed fades, Scenes and Actions &mdash; and the desk&rsquo;s own state "
-              "comes back on the keys: names, colours, levels, the current Scene. Talk Light Trigger, Pilot Tone "
+        seo_title="Stream Deck control for your console — the dylanmaudio Companion module",
+        seo_desc=("Free Bitfocus Companion module for your console and the dylanmaudio apps: Stream Deck keys "
+                  "with live state for Allen &amp; Heath, Behringer WING, DiGiCo and Waves LV1 consoles — mutes, "
+                  "faders, scenes, talkback, failover."),
+        tagline="Stream Deck control for your console and every dylanmaudio app — with the state back on the keys.",
+        lead=("A free module for Bitfocus Companion. Through Console Bridge it runs your console from a Stream "
+              "Deck &mdash; mutes, faders and scenes, and on a dLive timed fades and Actions too &mdash; and the "
+              "desk&rsquo;s own state comes back on the keys: names, levels, mutes, the current scene. Talk Light Trigger, Pilot Tone "
               "Trigger and Time Code Tool each get their controls on keys too, lit by what the app is doing. One "
               "module, installed from inside Companion in a minute."),
         features=[
-            "dLive through Console Bridge: mutes, faders with timed fades, Scenes, Actions, sends and more",
-            "State back on the keys — channel names, colours, levels, mutes and the current Scene",
-            "Scene and Action names from your show file",
+            "Eight consoles through Console Bridge: mutes, scenes and levels in dB on the dLive, Avantis, SQ, Qu, WING, DiGiCo SD and Quantum, and LV1",
+            "On a dLive, more: faders with timed fades, Actions, sends, assigns, preamps, PEQ and HPF",
+            "State back on the keys — channel names, levels, mutes and the current scene (and colours on a dLive)",
             "Talk Light Trigger: a Talk flash page that blinks your Stream Deck when someone talks",
             "Pilot Tone Trigger: Run, Auto / Latch, Reset, Flip A/B, with the failover state on the key",
             "Time Code Tool: transport, outputs, generator and a four-key timecode readout",
@@ -818,7 +819,7 @@ PRODUCTS = {
                     "Companion</a> is free, open-source software that turns a Stream Deck &mdash; or a web page on a "
                     "phone or tablet &mdash; into a control surface for almost anything in a show: consoles, video "
                     "switchers, playback, lighting. Each thing it controls comes from a <em>module</em>. This is "
-                    "mine: one module that controls the dLive through Console Bridge and every dylanmaudio app on the "
+                    "mine: one module that controls your console through Console Bridge and every dylanmaudio app on the "
                     "same Mac.",
                     "What makes it worth having is the feedback. A key doesn&rsquo;t just send a mute; it shows the "
                     "channel&rsquo;s name and colour off the desk and goes red when it&rsquo;s muted &mdash; whoever "
@@ -842,8 +843,8 @@ PRODUCTS = {
                      "the module package</a> and use <strong>Import module package</strong> in the same tab.)"),
                     ("Switch on Companion control in the app.",
                      "In each dylanmaudio app you want on keys, open its menu-bar popover and turn on "
-                     "<strong>Allow Companion control</strong>. For the dLive, have Console Bridge running and "
-                     "connected to the console first."),
+                     "<strong>Allow Companion control</strong>. For your console, have Console Bridge running and "
+                     "connected to it first."),
                     ("Add a connection for each app.",
                      "In the <strong>Connections</strong> tab, search <code>dylanmaudio</code>, click it, and pick "
                      "the app under <strong>App</strong> (the module in Companion&rsquo;s store still lists Console "
@@ -865,9 +866,10 @@ PRODUCTS = {
                      "<code>.tar.gz</code> the console writes to USB, or a Director export, and the Scene names and "
                      "named Actions arrive. Only those names are kept; the show itself isn&rsquo;t stored."),
                 ],
-                outro=["On the console, MIDI must be on: <strong>Utility &rarr; Control &rarr; MIDI</strong>, mode "
+                outro=["On a dLive, MIDI must be on: <strong>Utility &rarr; Control &rarr; MIDI</strong>, mode "
                        "<strong>On</strong> (not Secure), Global MIDI Send and Receive enabled &mdash; the same "
-                       "setup Console Bridge already needs. The module&rsquo;s full help, with every action, feedback "
+                       "setup Console Bridge already needs. On another console, the setup Console Bridge asks for "
+                       "is all it needs. The module&rsquo;s full help, with every action, feedback "
                        "and variable, is one click away in Companion (the <strong>?</strong> next to the "
                        "connection) and <a href=\"https://github.com/bitfocus/companion-module-dylanmaudio-apps/blob/main/companion/HELP.md\" target=\"_blank\" "
                        "rel=\"noopener\">on GitHub</a>."],
@@ -875,7 +877,13 @@ PRODUCTS = {
             what=dict(
                 kicker="In detail",
                 items=[
-                    ("The dLive, with its state on the keys.",
+                    ("Eight consoles, through Console Bridge.",
+                     "With Console Bridge 1.5.0 or later the module drives the Allen &amp; Heath dLive, Avantis, SQ and Qu (the current range), the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1: mutes, "
+                     "scene recalls and levels in dB, with names and state coming back on the keys. A few keys send "
+                     "dLive MIDI and work on a dLive only; on another console they send nothing and say why in "
+                     "Companion&rsquo;s log. A console Console Bridge hasn&rsquo;t checked on a real desk gets nothing "
+                     "from the module: a level meant for one desk lands somewhere else on another."),
+                    ("On a dLive, everything, with its state on the keys.",
                      "Through Console Bridge: mute, fader (set, nudge, or fade over a time you choose), send level, "
                      "main / DCA / mute-group assign, preamp gain, pad and 48 V, PEQ and HPF, names and colours, "
                      "Scene recall, and named console Actions. Mutes and Scene changes "
@@ -963,9 +971,10 @@ PRODUCTS = {
                      "and HPF show changes made from Companion, but not changes made on the surface &mdash; the "
                      "module lists those in a variable so it&rsquo;s never a surprise."),
                     ("Does it work with Avantis, SQ or other consoles?",
-                     "Not yet. Console Bridge works with more consoles than the dLive, but the module in "
-                     "Companion&rsquo;s store (1.1.2) drives the dLive only: with another console it says so and "
-                     "sends it nothing."),
+                     "Yes. The module in Companion&rsquo;s store (1.2.1), with Console Bridge 1.5.0 or later, drives "
+                     "the Allen &amp; Heath dLive, Avantis, SQ and Qu (the current range), the Behringer WING, the "
+                     "DiGiCo SD and Quantum, and the Waves LV1: mutes, scene recalls and levels in dB, with names and "
+                     "state back on the keys. A few keys send dLive MIDI and work on a dLive only."),
                     ("Is it made by Bitfocus?",
                      "No &mdash; the module is mine. Bitfocus reviewed it and publishes it in Companion&rsquo;s "
                      "module store. Companion is Bitfocus&rsquo;s software, and Stream Deck is Elgato&rsquo;s."),
@@ -979,7 +988,7 @@ PRODUCTS = {
         # switchover the product page, its title and description and the home page's software list say
         # "Console Bridge (formerly MIDI Bridge)" (brief website-release-day-dec-2026 §5). Copy: the copy bank's
         # "Coming with 1.5.0: Console Bridge", checked against CHANGELOG 1.5.0 (beta.9). Rules (brief §6): the
-        # eight consoles, the Qu as the current range; Stream Deck on the dLive only (Companion module 1.1.2);
+        # eight consoles, the Qu as the current range; Stream Deck on all eight (Companion module 1.2.1, 16 Dec 2026);
         # the DAW on the Allen & Heath desks only; Mac (Apple Silicon and Intel) and Windows 10 and 11 (64-bit).
         name="Console Bridge", abbr="FREE", tag="Free", accent="green",
         icon="midi-bridge.png", gallery=False, affiliated=True, status="free",
@@ -994,14 +1003,14 @@ PRODUCTS = {
         tagline="Console Bridge: one control link between your show computer and your console.",
         lead=("Console Bridge (formerly MIDI Bridge) is the free link between your show computer and your console. "
               "It holds one connection to the desk and shares it: the dylanmaudio apps and, on the Allen &amp; Heath "
-              "consoles, your DAW all reach the console through it instead of each opening their own &mdash; and on "
-              "the dLive, so does your Stream Deck, through Bitfocus Companion. Pick your console from the list and "
+              "consoles, your DAW all reach the console through it instead of each opening their own &mdash; and so "
+              "does your Stream Deck, through Bitfocus Companion. Pick your console from the list and "
               "the Connection section shows the settings that desk needs, kept for each console, with a Find button "
               "where the desk can be found on the network. &ldquo;Connected&rdquo; means the console is answering, "
               "and when something&rsquo;s wrong it says so in plain language. It carries control, not audio."),
         features=[
             "Eight consoles from four makers: Allen &amp; Heath dLive, Avantis, SQ/SQ+ and Qu; Behringer WING; DiGiCo SD and Quantum; Waves LV1",
-            "One connection to the console for everything: your DAW and the dylanmaudio apps share it — and Bitfocus Companion, on the dLive",
+            "One connection to the console for everything: your DAW, the dylanmaudio apps and Bitfocus Companion share it",
             "The settings each console needs, kept per console, with a Find button for desks on the network",
             "\"Connected\" means the console is answering — checked every few seconds, reconnects by itself",
             "Errors in words and a session log — every refused request logged with the app, what it asked and why",
@@ -1065,7 +1074,7 @@ PRODUCTS = {
                      "shows the full detail, and any row&rsquo;s raw MIDI is one Cmd-click to copy."),
                     ("One connection for everything.",
                      "The dylanmaudio apps and your DAW share Console Bridge&rsquo;s connection to the console instead "
-                     "of each opening their own &mdash; and on the dLive, so does Bitfocus Companion &mdash; so "
+                     "of each opening their own &mdash; and so does Bitfocus Companion &mdash; so "
                      "there&rsquo;s one thing to check when something goes quiet. The log names every app that "
                      "connects, when it leaves, and any message refused after its connection closed."),
                     ("Your DAW, on the Allen &amp; Heath desks.",
@@ -1083,12 +1092,12 @@ PRODUCTS = {
                     ("Set it and forget it.",
                      "Starts at login, an optional Dock icon, Check for updates only when you press it, and the "
                      "Quick Reference installed with the app."),
-                    ("Stream Deck control, on the dLive.",
-                     "Run the dLive from a Stream Deck through Bitfocus Companion &mdash; mutes, faders with timed "
-                     "fades, Scenes and Actions &mdash; with names, colours, levels and the current Scene back on "
-                     "the keys, and the bridge itself started, stopped and watched from a key. With the "
-                     "<a href=\"/products/companion/\">free dylanmaudio Companion module</a>; the version in "
-                     "Companion&rsquo;s store drives the dLive only."),
+                    ("Stream Deck control, on all eight.",
+                     "Run your console from a Stream Deck through Bitfocus Companion &mdash; mutes, scene recalls "
+                     "and levels in dB, with names, levels and the current scene back on the keys, and on a dLive "
+                     "timed fades, Actions, sends and more &mdash; and the bridge itself started, stopped and "
+                     "watched from a key. With the <a href=\"/products/companion/\">free dylanmaudio Companion "
+                     "module</a>, 1.2.1 or later."),
                 ],
             ),
             who=dict(

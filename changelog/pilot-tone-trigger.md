@@ -13,6 +13,207 @@ changelog PDF. Notes on builds that never ship go in BUILD-HISTORY.md.
 Note: the public launch was v1.0.5. Everything before it was internal —
 those entries are kept below as the history of what launched.
 
+v1.4.0
+- Changed: MIDI Bridge is now called Console Bridge (formerly MIDI
+  Bridge), and Pilot Tone says so wherever it names it.
+- Changed: Send feedback is refused while Pilot Tone Trigger is armed or
+  the tone generator is on, as Check for updates is. Its box says it's
+  sent through Web3Forms.
+- Changed: "Don't fail over for a Mac audio reset" ("for a Windows audio
+  reset" on Windows), under Failback, is now on, and the update to this
+  version turns it on once for existing setups too. When macOS or
+  Windows reports its audio system restarting (an audio driver install,
+  for example), the second or two of silence that follows no longer
+  fails over; it still fails over if the tone isn't back within 5
+  seconds. Silence alone still fails over at once. To turn it off,
+  untick it under Failback.
+- New: Pilot Tone Trigger works with the Allen & Heath SQ, through
+  Console Bridge 1.5.0 or later. The SQ has no Actions, so a failover
+  there can do any of three things, each on as many inputs as you
+  choose:
+  - a mute swap, for playback redundancy: the A inputs are muted and the
+    B inputs unmuted, sent to the SQ together, and back on Signal OK;
+  - inserts out, for processing redundancy: the inserts of the inputs,
+    groups, auxes, matrices and Main LR you choose switch out on a
+    failover and back in on Signal OK;
+  - a Scene recall, as on the dLive (the SQ's Scenes 1–300).
+- New: on an SQ, a Scene recall puts mutes and inserts back as the Scene
+  stored them, so Pilot Tone sends its side again after every recall,
+  whether from the console, SQ MixPad or Pilot Tone's own Scene.
+- New: Pilot Tone Trigger works with the Behringer Wing, through Console
+  Bridge 1.5.0 or later. A failover there can do any of three things:
+  - a Scene recall, which goes first, before anything else is switched;
+  - inserts out, on the inputs and buses you choose, and back in on
+    Signal OK;
+  - Main/Alt, for source redundancy: the inputs you choose switch to
+    their alt source, and back to main on Signal OK. Each needs an alt
+    source set on the desk: Start refuses one with none, and if a recall
+    clears one while armed, Pilot Tone says so in red.
+- New: on a Wing, a scene recall puts inserts and main/alt back as the
+  scene stored them, so Pilot Tone sends its side again after every
+  recall Console Bridge hears. A GO at the Wing's surface of the scene
+  already loaded isn't seen: the Quick Reference says what to do.
+- New: on a Wing, Console Bridge reads back each insert and Main/Alt
+  switch it sends for Pilot Tone, and sends again any the desk didn't
+  take. If the desk still hasn't taken it (with the Wing's OSC remote
+  lock on, for example), the status tile reads "Not applied on the desk"
+  in red and says which input.
+- New: Pilot Tone Trigger works with the DiGiCo SD and Quantum, through
+  Console Bridge 1.5.0 or later. Build a macro on the desk for each
+  state to switch your inputs, and choose it by name; a failover fires
+  the Signal Lost macro first, then recalls the Signal Lost snapshot,
+  chosen from the desk's list by its number. Start checks the desk's
+  lists first and won't arm if a chosen macro has moved or been renamed,
+  or no snapshot has the chosen number. As on the dLive, a recall at the
+  desk isn't answered, so keep the inputs your macros switch out of your
+  show snapshots' scope. The snapshot is recalled just after its macro,
+  so anything the macro changes must be safed in that snapshot, or
+  outside its scope. Tested on an SD11 and a Quantum 112.
+- New: Pilot Tone Trigger works with the Allen & Heath Avantis, through
+  Console Bridge 1.5.0 or later. The Avantis has no Actions, so a
+  failover is a mute swap, for playback redundancy (the A inputs muted
+  and the B inputs unmuted, sent together, and back on Signal OK), and a
+  Scene recall if you choose one, which goes first. A Scene recall can
+  put mutes back as the Scene stored them, so Pilot Tone sends its side
+  again after every recall Console Bridge hears. Tested on an Avantis
+  with firmware V2.02.
+- New: each console keeps its own outputs, so switching Console Bridge
+  between consoles keeps each one set up. Start is refused, saying why,
+  until the outputs are set up for the console Console Bridge is set to,
+  so nothing is sent to the wrong desk.
+- New: Check level, under the audio input: the chosen input on the level
+  meter for 10 seconds, so you can see the pilot tone is arriving before
+  you press Start. Armed with no tone, Pilot Tone fails over at once.
+- New: the Legal folder now holds Third-Party Notices.txt, the
+  licences of the open-source software inside Pilot Tone Trigger. On
+  the Mac it's in the installer's Legal folder; on Windows, in the
+  Legal folder where Pilot Tone Trigger is installed.
+- New: in Bitfocus Companion, Pilot Tone's key can close its window as
+  well as open it: a Window toggle, with a Window open state to light
+  the key. It needs the dylanmaudio Companion module 1.2.1 or later,
+  in Companion's store from 16 Dec.
+- Changed: Direct TCP and Existing MIDI Port are still here for setups
+  that already use them, with Move to Console Bridge beside them.
+  Version 1.3.0 said they would be removed in this version; they will
+  be removed in a later one instead.
+- Changed: with Signal Integrity set to Also fail over and Failback set
+  to Latch until Reset, a Signal Integrity failover now latches, as a
+  dropout does: the console stays on backup when the tone's purity
+  recovers, until you press Reset. Reset, and a switch to Automatic,
+  keep the backup while the tone still fails Signal Integrity. Nothing
+  changes with Signal Integrity off or set to Warn only (the default),
+  or in Automatic.
+- Fixed: a setting saved at the moment the computer lost power or
+  Pilot Tone closed, or saved from Companion and the window at
+  once, could damage the settings file, and the next launch then
+  started from the default settings. Settings are now saved whole
+  or not at all.
+- Fixed: when Pilot Tone stopped watching the tone (the audio input
+  couldn't be reopened, or macOS audio got stuck), or the tone
+  generator couldn't play, only the open window said so. The
+  menu-bar icon now pulses amber, Companion's Not reaching key is set,
+  and Companion's tone key goes off while the tone isn't playing.
+- Fixed: Stop now sends nothing to the console, as it should. A
+  failover or Signal OK that was still waiting for Console Bridge or the
+  console when you pressed Stop, or when the trial ended, could be sent
+  if the connection came back within 10 seconds. It is now dropped.
+- Fixed: with Signal Integrity set to fail over, a tone that went bad
+  and then dropped out sent the failover a second time. On a console
+  whose Action toggles, the second one could switch it back to primary
+  with the tone gone. The failover is now sent once, and Signal OK
+  follows when the tone comes back.
+- Fixed: after you used Flip to go back to primary during a dropout,
+  Pilot Tone sent Signal OK again when the tone returned. On a console
+  whose Action toggles, that could switch it back to backup. On the
+  dLive and the DiGiCo SD, Pilot Tone now never sends a side the
+  console already has.
+- Fixed: choosing Latch until Reset during a dropout didn't hold the
+  backup: when the tone came back, Pilot Tone still sent Signal OK and
+  the console failed back by itself. Choosing Latch while on backup now
+  holds it there until you press Reset.
+- Fixed: if the connection to Console Bridge dropped partway through
+  sending a side and the tone then changed, Pilot Tone kept a red "not
+  delivered" tile for the earlier side after the new one reached the
+  console, and Send now would have put the console back on it. The tile
+  now clears once the newest side has landed.
+- Fixed: an audio device switched on after Pilot Tone opened (Dante
+  Virtual Soundcard, say, started after Pilot Tone opened at login)
+  couldn't be used until Pilot Tone was quit and reopened: Start said
+  it was not found, though Rescan listed it. Start now looks for the
+  device afresh and tries again. While the tone generator is playing,
+  Start says to stop the tone first, since looking again would cut it.
+- Fixed: if the licence server had a fault while you activated,
+  Pilot Tone could say the key was invalid. It now says there's no
+  connection, so you know to try again later.
+- Fixed: a Companion button with Run set to On, pressed while Pilot
+  Tone was already running, stopped it and started it again. A latched
+  failover lost its latch while the console could still be on backup.
+  On now does nothing when Pilot Tone is already running. Toggle and
+  Off are unchanged.
+- Fixed on Windows, and on macOS 11 and 12: after Pilot Tone was moved
+  or installed again in another folder, Start at login still showed On,
+  but nothing started when you signed in. Pilot Tone now points Start at
+  login at itself when it opens. If Start at login is off, it stays off.
+- Fixed: if the computer was busy as Pilot Tone opened (at login, with
+  several apps starting, for example), a licensed Pilot Tone could open
+  on the 20-minute trial, and activating the key again then used
+  another seat. It now stays licensed, and if it can't identify the
+  computer, Activate asks you to reopen Pilot Tone instead.
+- Fixed on the Mac: with another app in full screen, or the menu bar set to
+  hide, Pilot Tone Trigger's window could open a little too tall, with
+  its top off the top of the screen. It now always leaves room for
+  the menu bar.
+- Fixed: on a screen too short to show all of Pilot Tone Trigger's window,
+  the window reopened where it was last scrolled to, so a control
+  could sit half hidden under the coloured title bar at the top. It
+  now opens at the top every time.
+- Fixed: Start/Stop changed only once Pilot Tone had finished stopping,
+  so a Stop that had worked could still look running, and a second
+  click a moment later started Pilot Tone again. The button now shows
+  Stopping… or Starting… the moment you click it, and takes no other
+  click for a second after.
+- Fixed: two weeks after activation, the licence badge turned to an
+  amber "Licensed · offline" and stayed that way, though nothing was
+  wrong. It now stays "Licensed". Pilot Tone still checks the licence
+  only when you activate it.
+- Fixed: a threshold set from Companion while Pilot Tone's window was
+  open didn't show there until the window was opened again, so moving
+  the slider next started from the old value. It now shows straight
+  away.
+- The licence panel now shows the date a key ends, if it has one.
+  A key that ends while Pilot Tone is open keeps working until you
+  quit, so a show is never stopped by a date passing.
+- The footer's store link now reads "More audio utilities", since the
+  dylanmaudio apps work with more consoles than the dLive.
+- Fixed: Deactivate without an internet connection removed the
+  licence from this computer but didn't free its seat, so the key
+  could read as full on the next computer. Deactivating a licence
+  that's still valid now needs the internet, and says so; until
+  then the licence stays on Pilot Tone. A licence that has ended still
+  deactivates offline, back to the 20-minute trial.
+- Activate and Deactivate now wait until Pilot Tone is stopped, as
+  Check for updates does: they need the internet, and Pilot Tone never
+  goes online while it's running. After you deactivate, Pilot Tone runs
+  on the 20-minute trial for the rest of that session.
+- The title bar and the app's icon are teal, and so are its buttons,
+  tabs and sliders, and the header of the installer's window, while the
+  level meter stays blue. Each dylanmaudio app now has its own colour,
+  so you can tell at a glance which one you're in. The colours that
+  show status are as before.
+- Changed: Activate and Deactivate now go to licence.dylanmaudio.com,
+  dylanmaudio's own licence service, instead of straight to Lemon
+  Squeezy. Your key works as before, and a computer that's already
+  activated isn't affected. If your network lets only listed sites
+  through, allow licence.dylanmaudio.com for activating.
+- Fixed: Buy opened the store with the free trial selected. It now
+  opens it with the licence selected.
+- Changed: Activate and Deactivate now name the app and its version when
+  they contact the licence service.
+- Fixed: if something on your network blocked the licence server,
+  Activate said the key was invalid, and Deactivate took the licence off
+  this computer while its seat stayed in use. Both now say there's no
+  connection, and the licence stays until Deactivate reaches the server.
+
 v1.3.0
 - New: Pilot Tone Trigger for Windows 10 and 11 (64-bit), in the system
   tray, with MIDI Bridge for Windows (1.4.5 or later). Your licence's two

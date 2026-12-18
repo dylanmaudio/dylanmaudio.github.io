@@ -19,7 +19,8 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "30 November 2026"
+UPDATED = "18 December 2026"   # the Terms: the launch, when the old Lemon Squeezy store stopped selling apps
+REFUNDS_UPDATED = "30 November 2026"   # the Refund Policy, changed separately
 EMAIL = '<a href="mailto:dylan@dylanmaudio.com">dylan@dylanmaudio.com</a>'
 
 TERMS = r"""
@@ -55,7 +56,7 @@ TERMS = r"""
     <p>Nothing in these terms limits a right you have under the Australian Consumer Law or your own country&rsquo;s consumer law. These terms and the EULA are governed by the laws of Victoria, Australia.</p>
 
     <h2>Lemon Squeezy orders</h2>
-    <p>Until 31 March 2027, some apps are still sold in our Lemon Squeezy store (<a href="https://store.dylanmaudio.com">store.dylanmaudio.com</a>). Lemon Squeezy is the merchant of record for those orders, and its terms apply to them.</p>
+    <p>Apps bought before 18 December 2026 in our old Lemon Squeezy store (<a href="https://store.dylanmaudio.com">store.dylanmaudio.com</a>) were sold by Lemon Squeezy as the merchant of record, and its terms apply to those orders. That store no longer sells apps, and closes by 31 March 2027.</p>
   </article>
 </main>
 """
@@ -104,7 +105,7 @@ def page(body, title, description):
                          f'<meta name="description" content="{description}">')
                 .replace("</style>", PV.CSS + "</style>"))
     assert f"<title>{title}" in head and "noindex" not in head
-    out = (head + body.strip("\n").replace("__UPDATED__", UPDATED).replace("__EMAIL__", EMAIL) + "\n" + tail)
+    out = (head + body.strip("\n").replace("__UPDATED__", REFUNDS_UPDATED if "<h1>Refund" in body else UPDATED).replace("__EMAIL__", EMAIL) + "\n" + tail)
     return (out.replace("__DISCORD_URL__", C.DISCORD_URL).replace("__TIPS_LINK__", C.tips_foot_link())
                .replace("__DISCORD_SVG__", C.DISCORD_SVG)
                .replace("__STORE_URL__", C.STORE_URL)

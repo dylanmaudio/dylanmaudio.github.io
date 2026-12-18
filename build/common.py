@@ -333,7 +333,7 @@ CHECKOUT = {
 
 # The launch day (day 2 of the release): the date the pricing page says it was
 # updated. Set it to the real day before the launch push goes up.
-LAUNCH_DAY = "15 December 2026"
+LAUNCH_DAY = "18 December 2026"
 
 # The Launch Bundle's line (operator, 14 Dec 2026, the copy bank's launch section):
 # the pricing page, and under both buy boxes. Ends 31 January; take it out then.
@@ -787,7 +787,7 @@ PRODUCTS = {
         offline_pkg="downloads/companion/dylanmaudio-apps-1.2.1.tgz",
         os="Windows, macOS, Linux (Bitfocus Companion 5.0+)",
         glance=[("Needs", "Companion 5.0+"), ("Surface", "Stream Deck, web, tablet"),
-                ("Apps", "on the same Mac"), ("Licence", "MIT, open source")],
+                ("Apps", "on the same computer"), ("Licence", "MIT, open source")],
         seo_title="Stream Deck control for your console — the dylanmaudio Companion module",
         seo_desc=("Free Bitfocus Companion module for your console and the dylanmaudio apps: Stream Deck keys "
                   "with live state for Allen &amp; Heath, Behringer WING, DiGiCo and Waves LV1 consoles — mutes, "
@@ -834,8 +834,8 @@ PRODUCTS = {
                 items=[
                     ("Install Companion.",
                      "Download it free from <a href=\"https://bitfocus.io/companion\" target=\"_blank\" "
-                     "rel=\"noopener\">bitfocus.io/companion</a> and install it on the same Mac as the dylanmaudio "
-                     "apps. You need <strong>version 5.0 or later</strong>. Launch it and click <strong>Launch "
+                     "rel=\"noopener\">bitfocus.io/companion</a> and install it on the same computer as the "
+                     "dylanmaudio apps. You need <strong>version 5.0 or later</strong>. Launch it and click <strong>Launch "
                      "GUI</strong> &mdash; Companion is set up in a browser window."),
                     ("Install the module.",
                      "In Companion, open the <strong>Modules</strong> tab, search for <code>dylanmaudio</code>, "
@@ -953,9 +953,9 @@ PRODUCTS = {
                      "Update to the current version of each (Console Bridge 1.5.0, Talk Light Trigger 1.4.0, Pilot Tone "
                      "Trigger 1.4.0, Time Code Tool 1.5.0) and everything is there. If an app and the module ever "
                      "disagree, the connection&rsquo;s status says so &mdash; update whichever is older."),
-                    ("Does Companion have to run on the same Mac?",
-                     "Yes. The module talks to Console Bridge and the other apps on the Mac they run on, so "
-                     "Companion runs on that Mac too. A Stream Deck somewhere else can still join it over the "
+                    ("Does Companion have to run on the same computer?",
+                     "Yes. The module talks to Console Bridge and the other apps on the computer they run on, so "
+                     "Companion runs on that computer too. A Stream Deck somewhere else can still join it over the "
                      "network with Bitfocus&rsquo;s Companion Satellite."),
                     ("There&rsquo;s already a dLive module in Companion. Why this one?",
                      "The existing Allen &amp; Heath dLive module talks to the console directly, and it&rsquo;s "

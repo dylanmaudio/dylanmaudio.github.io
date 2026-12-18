@@ -222,11 +222,18 @@ TIPS = [
     dict(app="console-control", n=4, title="Creating automation tracks from the console&rsquo;s settings",
          line="Add tracks one at a time or as a range, or let Sync from Console read the channels from your "
               "console and bring them in as tracks, ready to automate.",
-         youtube=None, length="1:06", cover="tips/console-control-4.jpg"),
+         youtube="oS7y92DQ7wQ", length="1:06", cover="tips/console-control-4.jpg"),
     dict(app="console-control", n=5, title="Shortcut keys that program the show",
          line="U for unity, I for &minus;inf, V for any level, M and Shift-M for mutes, S for a scene or snapshot "
               "and A for an Action or Macro, on one track or sixteen at once, and on a Stream Deck too.",
-         youtube=None, length="1:02", cover="tips/console-control-5.jpg"),
+         youtube="O-ps3C5fjsE", length="1:02", cover="tips/console-control-5.jpg"),
+    # Console Recorder keeps the show-recorder id. Its "Console Recorder Tips" playlist, not
+    # the old "Show Recorder Tips" one (MARKETING MANAGER, 18 Dec 2026).
+    dict(app="show-recorder", n=1, title="A new session from the console",
+         line="Connect through Console Bridge, choose New Session &rsaquo; Start From the Console, and Console "
+              "Recorder reads every input channel&rsquo;s name, finds the stereo pairs and lists the desk&rsquo;s "
+              "mixes for you to tick.",
+         youtube="wpvR5cLVhzA", length="1:10", cover="tips/console-recorder-1.jpg"),
 ]
 
 

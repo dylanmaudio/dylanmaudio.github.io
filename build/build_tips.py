@@ -20,6 +20,9 @@ import build_products as P
 SLUG = "tips"
 TITLE = "Tips: short videos for the dylanmaudio apps"
 INTRO = "Short videos, one idea each, on setting up and running the apps."
+# The apps' own Instagram (MARKETING MANAGER, 20 Dec 2026: the operator made it for the tips and
+# app videos). Only on /tips/: the site's other social links stay the operator's own account.
+INSTAGRAM = "https://www.instagram.com/dylanmaudio.apps/"
 
 CSS = """
   .tips-app{padding-top:8px;scroll-margin-top:90px;}
@@ -27,6 +30,8 @@ CSS = """
   .tips-app h2{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-size:1.4rem;}
   .tips-app h2 img{width:36px;height:36px;}
   .tips-app h2 a{color:var(--text);} .tips-app h2 a:hover{color:var(--blue);}
+  .tips-more{margin:14px 0 0;color:var(--muted);font-size:1rem;}
+  .tips-more a{color:var(--blue);} .tips-more a:hover{text-decoration:underline;}
 """
 
 
@@ -70,6 +75,7 @@ def build():
   <div class="p-hero-inner">
     <h1>Tips</h1>
     <p class="p-tagline">{INTRO}</p>
+    <p class="tips-more">More tips on Instagram: <a href="{INSTAGRAM}" target="_blank" rel="noopener">@dylanmaudio.apps</a></p>
   </div>
 </section>
 

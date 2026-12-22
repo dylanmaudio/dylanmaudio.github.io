@@ -1002,7 +1002,7 @@ PRODUCTS = {
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
                 ("Consoles", "8 families, 4 manufacturers")],
-        store=CHECKOUT["midi-bridge"], youtube=None, video=False,
+        store=CHECKOUT["midi-bridge"], youtube="wO4CSK73mss",
         seo_title="Console Bridge (formerly MIDI Bridge) — a free control link for your console",
         seo_desc=("Console Bridge (formerly MIDI Bridge): one free control link between your show computer and your "
                   "console. Allen &amp; Heath dLive, Avantis, SQ and Qu, Behringer WING, DiGiCo SD and Quantum, Waves "
@@ -1163,7 +1163,7 @@ PRODUCTS = {
         # 1.4.0. Consoles (brief §6): the dLive, Avantis, SQ, WING and DiGiCo SD and Quantum; never the Qu or LV1.
         name="Talk Light Trigger", abbr="TLT", tag="Multi-console", accent="blue",
         icon="talk-light-trigger.png", gallery=False, affiliated=True, status="buy", trial=True, price="$19",
-        store=CHECKOUT["talk-light-trigger"], trial_store=CHECKOUT["talk-light-trigger-trial"], youtube=None, video=False,
+        store=CHECKOUT["talk-light-trigger"], trial_store=CHECKOUT["talk-light-trigger-trial"], youtube="Sg0M_XPsPys",
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
                 ("Consoles", "dLive, Avantis, SQ, WING, DiGiCo SD &amp; Quantum")],
@@ -1314,7 +1314,7 @@ PRODUCTS = {
         # 1.4.0. Consoles (brief §6): the dLive, Avantis, SQ, WING and DiGiCo SD and Quantum; never the Qu or LV1.
         name="Pilot Tone Trigger", abbr="PTT", tag="Multi-console", accent="blue",
         icon="pilot-tone-trigger.png", gallery=False, affiliated=True, status="buy", trial=True, price="$59",
-        store=CHECKOUT["pilot-tone-trigger"], trial_store=CHECKOUT["pilot-tone-trigger-trial"], youtube=None, video=False,
+        store=CHECKOUT["pilot-tone-trigger"], trial_store=CHECKOUT["pilot-tone-trigger-trial"], youtube="pWh5j8QKeaY",
         os="macOS 11+, Windows 10 and 11",
         glance=[("Platform", "macOS 11+ &middot; Windows 10 &amp; 11"), ("Chip", "Apple Silicon, Intel &amp; 64-bit PC"),
                 ("Consoles", "dLive, Avantis, SQ, WING, DiGiCo SD &amp; Quantum")],

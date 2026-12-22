@@ -45,6 +45,15 @@ JS = (
     "var n=document.getElementById('dl-win');if(n)n.hidden=false;})();"
 )
 
+# Apps with a free tier instead of the 20-minute trial: what runs without a key (the EULA's
+# 3A and 3B; STRATEGY: Downloads, 22 Dec 2026). Every other paid app gets the trial line.
+FREE_TIER = {
+    "console-control": ("Without a key, a show with up to five cues of each type works in full, every cue sent to "
+                        "your console. A bigger show opens, edits and saves, but sends nothing."),
+    "show-recorder": ("Without a key it records up to 8 tracks at a time, and everything else works in full: "
+                      "playback, editing, the mixer, mastering and export."),
+}
+
 OS_LABEL = (("mac", "Mac", ".dmg"), ("win", "Windows", "Setup.exe"))
 
 
@@ -61,6 +70,9 @@ def main_html(slug, p, d):
         raise SystemExit(f"download page for {slug}: C.DOWNLOADS has no mac or win file")
     if free:
         lede = f"{name} is free: no key, nothing to unlock. Download it and go."
+    elif slug in FREE_TIER:
+        lede = ("It&rsquo;s the same download for the free version and the full app. " + FREE_TIER[slug]
+                + " A licence key lifts the limit.")
     else:
         lede = ("It&rsquo;s the same download for the free trial and the full app. Without a key it runs in full "
                 "for 20 minutes each launch; your licence key unlocks it for good.")

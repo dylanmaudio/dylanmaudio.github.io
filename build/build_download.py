@@ -100,7 +100,10 @@ def page(slug):
     p = C.PRODUCTS[slug]
     d = C.DOWNLOADS[slug]
     title = f"Download {p['name']} — Dylan [M] Audio"
-    desc = f"Download {p['name']} {d['version']} for Mac and Windows."
+    # Name only the systems with a file, so a Mac-only release doesn't claim Windows
+    # (Console Control and Console Recorder 1.0; MARKETING MANAGER, 22 Dec 2026).
+    oses = " and ".join(lbl for k, lbl, _ in OS_LABEL if d.get(k))
+    desc = f"Download {p['name']} {d['version']} for {oses}."
     seo = C.seo_head(C.download_page(slug).lstrip("/"), title, desc, image=f"assets/{p['icon']}", noindex=True)
     head, rest = U.HTML.split("<main>", 1)
     tail = rest.split("</main>", 1)[1]

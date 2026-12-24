@@ -802,13 +802,16 @@ PRODUCTS = {
         tagline="Stream Deck control for your console and every dylanmaudio app — with the state back on the keys.",
         lead=("A free module for Bitfocus Companion. Through Console Bridge it runs your console from a Stream "
               "Deck &mdash; mutes, faders and scenes, and on a dLive timed fades and Actions too &mdash; and the "
-              "desk&rsquo;s own state comes back on the keys: names, levels, mutes, the current scene. Talk Light Trigger, Pilot Tone "
-              "Trigger and Time Code Tool each get their controls on keys too, lit by what the app is doing. One "
+              "desk&rsquo;s own state comes back on the keys: names, levels, mutes, the current scene. Console Control, Console Recorder, "
+              "Talk Light Trigger, Pilot Tone Trigger and Time Code Tool each get their controls on keys too, lit by "
+              "what the app is doing. One "
               "module, installed from inside Companion in a minute."),
         features=[
             "8 console families through Console Bridge: mutes, scenes and levels in dB on the dLive, Avantis, SQ, Qu, WING, DiGiCo SD and Quantum, and LV1",
             "On a dLive, more: faders with timed fades, Actions, sends, assigns, preamps, PEQ and HPF",
             "State back on the keys — channel names, levels, mutes and the current scene (and colours on a dLive)",
+            "Console Control: its menus and shortcuts on keys, with timecode, transport, mode and output on status tiles",
+            "Console Recorder: record, stop, play, markers and the Master Out mute, with the take, time, dropouts and disk space back as variables",
             "Talk Light Trigger: a Talk flash page that blinks your Stream Deck when someone talks",
             "Pilot Tone Trigger: Run, Auto / Latch, Reset, Flip A/B, with the failover state on the key",
             "Time Code Tool: transport, outputs, generator and a four-key timecode readout",
@@ -827,7 +830,7 @@ PRODUCTS = {
                     "phone or tablet &mdash; into a control surface for almost anything in a show: consoles, video "
                     "switchers, playback, lighting. Each thing it controls comes from a <em>module</em>. This is "
                     "mine: one module that controls your console through Console Bridge and every dylanmaudio app on the "
-                    "same Mac.",
+                    "same computer.",
                     "What makes it worth having is the feedback. A key doesn&rsquo;t just send a mute; it shows the "
                     "channel&rsquo;s name and colour off the desk and goes red when it&rsquo;s muted &mdash; whoever "
                     "muted it. Pilot Tone Trigger&rsquo;s key goes amber when it&rsquo;s latched on the backup. Time "

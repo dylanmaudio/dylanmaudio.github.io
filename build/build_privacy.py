@@ -12,7 +12,7 @@ two standalone pages can't drift apart.
 import common as C
 import build_404 as NF
 
-UPDATED = "16 December 2026"   # release day (Day 1, 16 Dec): the Pixel on our checkout, buyers in Kit, the console question, the licence line, Find my key
+UPDATED = "24 December 2026"   # the old Lemon Squeezy store in the past tense; no betas or Get notified (site audit, 24 Dec)
 
 # Sign-ups: today's text (Lemon Squeezy) until the site's own form is switched
 # on (C.LIST_ENDPOINT); then the text below, dated C.LIST_SINCE. Keep it true
@@ -55,7 +55,7 @@ __DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from 
     <h2>The store</h2>
     <ul>
       <li><strong>The new store:</strong> purchases are made through Paddle (paddle.com), the merchant of record, which works under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Its checkout opens on licence.dylanmaudio.com/checkout. What you type there goes straight to Paddle, including any cookies its checkout uses, and I receive only your name and email after the sale, to send your key and tell you about updates to what you bought (see Buyers, below).</li>
-      <li><strong>store.dylanmaudio.com is run by Lemon Squeezy</strong>, the merchant of record for purchases made in its store, which closes on 31 March 2027: it takes payment, handles tax, issues licence keys and sends receipts and download emails. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>. So that Find my key can find keys bought there, my licence service keeps a copy of each Lemon Squeezy licence key with the email address it was bought with, the app, and whether the key is active.</li>
+      <li><strong>The old store, store.dylanmaudio.com, was run by Lemon Squeezy</strong>, the merchant of record for apps bought there before 18 December 2026. It no longer sells apps, and closes by 31 March 2027. For those orders it took payment, handled tax, issued the licence keys and sent the receipts and download emails, and it still keeps those records. What it collects is set out in <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy&rsquo;s privacy policy</a>. So that Find my key can find keys bought there, my licence service keeps a copy of each Lemon Squeezy licence key with the email address it was bought with, the app, and whether the key is active.</li>
 __SIGNUPS__
 __BUYERS__      <li><strong>Meta Pixel:</strong> the checkout at licence.dylanmaudio.com uses Meta&rsquo;s Pixel to count the visits and purchases my ads lead to, and to show ads to people who&rsquo;ve visited it. It runs on the checkout only, not on this website. You can limit it in your <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta ad preferences</a> or with your browser&rsquo;s tracking protection.</li>
     </ul>
@@ -123,9 +123,10 @@ def signup_text():
     """The sign-up bullets with the form on: only the kinds it has taken over;
     free apps and trials not yet on it keep the Lemon Squeezy line."""
     kinds, left, moved = form_kinds()
-    kinds.add("notify")
-    if "beta" in C.LIST_KINDS and C.BETAS:
-        kinds.add("beta")   # the beta pages' form (build_beta.signup_bits)
+    if any(p["status"] == "coming" for p in C.PRODUCTS.values()):
+        kinds.add("notify")   # Get notified, on a coming-soon page
+    if "beta" in C.LIST_KINDS and set(C.BETAS) - C.BETA_ENDED:
+        kinds.add("beta")   # the beta pages' form (build_beta.signup_bits), while a beta runs
     what = [w for k, w in (("free", "Free downloads"), ("beta", "betas"), ("trial", "free trials"),
                            ("notify", "Get notified")) if k in kinds]
     what[0] = what[0][0].upper() + what[0][1:]
@@ -153,7 +154,7 @@ def build():
                 .replace("<title>Page not found — Dylan [M] Audio</title>",
                          '<title>Privacy — Dylan [M] Audio</title>\n'
                          '<meta name="description" content="What dylanmaudio.com, the store and the apps collect: '
-                         'no cookies on the site, Paddle and Lemon Squeezy run the stores, the apps send no usage data.">')
+                         'no cookies on the site, Paddle runs the store, the apps send no usage data.">')
                 .replace("</style>", CSS + "</style>"))
     assert "<title>Privacy" in head and "noindex" not in head
     on = bool(C.LIST_ENDPOINT)

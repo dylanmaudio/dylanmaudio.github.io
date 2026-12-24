@@ -82,6 +82,10 @@ for _old, _new in C.PAGE_SLUG.items():
     if C.beta_download_page(_old) and _old not in C.BETA_ENDED:   # the beta email's link, from before the rename
         REDIRECTS[f"download/{_old}-beta"] = (C.beta_download_page(_old), C.PRODUCTS[_old]["name"] + " beta")
 
+# Console Recorder's update page is under its name; the slug's address, which an update
+# manifest built from the app's id would carry, goes to it (#946).
+REDIRECTS["update/show-recorder"] = ("/update/console-recorder/", "the Console Recorder update")
+
 # The ended betas' download pages, under the current and the old name, go straight to
 # the 1.0 download page (operator, 14 Dec 2026: "3. yes redirect"), no double hop.
 for _slug in C.BETA_ENDED:

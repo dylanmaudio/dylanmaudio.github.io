@@ -28,9 +28,18 @@ import common as C
 import build_products as P
 import build_redirects as R
 
-# The apps whose update manifests point here (the four public menu-bar apps).
-# Console Control and Show Recorder betas use their beta pages (/cc-beta, /sr-beta).
-SLUGS = ["midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool"]
+# The apps whose update manifests point here: the four menu-bar apps, and Console
+# Control and Console Recorder from their 1.0.1s (#946; STRATEGY: Downloads via DEV:
+# ROADMAP, 22 Dec 2026). The page goes up before the manifest points at it.
+SLUGS = ["midi-bridge", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool",
+         "console-control", "show-recorder"]
+# Where a page's address differs from the slug. Console Recorder's is under its
+# name, and /update/show-recorder/ redirects to it (build_redirects). Console
+# Bridge keeps /update/midi-bridge/: every build in the field opens that one.
+UPDATE_PATH = {"show-recorder": "console-recorder"}
+# The free-tier apps: one download for the free version and the full app, so the
+# lede speaks of a licence, not a trial; and what of theirs carries over.
+FREE_TIER = {"console-control": "shows", "show-recorder": "sessions"}
 ORDERS = "/orders/"
 SUPPORT = "dylan@dylanmaudio.com"
 
@@ -145,7 +154,7 @@ __SEO__
     <div class="how">
       <ol>
 __STEPS__
-        <li>Quit __NAME__, then install the new one over it. Your settings stay as they are.</li>
+        <li>Quit __NAME__, then install the new one over it. Your __KEPT__ stay as they are.</li>
       </ol>
     </div>
 __WHATS_NEW__
@@ -223,10 +232,22 @@ ORDER_STEPS = (
 ORDER_HELP = ('      <p>Can&rsquo;t find your order, or ordered with another email? Write to '
               '<a href="mailto:__SUPPORT__?subject=__SUBJECT__">__SUPPORT__</a> and I&rsquo;ll find it.</p>\n')
 # Once the files are hosted (C.DOWNLOADS): straight to the app's download page.
-DL_STEPS = ("        <li>Download the new version: the <b>.dmg</b> for a Mac, "
-            "the <b>Setup.exe</b> for Windows.</li>")
+def dl_steps(slug):
+    """The download step, naming only the systems that have a file (Console Control
+    and Console Recorder are Mac only until 1.1)."""
+    d = C.DOWNLOADS[slug]
+    files = ([("<b>.dmg</b>", "a Mac")] if d.get("mac") else []) + ([("<b>Setup.exe</b>", "Windows")] if d.get("win") else [])
+    if len(files) == 1:
+        return f"        <li>Download the new version, the {files[0][0]} for {files[0][1]}.</li>"
+    return ("        <li>Download the new version: "
+            + ", ".join(f"the {f} for {o}" for f, o in files) + ".</li>")
 DL_HELP = ('      <p>Lost your licence key? Write to '
            '<a href="mailto:__SUPPORT__?subject=__SUBJECT__">__SUPPORT__</a> and I&rsquo;ll find it.</p>\n')
+
+
+def update_path(slug):
+    """update/<path>/: the page an app's update manifest points at."""
+    return f"update/{UPDATE_PATH.get(slug, slug)}/"
 
 
 def page(slug):
@@ -234,7 +255,11 @@ def page(slug):
     name = p["name"]
     free = p.get("status") == "free"
     hosted = C.download_page(slug)
-    if hosted:
+    if hosted and slug in FREE_TIER:
+        lede = ("The new version is a free download, whether you have a licence or use the free version. "
+                "<b>There&rsquo;s no need to buy again</b>, and your licence stays activated.")
+        key_line = ""
+    elif hosted:
         lede = (f"{name} is free, so just download the new version." if free else
                 "The new version is a free download, whether you bought a licence or are on the free trial. "
                 "<b>There&rsquo;s no need to order again.</b>")
@@ -248,8 +273,8 @@ def page(slug):
                 "downloaded the free trial. <b>There&rsquo;s no need to order again.</b>")
         key_line = " If you bought a licence, your key is there too."
     title = f"{name} update — Dylan [M] Audio"
-    desc = f"Get the newest {name} from the order you already have."
-    seo = C.seo_head(f"update/{slug}/", title, desc, image=f"assets/{p['icon']}", noindex=True)
+    desc = f"Download the newest {name}." if hosted else f"Get the newest {name} from the order you already have."
+    seo = C.seo_head(update_path(slug), title, desc, image=f"assets/{p['icon']}", noindex=True)
     h1 = f"Get the newest {htmlmod.escape(name)}"
     out = (HTML.replace("</style>", hue_css(p) + "</style>", 1)
                .replace("__TITLE__", title)
@@ -260,7 +285,8 @@ def page(slug):
                .replace("__LEDE__", lede)
                .replace("__ORDERS__", hosted or ORDERS)
                .replace("__CTA__", "Download" if hosted else "Download from your order")
-               .replace("__STEPS__", DL_STEPS if hosted else ORDER_STEPS)
+               .replace("__STEPS__", dl_steps(slug) if hosted else ORDER_STEPS)
+               .replace("__KEPT__", f"{FREE_TIER[slug]} and settings" if slug in FREE_TIER else "settings")
                .replace("__HELP__", ("" if free else DL_HELP) if hosted else ORDER_HELP)
                .replace("__KEY_LINE__", key_line)
                .replace("__WHATS_NEW__", whats_new(slug, p))
@@ -284,7 +310,7 @@ def build():
             raise SystemExit(f"update page for {slug}: updates/{slug}.json is missing")
         if not (C.ROOT / C.product_page(slug).strip("/") / "index.html").exists():
             raise SystemExit(f"update page for {slug}: {C.product_page(slug)} is missing (run build_products first)")
-        C.write(f"update/{slug}/index.html", page(slug))
+        C.write(f"{update_path(slug)}index.html", page(slug))
 
 
 if __name__ == "__main__":

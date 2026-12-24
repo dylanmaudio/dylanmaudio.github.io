@@ -965,7 +965,7 @@ PRODUCTS = {
                      "Trigger 1.0.5 or later and Time Code Tool 1.1.5 or later &mdash; but the newest keys come with "
                      "the newest apps: Pilot Tone&rsquo;s Flip A/B and Signal Integrity need 1.2.0, for example. "
                      "Update to the current version of each (Console Bridge 1.5.0, Talk Light Trigger 1.4.0, Pilot Tone "
-                     "Trigger 1.4.0, Time Code Tool 1.5.0, Console Control 1.0.0, Console Recorder 1.0.0) and "
+                     f"Trigger 1.4.0, Time Code Tool 1.5.0, Console Control {CC_VERSION}, Console Recorder {CR_VERSION}) and "
                      "everything is there. If an app and the module ever "
                      "disagree, the connection&rsquo;s status says so &mdash; update whichever is older."),
                     ("Does Companion have to run on the same computer?",

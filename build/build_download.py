@@ -49,7 +49,7 @@ JS = (
 # 3A and 3B; STRATEGY: Downloads, 22 Dec 2026). Every other paid app gets the trial line.
 FREE_TIER = {
     "console-control": ("Without a key, a show holds up to five cues of each type, and every one is sent to "
-                        "your console in full."),
+                        "your console in full. A bigger show opens, edits and saves, and needs a licence to send."),
     "show-recorder": ("Without a key it records up to 8 tracks at a time, and everything else works in full: "
                       "playback, editing, the mixer, mastering and export."),
 }

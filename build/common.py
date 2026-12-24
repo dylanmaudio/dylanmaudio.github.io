@@ -61,7 +61,7 @@ LIST_NEWS_BOX = False
 # The launch's 1.0s (DEV: ROADMAP, 14 Dec 2026). "1.0.0" is the working number: it's
 # fixed when the builds are made, after the operator's EQ test, so a different number
 # is a one-line change here. Check both URLs anonymously before the launch push.
-CC_VERSION = "1.0.0"
+CC_VERSION = "1.0.1"
 CR_VERSION = "1.0.1"
 
 DOWNLOADS = {
@@ -389,7 +389,7 @@ PRODUCTS = {
             also="Or <b>$89 for a month</b>, which counts toward owning. The month starts when you first activate it.",
             lines=["Works with the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge.",
                    "Try it without a key: build a show with up to five cues of each type, every one sent to your "
-                   "console in full."],
+                   "console in full. A bigger show opens, edits and saves, and needs a licence to send."],
             buy=[("Buy Console Control", "console-control"), ("Buy a month", "console-control-month")],
             foot=("Mac, Apple Silicon and Intel. Paddle runs the checkout, so your receipt and card statement say "
                   "Paddle. Refunds within 30 days, or 14 on a month."),
@@ -492,7 +492,7 @@ PRODUCTS = {
                  "statement say Paddle. Refunds within 30 days, or 14 on a month."),
                 ("Can I try it first?",
                  "Yes, without a key: build a show with up to five cues of each type, every one sent to your "
-                 "console in full."),
+                 "console in full. A bigger show opens, edits and saves, and needs a licence to send."),
                 ("Which consoles does it work with?",
                  "The Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and "
                  "the Waves LV1, through the free Console Bridge. Tell me which desk you&rsquo;d like next, in the Discord or through the contact form."),

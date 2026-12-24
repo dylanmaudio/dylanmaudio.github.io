@@ -62,7 +62,7 @@ LIST_NEWS_BOX = False
 # fixed when the builds are made, after the operator's EQ test, so a different number
 # is a one-line change here. Check both URLs anonymously before the launch push.
 CC_VERSION = "1.0.0"
-CR_VERSION = "1.0.0"
+CR_VERSION = "1.0.1"
 
 DOWNLOADS = {
     # Console Control and Console Recorder 1.0, Mac only. Console Recorder keeps the

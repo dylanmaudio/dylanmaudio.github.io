@@ -925,9 +925,13 @@ PRODUCTS = {
                      "Companion can&rsquo;t stop the app or change Pilot Tone&rsquo;s failback mode. When an app "
                      "says no, its reason goes to Companion&rsquo;s log word for word. And if an app isn&rsquo;t "
                      "running, its keys stay put and say so when pressed."),
-                    ("Console Control, when it launches.",
-                     "The module is already built for Console Control, the show-automation app I&rsquo;m "
-                     "working on; it gets its own keys and presets the day it launches."),
+                    ("Console Control and Console Recorder: the show on keys.",
+                     "Console Control&rsquo;s presets follow its menus, one key per keyboard shortcut, with status "
+                     "tiles for timecode, transport, mode and output; in Show Mode, edits are refused with the "
+                     "app&rsquo;s own &ldquo;Locked in Show Mode.&rdquo; Console Recorder&rsquo;s keys cover record, "
+                     "stop, play and back to the start, markers, the dropout counter and its Master Out mute, and its "
+                     "take, time, dropouts and disk space come back as variables. On both, REC turns red while they "
+                     "record and PLAY green while they play."),
                     ("New app features appear by themselves.",
                      "Each app tells the module what controls it has. A feature added in an app update shows up "
                      "as actions, feedbacks and presets without a new version of the module."),
@@ -958,7 +962,8 @@ PRODUCTS = {
                      "Trigger 1.0.5 or later and Time Code Tool 1.1.5 or later &mdash; but the newest keys come with "
                      "the newest apps: Pilot Tone&rsquo;s Flip A/B and Signal Integrity need 1.2.0, for example. "
                      "Update to the current version of each (Console Bridge 1.5.0, Talk Light Trigger 1.4.0, Pilot Tone "
-                     "Trigger 1.4.0, Time Code Tool 1.5.0) and everything is there. If an app and the module ever "
+                     "Trigger 1.4.0, Time Code Tool 1.5.0, Console Control 1.0.0, Console Recorder 1.0.0) and "
+                     "everything is there. If an app and the module ever "
                      "disagree, the connection&rsquo;s status says so &mdash; update whichever is older."),
                     ("Does Companion have to run on the same computer?",
                      "Yes. The module talks to Console Bridge and the other apps on the computer they run on, so "

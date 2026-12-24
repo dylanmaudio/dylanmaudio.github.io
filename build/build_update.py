@@ -40,6 +40,16 @@ UPDATE_PATH = {"show-recorder": "console-recorder"}
 # The free-tier apps: one download for the free version and the full app, so the
 # lede speaks of a licence, not a trial; and what of theirs carries over.
 FREE_TIER = {"console-control": "shows", "show-recorder": "sessions"}
+# A line under the steps, for an update that takes something away from the free
+# version: someone decides here whether to update, maybe before a show, and What's
+# new is below the button (STRATEGY: Downloads, 24 Dec 2026; #690). Console
+# Recorder's 1.0.1 takes nothing away, so it has none.
+FREE_NOTE = {
+    "console-control": ("<b>On the free version?</b> From 1.0.1, a show with more than five cues of a type "
+                        "opens, edits and saves, and needs a licence to send."),
+}
+NOTE_CSS = ("  .note { margin:18px 0 0; font-size:0.95rem; color:var(--muted); max-width:62ch; }\n"
+            "  .note b { color:var(--text); font-weight:600; }\n")
 ORDERS = "/orders/"
 SUPPORT = "dylan@dylanmaudio.com"
 
@@ -157,6 +167,7 @@ __STEPS__
         <li>Quit __NAME__, then install the new one over it. Your __KEPT__ stay as they are.</li>
       </ol>
     </div>
+__NOTE__
 __WHATS_NEW__
     <div class="small">
 __HELP__      <p>Don&rsquo;t have __NAME__ yet? Get it from <a href="__PRODUCT__">its page</a>.</p>
@@ -257,7 +268,7 @@ def page(slug):
     hosted = C.download_page(slug)
     if hosted and slug in FREE_TIER:
         lede = ("The new version is a free download, whether you have a licence or use the free version. "
-                "<b>There&rsquo;s no need to buy again</b>, and your licence stays activated.")
+                "If you have a licence, <b>there&rsquo;s no need to buy again</b>, and it stays activated.")
         key_line = ""
     elif hosted:
         lede = (f"{name} is free, so just download the new version." if free else
@@ -276,7 +287,9 @@ def page(slug):
     desc = f"Download the newest {name}." if hosted else f"Get the newest {name} from the order you already have."
     seo = C.seo_head(update_path(slug), title, desc, image=f"assets/{p['icon']}", noindex=True)
     h1 = f"Get the newest {htmlmod.escape(name)}"
-    out = (HTML.replace("</style>", hue_css(p) + "</style>", 1)
+    # The note's style goes only on a page that has one: the download pages share HTML.
+    note_css = NOTE_CSS if slug in FREE_NOTE else ""
+    out = (HTML.replace("</style>", hue_css(p) + note_css + "</style>", 1)
                .replace("__TITLE__", title)
                .replace("__DESC__", desc)
                .replace("__SEO__", seo)
@@ -289,6 +302,7 @@ def page(slug):
                .replace("__KEPT__", f"{FREE_TIER[slug]} and settings" if slug in FREE_TIER else "settings")
                .replace("__HELP__", ("" if free else DL_HELP) if hosted else ORDER_HELP)
                .replace("__KEY_LINE__", key_line)
+               .replace("__NOTE__\n", f'    <p class="note">{FREE_NOTE[slug]}</p>\n' if slug in FREE_NOTE else "")
                .replace("__WHATS_NEW__", whats_new(slug, p))
                .replace("__SUPPORT__", SUPPORT)
                .replace("__SUBJECT__", f"{name}%20order")

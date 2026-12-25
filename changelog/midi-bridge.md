@@ -1,8 +1,8 @@
 # Changelog — MIDI Bridge (dLive)
 
-Customer-facing version history. Mirrors the Changelog section on the
-Lemon Squeezy product page — keep the two in sync (entries below are
-written to be copy/pasted there verbatim, minus this header).
+Customer-facing version history. The app's changelog on dylanmaudio.com
+(the product page's "What's new") is a verbatim copy of this file: keep
+the two in sync.
 
 One entry per PUBLIC release. The top entry is the release being
 prepared: until it ships, keep adding to it and keep its version in step
@@ -328,59 +328,8 @@ v1.5.0
   console Console Bridge was connected to. It now reads Live Monitor.
 - Fixed: if you opened the panel after MIDI had passed, MIDI ACTIVITY
   showed only the newest line. It now shows the last five.
-- Fixed since beta.1: on a WING with no show open, a scene recall from
-  a dylanmaudio app was accepted and did nothing. It's now
-  refused, with the reason: open a show on the WING first.
-- Fixed since beta.1: on a WING, a restart that took less than about
-  15 seconds could pass with Console Bridge still showing Connected.
-  The bridge now checks the WING every second for a short while after
-  the WING closes its connection, so a restart shows within about ten
-  seconds.
-- Fixed since beta.1: on an SQ whose MIDI channel wasn't the one set
-  in Console Bridge (a show load can move it), a change from a
-  dylanmaudio app in the first seconds after connecting went out on
-  the set channel. It was reported done, and the SQ never acted on it.
-  The bridge now holds such a change until the SQ has answered on its
-  own channel, and the dylanmaudio apps send it again.
-- Fixed since beta.1: on an SQ, Console Bridge never kept a send's
-  level, so the dylanmaudio apps couldn't read one back. It was lost
-  whether it was read from the desk, moved at the desk, or set by an
-  app. The bridge now keeps each send's level as the SQ reports it or
-  as it's set.
-- Fixed since beta.1: on a DiGiCo, after the snapshot in use was
-  deleted, Console Bridge still named it as the current snapshot to an
-  app that asked. When the console reports no current snapshot (seen
-  after deleting the one in use), the bridge now reports none until
-  the next recall.
-- Fixed since beta.1: the Connection section for a dLive or an SQ no
-  longer leaves a gap under the IP address.
-- Fixed since beta.1: on a DiGiCo SD, another program on the Mac
-  holding the port Console Bridge listens on, for this computer only,
-  went unnoticed. The status line now names it, as it does any other
-  program holding that port.
-- Fixed since beta.2: on a WING, something Console Bridge didn't
-  expect in the desk's own session (from other firmware, say) ended
-  that session until the bridge was quit, and the WING's names, DCA
-  moves, scene reports and user keys stopped reaching the apps. The
-  bridge now logs it and opens the session again. The names session on
-  an SQ or a Qu does the same.
-- Fixed since beta.3: if your DAW picked another fader, or a scene in
-  another bank, while the console was away, its next move or recall once
-  the console was back went to the fader or bank from before. It now goes
-  where the DAW meant. A recall from the DAW also keeps its bank when
-  Companion or an app recalls a scene at the same moment.
-- Fixed since beta.3: a console address with a slip in it, such as two
-  dots together, left Console Bridge showing Connecting for ever. The
-  bridge now stops and says it can't connect, and the Connection
-  section won't save an address like that. One saved before now shows
-  in the Connection section as it was typed, not as the default
-  address, and Start says what's wrong with it.
-- Fixed since beta.7, on the Mac: Stop Bridge while Console Bridge was
-  still connecting to the console could leave it connected while it
-  showed stopped, sending your DAW's MIDI to the console. A connection
-  that opens after Stop is now closed, and Start connects again.
-  Rarely, Start after Stop didn't connect at all, and Console Bridge
-  stayed stopped until Restart Bridge. It now always connects again.
+- Fixed: a recall from the DAW keeps its bank when Companion or an app
+  recalls a scene at the same moment.
 - Fixed: Stop Bridge changed only once Console Bridge had finished
   stopping, so a Stop that had worked could still look running, and a
   second click a moment later started Console Bridge again, dropping

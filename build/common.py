@@ -1096,7 +1096,7 @@ PRODUCTS = {
                      "On the Mac, MIDI ports that Reaper, Logic, Ableton Live or any MIDI app can use straight away, "
                      "no drivers. A new install names them &ldquo;Console Bridge&rdquo; and &ldquo;Console Bridge "
                      "Return&rdquo;; a setup from before keeps &ldquo;MIDI Bridge&rdquo; (or &ldquo;dLive "
-                     "Bridge&rdquo;), so your DAW sessions still find them. On Windows, two ports made in the free "
+                     "Bridge&rdquo;), so your DAW sessions still find them. On Windows, two ports made in "
                      "loopMIDI do the same job. On a dLive, fader moves made on the desk come back complete through "
                      "the Return port, so automation records what the engineer actually did. The Avantis, SQ and Qu "
                      "take your DAW&rsquo;s MIDI as it is, unmapped, so a session built for a dLive won&rsquo;t carry "
@@ -1155,9 +1155,9 @@ PRODUCTS = {
                     ("Windows? Intel Macs?",
                      "Both. Console Bridge runs on Windows 10 and 11 (64-bit), and on Apple Silicon and Intel Macs "
                      "with macOS 11 or later &mdash; one free download for each. On Windows, a DAW connects "
-                     "through two ports you make in the free <a href=\"https://www.tobias-erichsen.de/software/"
-                     "loopmidi.html\" target=\"_blank\" rel=\"noopener\">loopMIDI</a> (the Quick Reference "
-                     "shows how); Bitfocus Companion works without them. Talk Light Trigger and Pilot Tone Trigger "
+                     "through two ports you make in <a href=\"https://www.tobias-erichsen.de/software/"
+                     "loopmidi.html\" target=\"_blank\" rel=\"noopener\">loopMIDI</a>, a separate app by Tobias Erichsen that&rsquo;s free for private, non-commercial use (the Quick "
+                     "Reference shows how); Bitfocus Companion works without them. Talk Light Trigger and Pilot Tone Trigger "
                      "run on Windows too, through it, and so does Time Code Tool."),
                     ("Does it phone home?",
                      "No analytics, no telemetry. Check for updates runs only when you press it. There&rsquo;s no "
@@ -1558,7 +1558,7 @@ PRODUCTS = {
                      "An optional virtual audio device carries LTC in and out, and virtual MIDI ports carry "
                      "MTC in and out. No loopback cables, no separate routing utility. (The virtual audio "
                      "device needs macOS 13 or later. On Windows there isn&rsquo;t one, and MTC goes through "
-                     "ports you make in the free loopMIDI.)"),
+                     "ports you make in loopMIDI.)"),
                     ("Stream Deck control.",
                      "Transport, mode, inputs and outputs and the generator on Bitfocus Companion keys, and a "
                      "four-key HH MM SS FF readout &mdash; green while locked, amber in freewheel. With the "
@@ -1601,9 +1601,9 @@ PRODUCTS = {
                      "Both. Time Code Tool runs on Windows 10 and 11 (64-bit), in the system tray, and on Apple "
                      "Silicon and Intel Macs with macOS 11 or later. On Windows it reads and generates LTC and MTC "
                      "as on the Mac, on any audio interface or Dante Virtual Soundcard channel; there&rsquo;s no "
-                     "Time Code Tool LTC device, and the MTC ports are ones you make in the free <a "
+                     "Time Code Tool LTC device, and the MTC ports are ones you make in <a "
                      "href=\"https://www.tobias-erichsen.de/software/loopmidi.html\" target=\"_blank\" "
-                     "rel=\"noopener\">loopMIDI</a> (the Quick Reference shows how). A licence&rsquo;s two "
+                     "rel=\"noopener\">loopMIDI</a>, a separate app by Tobias Erichsen that&rsquo;s free for private, non-commercial use (the Quick Reference shows how). A licence&rsquo;s two "
                      "activations can be on a Mac or a PC."),
                     ("Does it phone home?",
                      "No analytics, no telemetry. Activating the licence is the only network call, and a "

@@ -1156,8 +1156,9 @@ PRODUCTS = {
                      "Both. Console Bridge runs on Windows 10 and 11 (64-bit), and on Apple Silicon and Intel Macs "
                      "with macOS 11 or later &mdash; one free download for each. On Windows, a DAW connects "
                      "through two ports you make in <a href=\"https://www.tobias-erichsen.de/software/"
-                     "loopmidi.html\" target=\"_blank\" rel=\"noopener\">loopMIDI</a>, a separate app by Tobias Erichsen that&rsquo;s free for private, non-commercial use (the Quick "
-                     "Reference shows how); Bitfocus Companion works without them. Talk Light Trigger and Pilot Tone Trigger "
+                     "loopmidi.html\" target=\"_blank\" rel=\"noopener\">loopMIDI</a> (the Quick Reference "
+                     "shows how). It&rsquo;s a separate app by Tobias Erichsen, free for private, non-commercial use. If you&rsquo;d use it for paid work, he asks you to email him. "
+                     "Bitfocus Companion works without the ports. Talk Light Trigger and Pilot Tone Trigger "
                      "run on Windows too, through it, and so does Time Code Tool."),
                     ("Does it phone home?",
                      "No analytics, no telemetry. Check for updates runs only when you press it. There&rsquo;s no "
@@ -1603,7 +1604,8 @@ PRODUCTS = {
                      "as on the Mac, on any audio interface or Dante Virtual Soundcard channel; there&rsquo;s no "
                      "Time Code Tool LTC device, and the MTC ports are ones you make in <a "
                      "href=\"https://www.tobias-erichsen.de/software/loopmidi.html\" target=\"_blank\" "
-                     "rel=\"noopener\">loopMIDI</a>, a separate app by Tobias Erichsen that&rsquo;s free for private, non-commercial use (the Quick Reference shows how). A licence&rsquo;s two "
+                     "rel=\"noopener\">loopMIDI</a> (the Quick Reference shows how). "
+                     "It&rsquo;s a separate app by Tobias Erichsen, free for private, non-commercial use. If you&rsquo;d use it for paid work, he asks you to email him. A licence&rsquo;s two "
                      "activations can be on a Mac or a PC."),
                     ("Does it phone home?",
                      "No analytics, no telemetry. Activating the licence is the only network call, and a "

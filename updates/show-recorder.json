@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
-  "url": "https://dylanmaudio.com/products/console-recorder/",
-  "released": "2026-12-18",
-  "notes": "Console Recorder 1.0: records every channel of your console and plays the show back to it, on Apple Silicon and Intel Macs (macOS 11 or later).",
+  "version": "1.0.1",
+  "url": "https://dylanmaudio.com/update/console-recorder/",
+  "released": "2026-12-25",
+  "notes": "Fixed: the Ambient Bus's EQ button opens its EQ again.",
   "app": "Console Recorder",
   "slug": "show-recorder"
 }

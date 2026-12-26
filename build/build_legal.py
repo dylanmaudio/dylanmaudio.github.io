@@ -114,7 +114,7 @@ def page(body, title, description):
 
 def build():
     for path, body, title, description in PAGES:
-        C.write(path, C.inject_analytics(page(body, title, description)))
+        C.write(path, C.with_utm(C.inject_analytics(page(body, title, description))))
 
 
 if __name__ == "__main__":

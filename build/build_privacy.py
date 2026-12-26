@@ -12,7 +12,7 @@ two standalone pages can't drift apart.
 import common as C
 import build_404 as NF
 
-UPDATED = "24 December 2026"   # the old Lemon Squeezy store in the past tense; no betas or Get notified (site audit, 24 Dec)
+UPDATED = "26 December 2026"   # campaign tags kept from page to page (MARKETING MANAGER, 26 Dec); 24 Dec: the old store in the past tense, no betas or Get notified (site audit)
 
 # Sign-ups: today's text (Lemon Squeezy) until the site's own form is switched
 # on (C.LIST_ENDPOINT); then the text below, dated C.LIST_SINCE. Keep it true
@@ -46,7 +46,7 @@ BODY = r"""
       <li><strong>No cookies, no ad or tracking tags,</strong> and nothing stored in your browser to follow you around.</li>
       <li><strong>Visitor counts</strong> come from Cloudflare Web Analytics, which is cookieless and doesn&rsquo;t identify you.</li>
       <li><strong>Hosting:</strong> the site is served by GitHub Pages; GitHub keeps standard server logs, including IP addresses, for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>).</li>
-__DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, or with the sign-up you send, so the order or sign-up records which post or ad worked. Nothing is saved on your device.</li>
+__DOWNLOADS__      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site keeps that tag in the web address as you move between its pages. It passes the tag to the store link you click, or with the sign-up you send, so the order or sign-up records which post or ad worked. Nothing is saved on your device.</li>
       <li><strong>Videos</strong> are embedded in YouTube&rsquo;s privacy-enhanced mode (youtube-nocookie.com), which doesn&rsquo;t set cookies until you press play.</li>
       <li><strong>The contact form</strong> sends your name, email and message to me through Web3Forms. I use them to reply, and for nothing else.</li>
       <li><strong>Find my key</strong> sends the email address you type to my licence service. If that address has keys, the service emails them to it through Resend (resend.com). To limit abuse, it keeps a one-way hash of the address and of your IP address, and deletes it after about a day.</li>
@@ -171,7 +171,7 @@ def build():
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL)
               )
-    C.write("privacy/index.html", C.inject_analytics(out))
+    C.write("privacy/index.html", C.with_utm(C.inject_analytics(out)))
 
 
 if __name__ == "__main__":

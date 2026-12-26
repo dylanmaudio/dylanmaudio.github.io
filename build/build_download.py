@@ -173,11 +173,11 @@ def build():
     for slug in C.BETAS:
         if slug in C.BETA_ENDED:   # a redirect to its 1.0 download page now (build_redirects)
             continue
-        C.write(C.beta_download_page(slug).lstrip("/") + "index.html", beta_page(slug))
+        C.write(C.beta_download_page(slug).lstrip("/") + "index.html", C.with_utm(beta_page(slug)))
     for slug in C.DOWNLOADS:
         if slug not in C.PRODUCTS:
             raise SystemExit(f"download page for {slug}: not in common.PRODUCTS")
-        C.write(f"download/{C.page_slug(slug)}/index.html", page(slug))
+        C.write(f"download/{C.page_slug(slug)}/index.html", C.with_utm(page(slug)))
 
 
 if __name__ == "__main__":

@@ -125,9 +125,9 @@ HTML = r"""<!DOCTYPE html>
   <img class="logo-mark" src="/assets/logo.png" alt="" width="44" height="44">
   <p class="kicker">Redirecting</p>
   <p>Taking you to __LABEL__.<br>
-  Not moving? <a href="__DEST__" rel="noopener">Open it here</a>.</p>
+  Not moving? <a id="go" href="__DEST__" rel="noopener">Open it here</a>.</p>
 </main>
-<script>location.replace("__DEST__");</script>
+<script>__GO__</script>
 </body>
 </html>
 """
@@ -145,11 +145,26 @@ def check_internal(dest: str):
         raise SystemExit(f"redirect anchor missing: {dest} (no id=\"{frag}\" in {target.name})")
 
 
+def go_js(dest: str) -> str:
+    """The bounce. To one of our own pages it passes the page's campaign tags on
+    (common.UTM_KEYS, the keys UTM_PASS_JS carries), so a tagged /cr link lands on
+    a tagged page (MARKETING MANAGER, 26 Dec 2026). To an outside address (the
+    Discord, the store's orders) it passes nothing."""
+    if not dest.startswith("/"):
+        return f'location.replace("{dest}");'
+    keys = ",".join(f"'{k}'" for k in C.UTM_KEYS)
+    return ('(function(){var d="' + dest + '";try{var q=new URLSearchParams(location.search),'
+            'u=new URL(d,location.href),n=0;[' + keys + '].forEach(function(k){var v=q.get(k);'
+            'if(v){u.searchParams.set(k,v.slice(0,100));n++;}});if(n){d=u.pathname+u.search+u.hash;'
+            'document.getElementById("go").href=d;}}catch(e){}location.replace(d);})();')
+
+
 def build():
     for slug, (dest, label) in REDIRECTS.items():
         if dest.startswith("/"):
             check_internal(dest)
-        html = (HTML.replace("__DEST__", dest).replace("__LABEL__", label))
+        html = (HTML.replace("__GO__", go_js(dest))
+                    .replace("__DEST__", dest).replace("__LABEL__", label))
         C.write(f"{slug}/index.html", html)
 
 

@@ -130,7 +130,7 @@ def build():
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL)
               )
-    C.write("pricing/index.html", C.inject_analytics(out))
+    C.write("pricing/index.html", C.with_utm(C.inject_analytics(out)))
 
 
 if __name__ == "__main__":

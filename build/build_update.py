@@ -324,7 +324,7 @@ def build():
             raise SystemExit(f"update page for {slug}: updates/{slug}.json is missing")
         if not (C.ROOT / C.product_page(slug).strip("/") / "index.html").exists():
             raise SystemExit(f"update page for {slug}: {C.product_page(slug)} is missing (run build_products first)")
-        C.write(f"{update_path(slug)}index.html", page(slug))
+        C.write(f"{update_path(slug)}index.html", C.with_utm(page(slug)))
 
 
 if __name__ == "__main__":

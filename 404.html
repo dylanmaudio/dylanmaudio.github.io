@@ -139,5 +139,6 @@
 <script>(function(){var p=document.getElementById('nf-path');if(!p)return;
 p.querySelector('span').textContent=location.pathname;p.hidden=false;})();</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d20d574500344548bef2df8dba76b57d"}'></script>
+<script>(function(){try{var q=new URLSearchParams(location.search),keys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'],got=[];keys.forEach(function(k){var v=q.get(k);if(v){got.push([k,v.slice(0,100)]);}});if(!got.length)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href'),u;if(!h||h.charAt(0)==='#')return;try{u=new URL(a.href);}catch(e){return;}if(h.indexOf('https://store.dylanmaudio.com/checkout/')===0||h.indexOf('https://licence.dylanmaudio.com/buy/')===0){var ls=u.origin==='https://store.dylanmaudio.com';got.forEach(function(kv){u.searchParams.set(ls?'checkout[custom]['+kv[0]+']':kv[0],kv[1]);});a.href=u.toString();return;}if(u.origin!==location.origin||a.hasAttribute('download'))return;var seg=u.pathname.split('/').pop();if(seg.indexOf('.')>=0&&!/\.html?$/i.test(seg))return;if(u.pathname===location.pathname&&u.hash)return;got.forEach(function(kv){u.searchParams.set(kv[0],kv[1]);});a.href=u.toString();});}catch(e){}})();</script>
 </body>
 </html>

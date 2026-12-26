@@ -148,7 +148,7 @@ def build():
               .replace("__DISCORD_SVG__", C.DISCORD_SVG)
               .replace("__STORE_URL__", C.STORE_URL))
     assert "__" not in out.replace("__proto__", ""), "an unreplaced token"
-    C.write("find-my-key/index.html", C.inject_analytics(out))
+    C.write("find-my-key/index.html", C.with_utm(C.inject_analytics(out)))
 
 
 if __name__ == "__main__":

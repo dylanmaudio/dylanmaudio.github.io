@@ -1680,15 +1680,37 @@ SALE_GUARD_JS = (
 # Links to the licence service's /buy/<slug> get the tags as plain utm_* /
 # gclid instead: that route reads them and puts them on whichever checkout
 # it sends the buyer to (services/licence-worker/README.md, apps repo).
+# Links to the site's own pages carry them too, in the address, so a visitor
+# who lands on one page from an ad and clicks through to another still buys
+# or signs up tagged (MARKETING MANAGER, 26 Dec 2026). Left alone: "#" links,
+# same-page anchors, files (a .pdf, .dmg, .png …), links marked download, and
+# every other outside link. Only UTM_KEYS — never fbclid, which identifies a
+# click, not a campaign; the privacy page promises campaign tags only.
+# with_utm() puts it on a page that doesn't build it in; build_redirects passes
+# the same keys on to a site destination.
+UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid")
+_UTM_KEYS_JS = "[" + ",".join(f"'{k}'" for k in UTM_KEYS) + "]"
 UTM_PASS_JS = (
-    "(function(){try{var q=new URLSearchParams(location.search),keys=['utm_source','utm_medium',"
-    "'utm_campaign','utm_term','utm_content','gclid'],got=[];keys.forEach(function(k){var v=q.get(k);"
-    "if(v){got.push([k,v.slice(0,100)]);}});if(!got.length)return;"
-    "document.querySelectorAll('a[href^=\"" + STORE_URL + "/checkout/\"],a[href^=\"" + LICENCE_URL + "/buy/\"]')"
-    ".forEach(function(a){var u=new URL(a.href),ls=u.origin==='" + STORE_URL + "';"
+    "(function(){try{var q=new URLSearchParams(location.search),keys=" + _UTM_KEYS_JS + ",got=[];"
+    "keys.forEach(function(k){var v=q.get(k);if(v){got.push([k,v.slice(0,100)]);}});if(!got.length)return;"
+    "document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href'),u;"
+    "if(!h||h.charAt(0)==='#')return;try{u=new URL(a.href);}catch(e){return;}"
+    "if(h.indexOf('" + STORE_URL + "/checkout/')===0||h.indexOf('" + LICENCE_URL + "/buy/')===0){"
+    "var ls=u.origin==='" + STORE_URL + "';"
     "got.forEach(function(kv){u.searchParams.set(ls?'checkout[custom]['+kv[0]+']':kv[0],kv[1]);});"
-    "a.href=u.toString();});}catch(e){}})();"
+    "a.href=u.toString();return;}"
+    "if(u.origin!==location.origin||a.hasAttribute('download'))return;"
+    "var seg=u.pathname.split('/').pop();if(seg.indexOf('.')>=0&&!/\\.html?$/i.test(seg))return;"
+    "if(u.pathname===location.pathname&&u.hash)return;"
+    "got.forEach(function(kv){u.searchParams.set(kv[0],kv[1]);});a.href=u.toString();});}catch(e){}})();"
 )
+
+
+def with_utm(html_str: str) -> str:
+    """Add UTM_PASS_JS before </body>, unless the page already carries it."""
+    if UTM_PASS_JS in html_str:
+        return html_str
+    return html_str.replace("</body>", "<script>" + UTM_PASS_JS + "</script>\n</body>", 1)
 
 
 def abs_url(path: str) -> str:

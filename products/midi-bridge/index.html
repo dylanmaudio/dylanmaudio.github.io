@@ -31,8 +31,8 @@
   <img class="logo-mark" src="/assets/logo.png" alt="" width="44" height="44">
   <p class="kicker">Redirecting</p>
   <p>Taking you to Console Bridge.<br>
-  Not moving? <a href="/products/console-bridge/" rel="noopener">Open it here</a>.</p>
+  Not moving? <a id="go" href="/products/console-bridge/" rel="noopener">Open it here</a>.</p>
 </main>
-<script>location.replace("/products/console-bridge/");</script>
+<script>(function(){var d="/products/console-bridge/";try{var q=new URLSearchParams(location.search),u=new URL(d,location.href),n=0;['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'].forEach(function(k){var v=q.get(k);if(v){u.searchParams.set(k,v.slice(0,100));n++;}});if(n){d=u.pathname+u.search+u.hash;document.getElementById("go").href=d;}}catch(e){}location.replace(d);})();</script>
 </body>
 </html>

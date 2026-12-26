@@ -121,7 +121,7 @@
     <div class="kicker"><span class="tick">//</span>&nbsp; Privacy</div>
     <h1>Privacy</h1>
     <p class="lede">Short version: this website sets no cookies and runs no ad tags. When you buy, the store that sells it to you takes your details and payment. The apps send nothing about how you use them.</p>
-    <p class="upd">Updated 24 December 2026</p>
+    <p class="upd">Updated 26 December 2026</p>
 
     <h2>This website</h2>
     <ul>
@@ -129,7 +129,7 @@
       <li><strong>Visitor counts</strong> come from Cloudflare Web Analytics, which is cookieless and doesn&rsquo;t identify you.</li>
       <li><strong>Hosting:</strong> the site is served by GitHub Pages; GitHub keeps standard server logs, including IP addresses, for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>).</li>
       <li><strong>Downloads:</strong> the app files are served from GitHub (github.com/dylanmaudio/downloads), which sees your IP address when you download, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s own privacy statement</a>.</li>
-      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site passes that tag to the store link you click, or with the sign-up you send, so the order or sign-up records which post or ad worked. Nothing is saved on your device.</li>
+      <li><strong>Where you came from:</strong> if you arrive from a post, an email or an ad whose link carries a campaign tag (<code>utm_source</code> and the like), the site keeps that tag in the web address as you move between its pages. It passes the tag to the store link you click, or with the sign-up you send, so the order or sign-up records which post or ad worked. Nothing is saved on your device.</li>
       <li><strong>Videos</strong> are embedded in YouTube&rsquo;s privacy-enhanced mode (youtube-nocookie.com), which doesn&rsquo;t set cookies until you press play.</li>
       <li><strong>The contact form</strong> sends your name, email and message to me through Web3Forms. I use them to reply, and for nothing else.</li>
       <li><strong>Find my key</strong> sends the email address you type to my licence service. If that address has keys, the service emails them to it through Resend (resend.com). To limit abuse, it keeps a one-way hash of the address and of your IP address, and deletes it after about a day.</li>
@@ -173,5 +173,6 @@
   </div>
 </footer>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d20d574500344548bef2df8dba76b57d"}'></script>
+<script>(function(){try{var q=new URLSearchParams(location.search),keys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'],got=[];keys.forEach(function(k){var v=q.get(k);if(v){got.push([k,v.slice(0,100)]);}});if(!got.length)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href'),u;if(!h||h.charAt(0)==='#')return;try{u=new URL(a.href);}catch(e){return;}if(h.indexOf('https://store.dylanmaudio.com/checkout/')===0||h.indexOf('https://licence.dylanmaudio.com/buy/')===0){var ls=u.origin==='https://store.dylanmaudio.com';got.forEach(function(kv){u.searchParams.set(ls?'checkout[custom]['+kv[0]+']':kv[0],kv[1]);});a.href=u.toString();return;}if(u.origin!==location.origin||a.hasAttribute('download'))return;var seg=u.pathname.split('/').pop();if(seg.indexOf('.')>=0&&!/\.html?$/i.test(seg))return;if(u.pathname===location.pathname&&u.hash)return;got.forEach(function(kv){u.searchParams.set(kv[0],kv[1]);});a.href=u.toString();});}catch(e){}})();</script>
 </body>
 </html>

@@ -95,6 +95,13 @@ CSS = """
     border:1px solid color-mix(in srgb,var(--amber) 38%,var(--border));background:rgba(232,158,60,0.09);border-radius:999px;padding:4px 10px;}
   .p-tagline{margin:24px 0 0;max-width:56ch;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;color:var(--text);}
   .p-cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .p-price{margin:20px 0 0;max-width:60ch;font-size:1rem;line-height:1.5;color:var(--muted);}
+  .p-price + .p-cta-row{margin-top:20px;}
+  .p-cta-touch{display:none;}
+  @media (hover:none) and (pointer:coarse){ .p-cta-desk{display:none;} .p-cta-touch{display:flex;} }
+  /* phones: the hero starts nearer the header, so the price and the first button sit
+     in an in-app browser's first screen (MARKETING MANAGER, 26 Dec 2026) */
+  @media (max-width:640px){ .p-hero{padding-top:0;} .p-hero-inner{padding-top:24px;} }
   /* video */
   .video-wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
   .video-line{margin:16px auto 0;text-align:center;color:var(--muted);font-size:15px;max-width:60ch;}
@@ -491,7 +498,7 @@ SIGNUP_BTN = {"free": "Download &mdash; Free", "trial": "Download the free trial
 def launch_check(slug, p):
     """A launch app (Console Control, Console Recorder) needs its checkout links and
     hosted files before its page can build: no guessed links, no dead Download."""
-    for _, key in p["launch"]["buy"]:
+    for _, key, _price in p["launch"]["buy"]:
         if not C.CHECKOUT.get(key):
             raise SystemExit(f"build_products: {slug} buys through CHECKOUT[{key!r}], which isn't set")
     if slug not in C.DOWNLOADS:
@@ -512,9 +519,27 @@ def launch_ctas(slug, p, discord_label):
     arw = ' <span class="arw">&rarr;</span>'
     out = "".join(f'<a href="{C.CHECKOUT[key]}"{tgt(C.CHECKOUT[key])} class="btn {"btn-primary" if i == 0 else "btn-ghost"}">{label}'
                   f'{arw if i == 0 else ""}</a>'
-                  for i, (label, key) in enumerate(L["buy"]))
+                  for i, (label, key, _price) in enumerate(L["buy"]))
     out += launch_download(slug, p)
     return out + f'<a href="{C.DISCORD_URL}" class="btn btn-discord" target="_blank" rel="noopener">{C.DISCORD_SVG} {discord_label}</a>'
+
+
+def launch_hero(slug, p):
+    """The top of a launch app's page (the copy bank's "The top of each product page",
+    MARKETING MANAGER, 26 Dec 2026): the price line above the buttons, at every size.
+    Computers keep today's row. Phones and tablets (a coarse pointer, no hover) get
+    "Email me the Mac download" first, opening the same sign-up form, then Buy with
+    its price; no Get help there, since the Discord is in the header and by the buy box."""
+    L = p["launch"]
+    desk = f'<div class="p-cta-row p-cta-desk">{launch_ctas(slug, p, "Get help")}</div>'
+    if not signup_kind(slug, p):
+        return f'<p class="p-price">{L["hero"]}</p>\n    ' + desk.replace(" p-cta-desk", "")
+    touch = ('<button type="button" class="btn btn-primary" data-signup>Email me the Mac download '
+             '<span class="arw">&rarr;</span></button>')
+    touch += "".join(f'<a href="{C.CHECKOUT[key]}"{tgt(C.CHECKOUT[key])} class="btn btn-ghost">{label} &mdash; {price}</a>'
+                     for label, key, price in L["buy"])
+    return (f'<p class="p-price">{L["hero"]}</p>\n    {desk}\n'
+            f'    <div class="p-cta-row p-cta-touch">{touch}</div>')
 
 
 def launch_band(slug, p):
@@ -582,9 +607,14 @@ def signup_dialog(slug, p, kind=None, dl=None):
         dl = dl or C.DOWNLOADS.get(slug) or {}
         links = "".join(f'<a class="btn btn-ghost" data-os="{k}" href="{dl[k]}">Download for {lbl}</a>'
                         for k, lbl in (("mac", "Mac"), ("win", "Windows")) if dl.get(k))
-        done = ((f"Your download should start now. The link is in your inbox too, at <b></b>."
-                 f'<span class="su-dl">{links}</span>') if links else
-                f"Check your inbox: the download link is on its way to <b></b>.")
+        # A phone or tablet, or a computer with no file for it, downloads nothing: the
+        # inbox line, with where to open it (the copy bank, MARKETING MANAGER 26 Dec 2026).
+        away = ("Check your inbox: the download link is on its way to <b></b>. "
+                + ("Open it on the Mac or Windows PC you&rsquo;ll use it on." if dl.get("win") else
+                   "Open it on your Mac." if dl.get("mac") else ""))
+        done = ((f'<span class="su-here">Your download should start now. The link is in your inbox too, at <b></b>.'
+                 f'<span class="su-dl">{links}</span></span><span class="su-away" hidden>{away.strip()}</span>')
+                if links else "Check your inbox: the download link is on its way to <b></b>.")
     news = ('<label class="su-news"><input type="checkbox" name="news"> <span data-consent>Also send me update '
             'and launch news. Unsubscribe any time.</span></label>') if box else ""
     return (f'<dialog class="su" id="signup" aria-labelledby="su-h" data-kind="{kind}" data-product="{slug}">'
@@ -666,9 +696,16 @@ SIGNUP_JS = r"""(function(){
       fetch('__LIST_ENDPOINT__',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
         .then(function(r){
           if(r.ok){
-            f.hidden=true; done.hidden=false; done.querySelector('b').textContent=email;
-            var a=done.querySelector(/Windows/.test(navigator.userAgent)?'[data-os=win]':'[data-os=mac]');
-            if(a) location.href=a.href;
+            f.hidden=true; done.hidden=false;
+            [].forEach.call(done.querySelectorAll('b'),function(b){ b.textContent=email; });
+            // Only a computer that can run the file starts it: Windows, or a Mac that isn't an
+            // iPad (whose browser calls itself a Mac, so check for touch). Anything else, a
+            // phone included, gets the inbox line and no buttons.
+            var ua=navigator.userAgent, os=/Windows NT/.test(ua)?'win':
+                (/Macintosh/.test(ua)&&!(navigator.maxTouchPoints>1))?'mac':'';
+            var a=os&&done.querySelector('[data-os='+os+']'), here=done.querySelector('.su-here'), away=done.querySelector('.su-away');
+            if(a){ location.href=a.href; }
+            else if(here&&away){ here.hidden=true; away.hidden=false; }
             return;
           }
           go.disabled=false;
@@ -1007,7 +1044,7 @@ def build_page(slug, p):
     </div>
     <p class="p-tagline">{p['tagline']}</p>
     {sale_banner}
-    <div class="p-cta-row">{hero_cta(p, slug)}{manual_btn}</div>
+    {launch_hero(slug, p) if p.get("launch") else f'<div class="p-cta-row">{hero_cta(p, slug)}{manual_btn}</div>'}
   </div>
 </section>
 

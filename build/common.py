@@ -330,7 +330,10 @@ CHECKOUT = {
     # the prices itself at 2027-02-01 12:00 UTC: Console Control to $279, and the
     # bundle's link to /products/console-control/. The links stay as they are, but the
     # site's words don't: on Mon 1 Feb "$199 until 31 January, then $279" becomes "$279"
-    # (Console Control's launch dict: price, card; its FAQ and seo_desc) and
+    # (Console Control's launch dict: price, card; its FAQ and seo_desc), the hero line
+    # becomes "Try it free, with up to five cues of each type. $279, or $89 for a month.
+    # For Mac." and its buy price "$199" becomes "$279" (the touch row's "Buy Console
+    # Control — $279"; the copy bank, "The top of each product page"), and
     # LAUNCH_BUNDLE comes out (MARKETING MANAGER's back-plan, 1 Feb 2027).
     "console-control": f"{LICENCE_URL}/buy/console-control",
     "console-control-month": f"{LICENCE_URL}/buy/console-control-month",
@@ -390,7 +393,11 @@ PRODUCTS = {
             lines=["Works with the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, through the free Console Bridge.",
                    "Try it without a key: build a show with up to five cues of each type, every one sent to your "
                    "console in full. A bigger show opens, edits and saves, and needs a licence to send."],
-            buy=[("Buy Console Control", "console-control"), ("Buy a month", "console-control-month")],
+            buy=[("Buy Console Control", "console-control", "$199"), ("Buy a month", "console-control-month", "$89")],
+            # The line above the hero's buttons, and the touch row's "Email me the Mac download" (the
+            # copy bank's "The top of each product page", MARKETING MANAGER, 26 Dec 2026).
+            hero=("Try it free, with up to five cues of each type. $199 until 31 January, then $279, "
+                  "or $89 for a month. For Mac."),
             foot=("Mac, Apple Silicon and Intel. Paddle runs the checkout, so your receipt and card statement say "
                   "Paddle. Refunds within 30 days, or 14 on a month."),
             card="$199 until 31 January, then $279"),
@@ -542,7 +549,8 @@ PRODUCTS = {
             price="<b>$39</b>, and every later version is free.",
             lines=["Without a key it records up to 8 tracks, and everything else works in full: playback, editing, "
                    "the mixer, mastering and export."],
-            buy=[("Buy Console Recorder", "console-recorder")],
+            buy=[("Buy Console Recorder", "console-recorder", "$39")],
+            hero="Record up to 8 tracks free, with no key. $39 for more, and every later version is free. For Mac.",
             foot=("Mac, Apple Silicon and Intel. Paddle runs the checkout, so your receipt and card statement say "
                   "Paddle. Refunds within 30 days."),
             card="$39"),

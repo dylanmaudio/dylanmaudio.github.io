@@ -88,6 +88,13 @@
     border:1px solid color-mix(in srgb,var(--amber) 38%,var(--border));background:rgba(232,158,60,0.09);border-radius:999px;padding:4px 10px;}
   .p-tagline{margin:24px 0 0;max-width:56ch;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;color:var(--text);}
   .p-cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .p-price{margin:20px 0 0;max-width:60ch;font-size:1rem;line-height:1.5;color:var(--muted);}
+  .p-price + .p-cta-row{margin-top:20px;}
+  .p-cta-touch{display:none;}
+  @media (hover:none) and (pointer:coarse){ .p-cta-desk{display:none;} .p-cta-touch{display:flex;} }
+  /* phones: the hero starts nearer the header, so the price and the first button sit
+     in an in-app browser's first screen (MARKETING MANAGER, 26 Dec 2026) */
+  @media (max-width:640px){ .p-hero{padding-top:0;} .p-hero-inner{padding-top:24px;} }
   /* video */
   .video-wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
   .video-line{margin:16px auto 0;text-align:center;color:var(--muted);font-size:15px;max-width:60ch;}

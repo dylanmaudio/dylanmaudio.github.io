@@ -1,8 +1,8 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "url": "https://dylanmaudio.com/products/console-control/",
-  "released": "2026-12-25",
-  "notes": "Changed: without a licence, a show with more than five cues of a type now opens with output off.",
+  "released": "2026-12-27",
+  "notes": "Fixed: in a 29.97 drop-frame show, a timecode in a box was read as later than it said, by about 3.6 seconds for every hour of timecode.",
   "app": "Console Control",
   "slug": "console-control",
   "channel": "beta"

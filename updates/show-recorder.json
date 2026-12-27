@@ -1,8 +1,8 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "url": "https://dylanmaudio.com/update/console-recorder/",
-  "released": "2026-12-25",
-  "notes": "Fixed: the Ambient Bus's EQ button opens its EQ again.",
+  "released": "2026-12-27",
+  "notes": "Fixed: the gap in every pass of a loop. There was a very short silence about a third of a second after the loop's start, longer with a bigger buffer.",
   "app": "Console Recorder",
   "slug": "show-recorder"
 }

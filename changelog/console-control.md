@@ -1,8 +1,33 @@
 # Changelog — Console Control
 
 Customer-facing version history: the public releases, from 1.0.0. The
-entries are verbatim from the apps repo (release/cc-1.0 7bb4d8e0b,
+entries are verbatim from the apps repo (release/cc-1.0 783f90b1f,
 apps/console-control/CHANGELOG.md).
+
+v1.0.2
+- Fixed: in a 29.97 drop-frame show, a timecode in a box was read as
+  later than it said, by about 3.6 seconds for every hour of timecode (36
+  seconds at 10:00:00;00). Move Range… put everything it moved late by
+  that much, cues included. Pressing OK in Edit marker…, Edit region… or
+  Move to timecode… moved the marker, region or clip by the same amount,
+  even with its time left alone. If you have a 29.97 drop-frame show,
+  check its cues, markers, regions, tempo spans and clips: Console
+  Control can't tell which ones moved. Shows at other frame rates
+  weren't affected.
+- Fixed: for the same reason, a time typed in Locate…, Select Time
+  Range…, the Markers list or Import Audio landed late in a 29.97
+  drop-frame show.
+- Changed: in a 29.97 drop-frame show, typing a time that drop-frame
+  skips, such as 00:01:00;00, now goes to the next frame that exists,
+  00:01:00;02, and a message says so. That includes the session start
+  and the timeline's start and end.
+- Fixed: playing a loop, the reference audio had a very short gap, a
+  third of a second after the loop's start, on every pass.
+- Fixed: a clip moved or turned on while a loop was playing played its old
+  audio for up to a third of a second when the loop came round again. It
+  now plays from its new place.
+- Fixed: a clip that starts inside a loop, or one reached just after the
+  timecode locks or jumps, lost its first moment (under one audio buffer).
 
 v1.0.1
 - Changed: without a licence, a show with more than five cues of a type

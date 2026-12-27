@@ -1,8 +1,22 @@
 # Changelog — Console Recorder
 
 Customer-facing version history: the public releases, from 1.0.0. The
-entries are verbatim from the apps repo (release/cr-1.0 c71a9d548,
+entries are verbatim from the apps repo (release/cr-1.0 bb5cc3908,
 apps/show-recorder/CHANGELOG.md).
+
+v1.0.2
+- Fixed: the gap in every pass of a loop. There was a very short silence
+  about a third of a second after the loop's start, longer with a bigger
+  buffer.
+- Fixed: a clip that starts inside a loop lost its first moment (under one
+  audio buffer) when the loop came round. With Follow timecode in playback
+  on, so did a clip reached after the timecode jumped back.
+- Fixed: a clip you move while a loop plays now plays from its new place.
+  Before, every pass of the loop started with up to a third of a second of
+  the clip's audio from where it used to be, until the loop was set again.
+- Recordings and exports were never affected: a take records its inputs,
+  and an export is rendered on its own engine, which never loops or follows
+  timecode.
 
 v1.0.1
 - Fixed: the Ambient Bus's EQ button opens its EQ again. In 1.0.0 a click

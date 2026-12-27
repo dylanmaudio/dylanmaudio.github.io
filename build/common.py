@@ -61,8 +61,8 @@ LIST_NEWS_BOX = False
 # The launch's 1.0s (DEV: ROADMAP, 14 Dec 2026). "1.0.0" is the working number: it's
 # fixed when the builds are made, after the operator's EQ test, so a different number
 # is a one-line change here. Check both URLs anonymously before the launch push.
-CC_VERSION = "1.0.1"
-CR_VERSION = "1.0.1"
+CC_VERSION = "1.0.2"
+CR_VERSION = "1.0.2"
 
 DOWNLOADS = {
     # Console Control and Console Recorder 1.0, Mac only. Console Recorder keeps the

@@ -18,7 +18,7 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = C.LAUNCH_DAY   # the launch: Console Control, Console Recorder and the Launch Bundle
+UPDATED = "28 December 2026"   # Console Control's month gets a row (set to the push day); the launch was C.LAUNCH_DAY
 
 PAID = ("console-control", "show-recorder", "talk-light-trigger", "pilot-tone-trigger", "time-code-tool", "mitrokicks")
 FREE = ("midi-bridge", "companion")
@@ -66,7 +66,14 @@ def body():
         amount = (f'{P[s]["price"]}<span class="pr-when">{L["card"].replace(P[s]["price"], "", 1).strip(" ,")}</span>'
                   if L and L["card"] != P[s]["price"] else P[s]["price"])
         return row(P[s]["name"], C.product_page(s), P[s]["tagline"], amount, P[s]["store"])
-    paid = "\n".join(paid_row(s) for s in PAID)
+    # Console Control's month gets its own row under the app's (the post-launch review,
+    # MARKETING MANAGER, 28 Dec 2026). What "counts toward owning" means waits for the
+    # operator's rule, so the row doesn't say.
+    month = row("Console Control, for a month", C.product_page("console-control"),
+                "All of Console Control for a month. Buy another with the same email "
+                "to add a month.",
+                '$89<span class="pr-when">a month</span>', C.CHECKOUT["console-control-month"], "Buy a month")
+    paid = "\n".join(paid_row(s) + ("\n" + month if s == "console-control" else "") for s in PAID)
     lb = C.LAUNCH_BUNDLE
     bundles = "\n".join([row(lb["name"], C.product_page("console-control"), lb["line"].split("</b> ", 1)[1],
                               f'<span class="was">{lb["was"]}</span> {lb["price"]}<span class="pr-when">until {lb["until"]}</span>',

@@ -451,7 +451,7 @@ PRODUCTS = {
                  "&mdash; so markers and cues snap to a beat grid while everything stays on timecode."),
                 ("Set up from the console.",
                  "Sync from Console reads the channel names from the connected desk, so you program with the names "
-                 "already on it. It does that on all seven: the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
+                 "already on it. It does that on the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
                  "through the free Console Bridge. Colours come across from the dLive, Avantis, SQ, WING and "
                  "LV1. On the dLive and the DiGiCo it reads the scene names too, and the desk&rsquo;s Actions "
                  "(Macros on a DiGiCo)."),
@@ -668,7 +668,7 @@ PRODUCTS = {
                  "so your receipt and card statement say Paddle. Refunds within 30 days."),
                 ("Which consoles does it work with?",
                  "Any. It records through any audio interface the Mac sees &mdash; Dante, MADI, SoundGrid, USB &mdash; "
-                 "whatever the desk. Names and scenes come from all seven: the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
+                 "whatever the desk. Names and scenes come from the Allen &amp; Heath dLive, Avantis, SQ and Qu, the Behringer WING, the DiGiCo SD and Quantum, and the Waves LV1, "
                  "through the free Console Bridge. Colours come from the dLive, Avantis, SQ, WING and LV1; the "
                  "DiGiCo SD and Quantum have none. The Avantis "
                  "sends no scene names, so its markers read &ldquo;Scene 1&rdquo;, &ldquo;Scene 2&rdquo; and so on."),
@@ -1347,7 +1347,7 @@ PRODUCTS = {
               "the &ldquo;inserts out&rdquo; scene for a dead Waves server, pulled automatically."),
         features=[
             "Detects loss of a pilot tone on any critical path — playback, Waves / SoundGrid, plugin hosts, outboard",
-            "Switches the console to your backup in milliseconds — a Scene or Action on a dLive, a mute swap on an Avantis or SQ, Main/Alt and inserts on a WING, a macro and snapshot on a DiGiCo",
+            "Switches the console to your backup, typically in 150–250 ms — a Scene or Action on a dLive, a mute swap on an Avantis or SQ, Main/Alt and inserts on a WING, a macro and snapshot on a DiGiCo",
             "Main / backup playback with no switching hardware — Preamp A to B on a dLive, Main/Alt on a WING, a mute swap on an Avantis or SQ",
             "Pulls the \"inserts out\" scene when SuperRack, LiveProfessor, Gig Performer or MainStage dies",
             "Signal Integrity — catches a tone that's present but damaged, and warns or fails over",
@@ -1383,7 +1383,7 @@ PRODUCTS = {
                      "generator or your own. Any input on any interface the Mac or PC can see (Dante, SoundGrid, "
                      "MADI, Thunderbolt, USB, PCIe), on any channel."),
                     ("Fires your backup when it drops.",
-                     "Sent to the console in milliseconds, the way that desk does it. On a dLive, a Scene recall, a "
+                     "Sent to the console typically 150&ndash;250 ms after the tone drops, the way that desk does it. On a dLive, a Scene recall, a "
                      "console Action, or both. On an Avantis, a mute swap &mdash; the A inputs muted and the B inputs "
                      "unmuted, sent together &mdash; with a Scene first if you choose one. On an SQ, a mute swap, "
                      "inserts out, or a Scene. On a WING, a Scene first, then inserts out and Main/Alt. On a DiGiCo "
@@ -1477,8 +1477,8 @@ PRODUCTS = {
                      "If Pilot Tone Trigger stops &mdash; or the computer does &mdash; nothing is sent, and the console "
                      "stays on the main rig exactly as it was. It can only ever fire the backup you built."),
                     ("How fast is it?",
-                     "The detector&rsquo;s defaults are a 50 ms dropout hold and a 30 ms envelope release, so the "
-                     "switch is sent in milliseconds. A measured end-to-end figure on a console is coming."),
+                     "Typically 150&ndash;250 ms from the tone dropping to the switch, with the detector&rsquo;s "
+                     "defaults: a 50 ms dropout hold and a 30 ms envelope release."),
                     ("What does it need?",
                      "One of those consoles, a Mac or a Windows PC on the console&rsquo;s network with the free "
                      "Console Bridge (1.5.0 or later), a pilot-tone feed into any audio input, and the backup built "

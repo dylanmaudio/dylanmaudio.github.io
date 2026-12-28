@@ -11,6 +11,10 @@ at the 1.0 launch (the Outbox note "2026-11-30 Terms and Refund pages -
 draft"). From 3 Dec, when Find my key is live, Delivery adds it.
 At launch, if rentals are kept out of the 30 days (with the operator via
 RM), the Refund page's lede ("on everything we sell") changes with its body.
+They were: 14 days on a Console Control month (operator, 1 Dec 2026), as the
+pricing and product pages say. The Refund Policy and the Terms say so from the
+post-launch review (MARKETING MANAGER, 28 Dec 2026), which also put Console
+Control's and Console Recorder's free tiers in "Try before you buy".
 
 The toolbar, footer and styles are the 404 page's (build_404.HTML), as the
 privacy page's are, so the standalone pages can't drift apart.
@@ -19,8 +23,8 @@ import common as C
 import build_404 as NF
 import build_privacy as PV
 
-UPDATED = "18 December 2026"   # the Terms: the launch, when the old Lemon Squeezy store stopped selling apps
-REFUNDS_UPDATED = "30 November 2026"   # the Refund Policy, changed separately
+UPDATED = "28 December 2026"   # the Terms: the month's end date and the free tiers (set to the push day)
+REFUNDS_UPDATED = "28 December 2026"   # the Refund Policy, changed separately: 14 days on a month (set to the push day)
 EMAIL = '<a href="mailto:dylan@dylanmaudio.com">dylan@dylanmaudio.com</a>'
 
 TERMS = r"""
@@ -38,7 +42,7 @@ TERMS = r"""
     <p>dylanmaudio is Dylan Mitrovich, an Australian sole trader. Email __EMAIL__. We answer questions about the apps, licences and downloads.</p>
 
     <h2>What you buy</h2>
-    <p>A licence to use one of our apps, or a bundle of them, under our End User Licence Agreement (EULA), which comes with each app. The licence is not the software itself; you never own the software. A licence has no end date. Each app in a licence can be activated on up to two computers at a time.</p>
+    <p>A licence to use one of our apps, or a bundle of them, under our End User Licence Agreement (EULA), which comes with each app. The licence is not the software itself; you never own the software. A licence has no end date, except a Console Control month, which ends a month after it starts. Each app in a licence can be activated on up to two computers at a time.</p>
 
     <h2>Prices</h2>
     <p>Prices are shown on each product page and at checkout.</p>
@@ -47,7 +51,7 @@ TERMS = r"""
     <p>After you pay, an email from dylanmaudio.com brings your licence key and the download link, usually within a few minutes. If it doesn&rsquo;t arrive, write to us.</p>
 
     <h2>Try before you buy</h2>
-    <p>Talk Light Trigger, Pilot Tone Trigger and Time Code Tool run in full for 20 minutes each launch without a key. Please check the app works with your rig before you buy.</p>
+    <p>Talk Light Trigger, Pilot Tone Trigger and Time Code Tool run in full for 20 minutes each launch without a key. Without a key, Console Control builds a show with up to five cues of each type, every one sent to your console in full; a bigger show opens, edits and saves, and needs a licence to send. Console Recorder records up to 8 tracks at a time without a key. Please check the app works with your rig before you buy.</p>
 
     <h2>Refunds</h2>
     <p>Refunds follow our <a href="/refunds/">Refund Policy</a>.</p>
@@ -66,11 +70,11 @@ REFUNDS = r"""
   <article class="pv">
     <div class="kicker"><span class="tick">//</span>&nbsp; Refunds</div>
     <h1>Refund Policy</h1>
-    <p class="lede">A 30-day money-back guarantee on everything we sell. You don&rsquo;t need to give a reason.</p>
+    <p class="lede">A 30-day money-back guarantee on everything we sell, and 14 days on a Console Control month. You don&rsquo;t need to give a reason.</p>
     <p class="upd">Updated __UPDATED__</p>
 
     <h2>30-day money-back guarantee</h2>
-    <p>If an app isn&rsquo;t right for you, you can have a full refund within 30 days of purchase. You don&rsquo;t need to give a reason. It covers every product we sell: single apps and bundles.</p>
+    <p>If an app isn&rsquo;t right for you, you can have a full refund within 30 days of purchase. You don&rsquo;t need to give a reason. It covers every product we sell: single apps and bundles. The one exception is a Console Control month: you can have a full refund within 14 days of buying it.</p>
 
     <h2>How to ask</h2>
     <p>Email __EMAIL__ with your order number or the email address you bought with. Or ask Paddle directly at <a href="https://paddle.net" target="_blank" rel="noopener">paddle.net</a>. Paddle, our reseller, refunds you to the way you paid.</p>
@@ -87,10 +91,11 @@ REFUNDS = r"""
 PAGES = [
     # (output, body, title, description)
     ("terms/index.html", TERMS, "Terms of Sale",
-     "Terms of sale for dylanmaudio apps: Paddle is the merchant of record, a licence has no end date and "
-     "covers two computers, and refunds follow the 30-day Refund Policy."),
+     "Terms of sale for dylanmaudio apps: Paddle is the merchant of record, a licence has no end date (except a "
+     "Console Control month) and covers two computers, and refunds follow the 30-day Refund Policy."),
     ("refunds/index.html", REFUNDS, "Refund Policy",
-     "dylanmaudio's 30-day money-back guarantee on every app and bundle: email to ask, no reason needed."),
+     "dylanmaudio's 30-day money-back guarantee on every app and bundle, and 14 days on a Console "
+     "Control month: email to ask, no reason needed."),
 ]
 
 

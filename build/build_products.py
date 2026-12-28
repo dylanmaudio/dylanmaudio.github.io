@@ -154,6 +154,7 @@ CSS = """
   .side .h{color:var(--dim);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--hairline);}
   .srow{display:flex;justify-content:space-between;gap:14px;padding:6px 0;}
   .srow .k{color:var(--dim);} .srow .v{color:var(--text);text-align:right;} .srow .v.g{color:var(--green);}
+  .srow .v a{color:var(--ac);} .srow .v a:hover{text-decoration:underline;}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
   .chips .spec{font-family:var(--mono);font-size:11px;color:var(--dim);border:1px solid var(--hairline);border-radius:6px;padding:3px 8px;background:var(--bg);}
   /* long-form (optional per product: common.PRODUCTS[slug]["longform"]) */
@@ -979,6 +980,13 @@ def build_page(slug, p):
     trial = ('<div class="srow"><span class="k">Trial</span><span class="v">20-min sessions</span></div>'
              if p.get("trial") else "")
     maker = '<div class="srow"><span class="k">Maker</span><span class="v">dylanmaudio</span></div>'
+    # A launch app's two guides, current to its version (the post-launch review: nothing
+    # linked them once the beta pages went; MARKETING MANAGER, 28 Dec 2026).
+    g = f"/guides/{C.page_slug(slug)}"
+    guides = ('<div class="srow"><span class="k">Guides</span><span class="v">'
+              f'<a href="{g}-quick-reference.pdf" target="_blank" rel="noopener">Quick Reference</a> &middot; '
+              f'<a href="{g}-reference-manual.pdf" target="_blank" rel="noopener">Manual</a> (PDF)</span></div>'
+              if p.get("launch") else "")
 
     p_title = p.get("seo_title") or f"{p['name']} — Dylan [M] Audio"
     p_desc = p.get("seo_desc") or f"{p['name']} — {p['tagline']}"      # <meta name=description>
@@ -1064,6 +1072,7 @@ def build_page(slug, p):
       {status_row(p)}
       {glance_rows}
       {trial}
+      {guides}
       {maker}
       <div class="chips">{chips}</div>
     </div>

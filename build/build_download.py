@@ -33,6 +33,8 @@ CSS = """
   .dl-also { margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; }
   .earlier { margin-top:34px; font-size:0.92rem; color:var(--dim); }
   .earlier a { color:var(--blue); }
+  .dl-bridge { margin:18px 0 0; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:0.95rem; color:var(--muted); }
+  .dl-bridge a { color:var(--blue); }
   .dl-win { margin:18px 0 0; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:0.95rem; color:var(--muted); }
 """
 
@@ -52,6 +54,15 @@ FREE_TIER = {
                         "your console in full. A bigger show opens, edits and saves, and needs a licence to send."),
     "show-recorder": ("Without a key it records up to 8 tracks at a time, and everything else works in full: "
                       "playback, editing, the mixer, mastering and export."),
+}
+
+# Apps that reach the console through the free Console Bridge: why, for a line under the
+# download buttons (the post-launch review, MARKETING MANAGER, 28 Dec 2026; the beta pages'
+# bridge_why). Console Recorder records without it, so its line says what it's for.
+BRIDGE_NOTE = {
+    "console-control": "Install the free <b>Console Bridge</b> too: every cue reaches the console through it.",
+    "show-recorder": ("Install the free <b>Console Bridge</b> too, to set up from your console: the console&rsquo;s "
+                      "names, colours and scenes come through it. Recording doesn&rsquo;t need it."),
 }
 
 OS_LABEL = (("mac", "Mac", ".dmg"), ("win", "Windows", "Setup.exe"))
@@ -95,6 +106,9 @@ def main_html(slug, p, d):
                  f'<a href="mailto:{U.SUPPORT}?subject={p["name"]}%20key">{U.SUPPORT}</a>.</p>')
     # A note for Windows visitors only (DOWNLOADS' "win_note"), shown by JS.
     win_note = (f'    <p class="dl-win" id="dl-win" hidden>{d["win_note"]}</p>\n' if d.get("win_note") else "")
+    bridge = (f'    <p class="dl-bridge">{BRIDGE_NOTE[slug]} '
+              f'<a href="{C.download_page("midi-bridge")}">Download Console Bridge &rarr;</a></p>\n'
+              if slug in BRIDGE_NOTE else "")
     return (f'<main>\n  <div class="up">\n'
             f'    <div class="kicker"><span class="tick">//</span>&nbsp; Download</div>\n'
             f'    <div class="app-id">\n      <img src="/assets/{p["icon"]}" alt="" width="56" height="56" />\n'
@@ -102,7 +116,7 @@ def main_html(slug, p, d):
             f'    <p class="lede">{lede}</p>\n'
             f'    <div class="dl-row" id="dl-row">{"".join(btns)}</div>\n'
             f'    <p class="dl-meta">{p.get("os", "")}</p>\n'
-            f'{win_note}{also}{earlier}'
+            f'{win_note}{bridge}{also}{earlier}'
             f'    <div class="small">{help_line}'
             f'<p>Already have it? Install the new one over it: your settings stay as they are.</p></div>\n'
             f'  </div>\n</main>')

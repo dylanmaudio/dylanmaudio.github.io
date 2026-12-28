@@ -9,7 +9,7 @@ import common as C
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ASSETS = C.ROOT / "assets"
-ICONS = ["console-control.png", "midi-bridge.png", "talk-light-trigger.png",
+ICONS = ["console-control.png", "show-recorder.png", "midi-bridge.png", "talk-light-trigger.png",
          "pilot-tone-trigger.png", "time-code-tool.png"]
 
 def uri(name):

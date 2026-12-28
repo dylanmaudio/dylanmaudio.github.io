@@ -252,7 +252,7 @@ def dl_steps(slug):
         return f"        <li>Download the new version, the {files[0][0]} for {files[0][1]}.</li>"
     return ("        <li>Download the new version: "
             + ", ".join(f"the {f} for {o}" for f, o in files) + ".</li>")
-DL_HELP = ('      <p>Lost your licence key? Write to '
+DL_HELP = ('      <p>Lost your licence key? <a href="/find-my-key/">Find my key</a> emails it to you, or write to '
            '<a href="mailto:__SUPPORT__?subject=__SUBJECT__">__SUPPORT__</a> and I&rsquo;ll find it.</p>\n')
 
 

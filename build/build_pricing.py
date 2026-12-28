@@ -70,9 +70,9 @@ def body():
     # MARKETING MANAGER, 28 Dec 2026). What "counts toward owning" means waits for the
     # operator's rule, so the row doesn't say.
     month = row("Console Control, for a month", C.product_page("console-control"),
-                "All of Console Control for a month. Buy another with the same email "
-                "to add a month.",
-                '$89<span class="pr-when">a month</span>', C.CHECKOUT["console-control-month"], "Buy a month")
+                "All of Console Control for one month. It isn&rsquo;t a subscription: buy another with the "
+                "same email to add a month.",
+                '$89<span class="pr-when">for a month</span>', C.CHECKOUT["console-control-month"], "Buy a month")
     paid = "\n".join(paid_row(s) + ("\n" + month if s == "console-control" else "") for s in PAID)
     lb = C.LAUNCH_BUNDLE
     bundles = "\n".join([row(lb["name"], C.product_page("console-control"), lb["line"].split("</b> ", 1)[1],

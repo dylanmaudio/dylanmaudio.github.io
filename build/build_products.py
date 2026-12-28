@@ -532,13 +532,18 @@ def launch_hero(slug, p):
     "Email me the Mac download" first, opening the same sign-up form, then Buy with
     its price; no Get help there, since the Discord is in the header and by the buy box."""
     L = p["launch"]
-    desk = f'<div class="p-cta-row p-cta-desk">{launch_ctas(slug, p, "Get help")}</div>'
+    # "Manual (PDF)" after the buttons, as the utilities have it: the Reference Manual
+    # (MARKETING MANAGER, 28 Dec 2026). The Guides row in At a glance has both guides.
+    manual = (f'<a class="btn btn-ghost" href="/guides/{C.page_slug(slug)}-reference-manual.pdf" '
+              f'target="_blank" rel="noopener">Manual (PDF) &#8599;</a>')
+    desk = f'<div class="p-cta-row p-cta-desk">{launch_ctas(slug, p, "Get help")}{manual}</div>'
     if not signup_kind(slug, p):
         return f'<p class="p-price">{L["hero"]}</p>\n    ' + desk.replace(" p-cta-desk", "")
     touch = ('<button type="button" class="btn btn-primary" data-signup>Email me the Mac download '
              '<span class="arw">&rarr;</span></button>')
     touch += "".join(f'<a href="{C.CHECKOUT[key]}"{tgt(C.CHECKOUT[key])} class="btn btn-ghost">{label} &mdash; {price}</a>'
                      for label, key, price in L["buy"])
+    touch += manual
     return (f'<p class="p-price">{L["hero"]}</p>\n    {desk}\n'
             f'    <div class="p-cta-row p-cta-touch">{touch}</div>')
 

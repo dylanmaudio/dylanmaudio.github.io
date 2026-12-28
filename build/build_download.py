@@ -62,7 +62,7 @@ FREE_TIER = {
 BRIDGE_NOTE = {
     "console-control": "Install the free <b>Console Bridge</b> too: every cue reaches the console through it.",
     "show-recorder": ("Install the free <b>Console Bridge</b> too, to set up from your console: the console&rsquo;s "
-                      "names, colours and scenes come through it. Recording doesn&rsquo;t need it."),
+                      "channel names and scenes come through it. Recording doesn&rsquo;t need it."),
 }
 
 OS_LABEL = (("mac", "Mac", ".dmg"), ("win", "Windows", "Setup.exe"))
